@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site } from '../data/site';
+
+// Drop a photo at src/assets/teacher.jpg (or .jpeg, .png, .webp) and it is used here.
+const found = import.meta.glob<{ default: ImageMetadata }>('../assets/teacher.{jpg,jpeg,png,webp}', { eager: true });
+const photo = Object.values(found)[0]?.default;
+const { teacher } = site;
+---
+
+<section id="teacher" class="teacher section" aria-labelledby="teacher-title">
+  <div class="wrap teacher__inner">
+    <figure class="teacher__photo" data-reveal>
+      {photo ? (
+        <Image src={photo} alt={teacher.photoAlt} widths={[360, 560, 800]} sizes="(min-width: 900px) 420px, 80vw" />
+      ) : (
+        <div class="teacher__placeholder" role="img" aria-label={`Photo of ${teacher.name} to come`}>
+          <span>Photo of {teacher.name} to come</span>
+        </div>
+      )}
+    </figure>
+    <div class="teacher__copy" data-reveal>
+      <p class="eyebrow teacher__eyebrow">Who you'll work with</p>
+      <h2 id="teacher-title" class="teacher__title">Sessions are led by <em>{teacher.name}</em></h2>
+      {teacher.bio ? (
+        <p class="teacher__bio">{teacher.bio}</p>
+      ) : (
+        <p class="teacher__bio">
+          She'll show you how, one step at a time. Guests often mention her by name in their Google reviews.
+        </p>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .teacher {
+    background: var(--sand);
+  }
+  .teacher__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-6) var(--s-7);
+  }
+  .teacher__photo {
+    flex: 0 1 420px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+  .teacher__photo :global(img),
+  .teacher__placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 999px 999px var(--radius) var(--radius);
+    border: 3px solid var(--espresso);
+  }
+  .teacher__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--s-5);
+    background: var(--ivory);
+    font-style: italic;
+    color: var(--espresso-soft);
+    text-align: center;
+  }
+  @media (max-width: 640px) {
+    .teacher__photo {
+      flex-basis: 100%;
+      max-width: 300px;
+    }
+  }
+  .teacher__copy {
+    flex: 1 1 380px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+  .teacher__eyebrow {
+    color: var(--clay);
+    margin-bottom: calc(var(--s-1) * -1);
+  }
+  .teacher__title {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 0.95;
+  }
+  .teacher__title em {
+    font-style: italic;
+    color: var(--olive);
+  }
+  .teacher__bio {
+    max-width: 520px;
+    font-size: 1.2rem;
+  }
+</style>

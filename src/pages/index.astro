@@ -7,6 +7,8 @@ import Intro from '../components/Intro.astro';
 import Workshops from '../components/Workshops.astro';
 import Studio from '../components/Studio.astro';
 import Sessions from '../components/Sessions.astro';
+import Teacher from '../components/Teacher.astro';
+import Gallery from '../components/Gallery.astro';
 import Reviews from '../components/Reviews.astro';
 import Private from '../components/Private.astro';
 import Visit from '../components/Visit.astro';
@@ -34,7 +36,9 @@ const c = {
     <Studio />
     <Drip from={c.olive} to={c.ivory} flip />
     <Sessions />
+    <Teacher />
     <Reviews />
+    <Gallery />
     <Private />
     <Visit />
   </main>
