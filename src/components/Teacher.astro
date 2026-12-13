@@ -46,14 +46,18 @@ const { teacher } = site;
   }
   .teacher__photo {
     flex: 0 1 420px;
+    width: 100%;
     margin: 0 auto;
     min-width: 0;
   }
   .teacher__photo :global(img),
   .teacher__placeholder {
+    display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: 50% 30%;
     border-radius: 999px 999px var(--radius) var(--radius);
     border: 3px solid var(--espresso);
   }

@@ -93,7 +93,7 @@ export const site = {
   teacher: {
     name: 'Malshi',
     bio: null as null | string,
-    photoAlt: 'Malshi at the potter\'s wheel in TAB Studio',
+    photoAlt: 'Malshi, who leads the pottery sessions at TAB Studio',
   },
 
   /**
