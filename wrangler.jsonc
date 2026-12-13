@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static-assets deploy. Astro builds the site into ./dist.
+  // "name" must match the Worker's name in the Cloudflare dashboard.
+  "name": "tab-studio",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
