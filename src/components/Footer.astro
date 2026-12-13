@@ -8,7 +8,8 @@ const year = new Date().getFullYear();
   <div class="wrap footer__inner">
     <div>
       <p class="footer__name">TAB Studio</p>
-      <p class="footer__meaning script">The Art of Being · Art Studio</p>
+      <p class="footer__meaning script">The Art of Being</p>
+      <p class="footer__kind eyebrow">Art Studio</p>
       <p class="footer__town">{site.town}, Sri Lanka</p>
     </div>
     <nav aria-label="Footer">
@@ -27,7 +28,7 @@ const year = new Date().getFullYear();
       ))}
     </div>
   </div>
-  <p class="wrap footer__small">© {year} TAB Studio · The Art of Being</p>
+  <p class="wrap footer__small">© {year} TAB Studio, The Art of Being</p>
 </footer>
 
 <style>
@@ -54,6 +55,10 @@ const year = new Date().getFullYear();
   .footer__meaning {
     font-size: 1.8rem;
     color: var(--sea-glass);
+  }
+  .footer__kind {
+    margin-top: 10px;
+    color: var(--peach);
   }
   .footer__town {
     margin-top: 6px;

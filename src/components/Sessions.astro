@@ -28,8 +28,8 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
           only booked once we've replied.
         </p>
         <p class="book__alt">
-          Prefer to call or use Telegram? <a href={site.contact.tel}>{site.contact.phoneDisplay}</a> ·
-          <a href={site.contact.telegram} target="_blank" rel="noopener">Telegram</a>
+          Prefer to call? Ring <a href={site.contact.tel}>{site.contact.phoneDisplay}</a>, or message us on
+          <a href={site.contact.telegram} target="_blank" rel="noopener">Telegram</a>.
         </p>
       </div>
 
@@ -38,7 +38,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
         <label>
           Session
           <select name="session">
-            {site.sessions.map((s) => <option value={`${s.name} (${s.time})`}>{s.name} · {s.start} to {s.end}</option>)}
+            {site.sessions.map((s) => <option value={`${s.name} (${s.time})`}>{s.name}, {s.start} to {s.end}</option>)}
           </select>
         </label>
         <div class="book__pair">

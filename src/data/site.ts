@@ -12,7 +12,7 @@ const wa = (message: string) =>
 export const site = {
   name: 'TAB Studio',
   meaning: 'The Art of Being',
-  descriptor: 'The Art of Being · Art Studio',
+  descriptor: 'The Art of Being, Art Studio',
   town: 'Unawatuna',
   tagline: 'A creative experience by the sea.',
   description:

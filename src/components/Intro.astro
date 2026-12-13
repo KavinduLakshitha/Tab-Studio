@@ -40,14 +40,18 @@ import { site } from '../data/site';
     text-transform: uppercase;
     color: var(--peach);
   }
+  .strip li {
+    display: flex;
+    align-items: center;
+  }
   .strip li + li::before {
     content: '';
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin: 0 22px 2px;
-    border-radius: 50%;
+    width: 30px;
+    height: 10px;
+    margin: 0 18px;
     background: var(--sea-glass);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 10'%3E%3Cpath d='M1 5c3.5-4 7-4 10.5 0s7 4 10.5 0 5-3 7-2' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 10'%3E%3Cpath d='M1 5c3.5-4 7-4 10.5 0s7 4 10.5 0 5-3 7-2' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
   }
   .intro__body {
     display: flex;

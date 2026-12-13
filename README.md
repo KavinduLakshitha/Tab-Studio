@@ -1,6 +1,6 @@
 # TAB Studio website
 
-One-page site for **TAB Studio · The Art of Being**, a pottery and art studio in Unawatuna, Sri Lanka.
+One-page site for **TAB Studio (The Art of Being)**, a pottery and art studio in Unawatuna, Sri Lanka.
 Built with [Astro](https://astro.build): static HTML, almost no JavaScript, self-hosted fonts.
 
 ## Run it

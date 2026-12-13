@@ -9,14 +9,14 @@ const [first, ...rest] = site.reviews;
     {first && (
       <figure class="lead" data-reveal>
         <blockquote>“{first.quote}”</blockquote>
-        <figcaption>{first.name} · on {first.source}</figcaption>
+        <figcaption><span class="who">{first.name}</span><span class="src">Review on {first.source}</span></figcaption>
       </figure>
     )}
     <div class="more" data-reveal>
       {rest.map((r) => (
         <figure class="small">
           <blockquote>“{r.quote}”</blockquote>
-          <figcaption>{r.name} · on {r.source}</figcaption>
+          <figcaption><span class="who">{r.name}</span><span class="src">Review on {r.source}</span></figcaption>
         </figure>
       ))}
     </div>
@@ -55,8 +55,18 @@ const [first, ...rest] = site.reviews;
   }
   figcaption {
     margin-top: 18px;
-    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     font-size: 1rem;
+  }
+  .who {
+    font-weight: 700;
+  }
+  .src {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--sea-glass);
   }
   .more {
     display: grid;
