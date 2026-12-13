@@ -1,0 +1,79 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="intro" aria-labelledby="intro-title">
+  <ul class="strip wrap" aria-label="What you can do at the studio">
+    {site.workshops.map((w) => <li>{w.title}</li>)}
+  </ul>
+  <div class="wrap intro__body" data-reveal>
+    <h2 id="intro-title" class="intro__title">More than just <em>a workshop</em></h2>
+    <div class="intro__text">
+      <p>
+        TAB stands for <strong>The Art of Being</strong>. Our hands-on pottery sessions in {site.town} are a
+        chance to slow down, be in the moment and enjoy a hands-on, healing experience, with the sound of the
+        waves never far away.
+      </p>
+      <p class="intro__script script">Shape your ideas, feel the clay and take home a piece of you!</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    background: var(--espresso);
+    color: var(--ivory);
+    padding-bottom: clamp(56px, 8vw, 96px);
+  }
+  .strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 0;
+    margin: 0 auto;
+    padding-top: 4px;
+    padding-bottom: clamp(40px, 6vw, 72px);
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--peach);
+  }
+  .strip li + li::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 22px 2px;
+    border-radius: 50%;
+    background: var(--sea-glass);
+  }
+  .intro__body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+    align-items: flex-start;
+  }
+  .intro__title {
+    flex: 1 1 420px;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    line-height: 0.95;
+  }
+  .intro__title em {
+    font-style: italic;
+    color: var(--peach);
+  }
+  .intro__text {
+    flex: 1 1 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    font-size: 1.2rem;
+  }
+  .intro__script {
+    font-size: clamp(2.2rem, 3.6vw, 3rem);
+    color: var(--sea-glass);
+    line-height: 1.05;
+  }
+</style>

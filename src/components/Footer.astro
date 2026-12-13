@@ -1,0 +1,92 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <p class="footer__name">TAB Studio</p>
+      <p class="footer__meaning script">The Art of Being · Art Studio</p>
+      <p class="footer__town">{site.town}, Sri Lanka</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer__links">
+        <li><a href="#workshops">Workshops</a></li>
+        <li><a href="#sessions">Sessions</a></li>
+        <li><a href="#private">Private sessions</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <div class="footer__contact">
+      <a href={site.contact.whatsapp.question} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp {site.contact.phoneDisplay}</a>
+      <a href={site.contact.telegram} target="_blank" rel="noopener"><Icon name="telegram" /> Telegram</a>
+      {site.social.map((s) => (
+        <a href={s.url} target="_blank" rel="noopener"><Icon name="instagram" /> {s.label}</a>
+      ))}
+    </div>
+  </div>
+  <p class="wrap footer__small">© {year} TAB Studio · The Art of Being</p>
+</footer>
+
+<style>
+  .footer {
+    background: var(--espresso);
+    color: var(--ivory);
+    padding-block: 56px 28px;
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px 48px;
+  }
+  .footer__name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    line-height: 1;
+    color: var(--peach);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+  .footer__meaning {
+    font-size: 1.8rem;
+    color: var(--sea-glass);
+  }
+  .footer__town {
+    margin-top: 6px;
+  }
+  .footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .footer__links a,
+  .footer__contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .footer__links a:hover,
+  .footer__contact a:hover {
+    text-decoration: underline;
+  }
+  .footer__contact {
+    display: flex;
+    flex-direction: column;
+  }
+  .footer__contact svg {
+    width: 20px;
+  }
+  .footer__small {
+    margin-top: 36px;
+    font-size: 0.875rem;
+    opacity: 0.75;
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+import { site } from '../data/site';
+import Scene from './Scene.astro';
+---
+
+<section id="studio" class="studio" aria-labelledby="studio-title">
+  <div class="wrap">
+    <div class="studio__head" data-reveal>
+      <p class="eyebrow">The studio</p>
+      <h2 id="studio-title" class="studio__title">Clay on the table, <em>sea on the horizon.</em></h2>
+    </div>
+
+    <div class="studio__art" data-reveal>
+      <figure class="frame frame--circle">
+        <Scene kind="pots" label="Illustration: glazed pots drying on wooden shelves" />
+        <figcaption>Pieces waiting for the kiln</figcaption>
+      </figure>
+      <figure class="frame frame--arch">
+        <Scene kind="balcony" label="Illustration: the sea and a palm tree seen from the studio balcony" />
+        <figcaption>The view from the balcony</figcaption>
+      </figure>
+      <figure class="frame frame--soft">
+        <Scene kind="hands" label="Illustration: two hands shaping clay" />
+        <figcaption>Hands in the clay</figcaption>
+      </figure>
+    </div>
+
+    <dl class="features" data-reveal>
+      {site.studioFeatures.map((f) => (
+        <div class="feature">
+          <dt>{f.title}</dt>
+          <dd>{f.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .studio {
+    background: var(--olive);
+    color: var(--ivory);
+    padding-block: clamp(32px, 5vw, 56px) clamp(64px, 9vw, 112px);
+  }
+  .studio__head .eyebrow {
+    color: var(--peach);
+    margin-bottom: 14px;
+  }
+  .studio__title {
+    font-size: clamp(2.6rem, 6vw, 5.2rem);
+    line-height: 0.95;
+    max-width: 880px;
+  }
+  .studio__title em {
+    font-style: italic;
+    color: var(--sea-glass);
+  }
+  .studio__art {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: flex-end;
+    margin-block: clamp(40px, 6vw, 64px);
+  }
+  .frame {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .frame > :global(svg) {
+    border: 3px solid var(--espresso);
+    width: 100%;
+  }
+  .frame figcaption {
+    text-align: center;
+    font-style: italic;
+    font-weight: 600;
+  }
+  .frame--circle {
+    flex: 1 1 240px;
+  }
+  .frame--circle > :global(svg) {
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .frame--arch {
+    flex: 1.4 1 320px;
+  }
+  .frame--arch > :global(svg) {
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px 24px 24px;
+  }
+  .frame--soft {
+    flex: 1 1 240px;
+  }
+  .frame--soft > :global(svg) {
+    aspect-ratio: 3 / 4;
+    border-radius: 24px;
+  }
+  @media (max-width: 640px) {
+    .frame--arch {
+      order: -1;
+      flex-basis: 100%;
+    }
+    .frame--circle,
+    .frame--soft {
+      flex: 1 1 40%;
+    }
+    .frame figcaption {
+      font-size: 0.95rem;
+    }
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 28px 48px;
+    margin: 0;
+  }
+  .feature {
+    border-top: 2px solid rgba(251, 245, 236, 0.35);
+    padding-top: 16px;
+  }
+  .feature dt {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+  }
+  .feature dd {
+    margin: 0;
+  }
+</style>

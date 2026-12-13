@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Drip from '../components/Drip.astro';
+import Intro from '../components/Intro.astro';
+import Workshops from '../components/Workshops.astro';
+import Studio from '../components/Studio.astro';
+import Sessions from '../components/Sessions.astro';
+import Reviews from '../components/Reviews.astro';
+import Private from '../components/Private.astro';
+import Visit from '../components/Visit.astro';
+import Footer from '../components/Footer.astro';
+
+const c = {
+  sand: '#ecdcc3',
+  espresso: '#2e211a',
+  peach: '#f3d2bb',
+  olive: '#575d33',
+  ivory: '#fbf5ec',
+};
+---
+
+<Base>
+  <div id="top"></div>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Drip from={c.sand} to={c.espresso} />
+    <Intro />
+    <Drip from={c.espresso} to={c.peach} flip />
+    <Workshops />
+    <Drip from={c.peach} to={c.olive} />
+    <Studio />
+    <Drip from={c.olive} to={c.ivory} flip />
+    <Sessions />
+    <Reviews />
+    <Private />
+    <Visit />
+  </main>
+  <Footer />
+</Base>

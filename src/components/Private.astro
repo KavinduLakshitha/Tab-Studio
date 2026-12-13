@@ -1,0 +1,46 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="private" class="private" aria-labelledby="private-title">
+  <div class="wrap private__inner" data-reveal>
+    <p class="script private__script" aria-hidden="true">and for private sessions…</p>
+    <h2 id="private-title" class="private__title">Private pottery sessions? <em>We come to you!</em></h2>
+    <p class="private__text">
+      Tell us where you are and what you have in mind, and we'll talk it through with you on WhatsApp.
+    </p>
+    <a class="btn btn--dark" href={site.contact.whatsapp.private} target="_blank" rel="noopener">
+      <Icon name="whatsapp" /> Enquire about a private session
+    </a>
+  </div>
+</section>
+
+<style>
+  .private {
+    background: var(--sea-glass);
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+  .private__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+  .private__script {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    color: var(--olive-deep);
+  }
+  .private__title {
+    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+    line-height: 0.95;
+    max-width: 900px;
+  }
+  .private__title em {
+    font-style: italic;
+  }
+  .private__text {
+    max-width: 560px;
+  }
+</style>

@@ -1,0 +1,150 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+import Scene from './Scene.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <p class="hero__where eyebrow">Pottery workshops · {site.town}, Sri Lanka</p>
+      <h1 id="hero-title" class="hero__title">
+        A creative experience <em>by the sea.</em>
+      </h1>
+      <div class="hero__row">
+        <p class="hero__lede">
+          Slow down, feel the clay and make something that's yours, in a small studio just steps from the ocean.
+          Only {site.seatsPerSession} seats per session.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--dark" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
+            <Icon name="whatsapp" /> Book a workshop
+          </a>
+          <a class="hero__secondary" href="#studio">Explore the studio <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__art">
+      <div class="hero__arch">
+        <Scene kind="wheel" label="Illustration: a clay pot on the potter's wheel with the sea behind" />
+      </div>
+      <p class="hero__stamp" aria-hidden="true"><span class="script">The Art of</span><span>Being</span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--sand);
+  }
+  .hero__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 40px;
+    padding-top: clamp(16px, 4vw, 40px);
+    padding-bottom: 24px;
+  }
+  .hero__copy {
+    flex: 1 1 560px;
+    min-width: 0;
+    padding-bottom: 24px;
+  }
+  .hero__where {
+    color: var(--clay);
+    margin-bottom: 18px;
+  }
+  .hero__title {
+    font-size: clamp(3.2rem, 8.2vw, 7.4rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .hero__title em {
+    font-style: italic;
+    font-weight: 900;
+    color: var(--olive);
+  }
+  .hero__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 32px;
+    margin-top: 32px;
+    align-items: flex-start;
+  }
+  .hero__lede {
+    flex: 1 1 300px;
+    font-size: 1.2rem;
+    max-width: 460px;
+  }
+  .hero__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .hero__secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .hero__secondary svg {
+    width: 20px;
+    transition: transform 0.2s ease;
+  }
+  .hero__secondary:hover svg {
+    transform: translateX(4px);
+  }
+  .hero__art {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+  .hero__arch {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px 24px 24px;
+    overflow: hidden;
+    border: 3px solid var(--espresso);
+  }
+  .hero__stamp {
+    position: absolute;
+    left: max(0px, calc(50% - 250px));
+    bottom: 36px;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    background: var(--olive);
+    color: var(--ivory);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-12deg);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .hero__stamp .script {
+    font-size: 1.6rem;
+    font-style: normal;
+    font-weight: 400;
+    color: var(--peach);
+  }
+  @media (max-width: 560px) {
+    .hero__stamp {
+      width: 104px;
+      height: 104px;
+      font-size: 1.25rem;
+      bottom: 20px;
+    }
+  }
+</style>

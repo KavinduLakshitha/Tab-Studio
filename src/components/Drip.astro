@@ -1,0 +1,37 @@
+---
+/**
+ * A glaze-drip edge between two sections. `from` is the colour that drips
+ * down, `to` is the colour of the section below.
+ */
+interface Props {
+  from: string;
+  to: string;
+  flip?: boolean;
+}
+const { from, to, flip = false } = Astro.props;
+---
+
+<svg
+  class:list={['drip', { 'drip--flip': flip }]}
+  style={`background:${to}`}
+  aria-hidden="true"
+  viewBox="0 0 1440 120"
+  preserveAspectRatio="none"
+>
+  <path
+    fill={from}
+    d="M0 0H1440V38H1330C1318 38 1316 50 1316 64V86C1316 100 1296 100 1296 86V60C1296 46 1290 38 1278 38H1080C1066 38 1064 52 1064 70V100C1064 116 1040 116 1040 100V58C1040 44 1034 38 1020 38H780C770 38 768 48 768 58V66C768 78 752 78 752 66V54C752 44 748 38 740 38H520C506 38 504 52 504 66V92C504 108 482 108 482 92V60C482 46 476 38 464 38H250C238 38 236 50 236 62V74C236 88 218 88 218 74V56C218 44 212 38 200 38H0Z"
+  ></path>
+</svg>
+
+<style>
+  .drip {
+    display: block;
+    width: 100%;
+    height: clamp(56px, 8vw, 110px);
+    margin-top: -1px;
+  }
+  .drip--flip {
+    transform: scaleX(-1);
+  }
+</style>

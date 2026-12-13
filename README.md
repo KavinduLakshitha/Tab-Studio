@@ -1,0 +1,60 @@
+# TAB Studio website
+
+One-page site for **TAB Studio · The Art of Being**, a pottery and art studio in Unawatuna, Sri Lanka.
+Built with [Astro](https://astro.build): static HTML, almost no JavaScript, self-hosted fonts.
+
+## Run it
+
+Needs Node 22.23.4 or newer.
+
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static site in dist/
+npm run preview  # serve the built site
+```
+
+## Editing content
+
+Almost everything you'd want to change lives in **`src/data/site.ts`**:
+
+- phone number and the prefilled WhatsApp messages
+- session times and seats per session
+- the four workshop experiences
+- the studio-by-the-sea features
+- Google reviews (quote them word for word)
+- address, Google Maps link and social links
+- **price**: `null` shows "Message us for the current workshop price". Set it to
+  `{ amount: 'LKR 5,000', note: 'per person' }` once the owner confirms the rate.
+
+Colours and fonts are CSS variables at the top of `src/styles/global.css`.
+
+## Page structure
+
+`src/pages/index.astro` lists the sections in order. Each section is a component in
+`src/components/`. `Drip.astro` draws the glaze-drip edges between sections.
+
+## Adding photos
+
+The site uses drawn illustrations (`src/components/Scene.astro`) until real photos arrive.
+To swap one for a photo:
+
+1. Put the photo in `src/assets/photos/` (create the folder).
+2. In the section, replace `<Scene … />` with Astro's image component, which resizes and
+   compresses automatically:
+
+```astro
+---
+import { Image } from 'astro:assets';
+import balcony from '../assets/photos/balcony.jpg';
+---
+<Image src={balcony} alt="The sea from the TAB Studio balcony" widths={[400, 800, 1200]} sizes="(max-width: 640px) 100vw, 40vw" />
+```
+
+## Still to confirm with the owner
+
+- Current workshop price and what it includes
+- Private session details (area covered, group size, price)
+- Opening days, cancellation, age and participant policies
+- Real photos and the logo files
+- The final domain (set `site` in `astro.config.mjs`)

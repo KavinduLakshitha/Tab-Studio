@@ -1,0 +1,206 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
+---
+
+<section id="sessions" class="sessions" aria-labelledby="sessions-title">
+  <div class="wrap">
+    <div class="sessions__head" data-reveal>
+      <h2 id="sessions-title" class="sessions__title">Pre-book your session <em>to secure your slot</em></h2>
+      <p class="seats"><span class="seats__num">{site.seatsPerSession}</span><span>seats per<br />session</span></p>
+    </div>
+
+    <ol class="times" data-reveal>
+      {site.sessions.map((s) => (
+        <li class="time">
+          <span class="time__name eyebrow">{s.name}</span>
+          <span class="time__range">{s.start}<span aria-hidden="true"> – </span><span class="visually-hidden"> to </span>{s.end}</span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="book" data-reveal>
+      <div class="book__copy">
+        <h3 class="book__title">Reservations are necessary</h3>
+        <p>
+          Tell us which session and day you'd like and we'll reply on WhatsApp to confirm your seat. Your place is
+          only booked once we've replied.
+        </p>
+        <p class="book__alt">
+          Prefer to call or use Telegram? <a href={site.contact.tel}>{site.contact.phoneDisplay}</a> ·
+          <a href={site.contact.telegram} target="_blank" rel="noopener">Telegram</a>
+        </p>
+      </div>
+
+      <form class="book__form" id="enquiry" action={`https://wa.me/${site.contact.phoneDigits}`} method="get" target="_blank">
+        <input type="hidden" name="text" value="Hi TAB Studio, I'd like to enquire about booking a pottery workshop." />
+        <label>
+          Session
+          <select name="session">
+            {site.sessions.map((s) => <option value={`${s.name} (${s.time})`}>{s.name} · {s.start} to {s.end}</option>)}
+          </select>
+        </label>
+        <div class="book__pair">
+          <label>
+            Day
+            <input type="date" name="date" />
+          </label>
+          <label>
+            People
+            <select name="people">
+              {people.map((n) => <option value={n}>{n}</option>)}
+            </select>
+          </label>
+        </div>
+        <button class="btn btn--olive" type="submit"><Icon name="whatsapp" /> Send enquiry on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ digits: site.contact.phoneDigits }}>
+  const form = document.getElementById('enquiry');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const date = data.get('date');
+    const lines = [
+      "Hi TAB Studio, I'd like to enquire about booking a pottery workshop.",
+      `Session: ${data.get('session')}`,
+      date ? `Day: ${new Date(date + 'T00:00').toDateString()}` : null,
+      `People: ${data.get('people')}`,
+    ].filter(Boolean);
+    const url = `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .sessions {
+    background: var(--ivory);
+    padding-block: clamp(40px, 6vw, 72px) clamp(64px, 9vw, 112px);
+  }
+  .sessions__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .sessions__title {
+    flex: 1 1 560px;
+    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+    line-height: 0.95;
+  }
+  .sessions__title em {
+    font-style: italic;
+    color: var(--olive);
+  }
+  .seats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 22px 14px 18px;
+    background: var(--peach);
+    border: 3px solid var(--espresso);
+    border-radius: 999px;
+    transform: rotate(-4deg);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .seats__num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: 3rem;
+    line-height: 1;
+  }
+  .times {
+    list-style: none;
+    margin: clamp(36px, 5vw, 56px) 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    border-top: 3px solid var(--espresso);
+  }
+  .time {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 0;
+    border-bottom: 3px solid var(--espresso);
+  }
+  .time__name {
+    color: var(--clay);
+  }
+  .time__range {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+  @media (min-width: 840px) {
+    .time + .time {
+      padding-left: 28px;
+      border-left: 3px solid var(--espresso);
+    }
+  }
+  .book {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .book__copy {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 520px;
+  }
+  .book__title {
+    font-style: italic;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+  }
+  .book__alt {
+    font-size: 1rem;
+    color: var(--espresso-soft);
+  }
+  .book__form {
+    flex: 1 1 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(22px, 3vw, 32px);
+    background: var(--sand);
+    border-radius: var(--radius);
+  }
+  .book__form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .book__pair {
+    display: grid;
+    grid-template-columns: 1fr 110px;
+    gap: 14px;
+  }
+  .book__form select,
+  .book__form input {
+    font: inherit;
+    font-weight: 400;
+    font-size: 1rem;
+    min-height: 50px;
+    padding: 10px 12px;
+    border: 2px solid var(--espresso);
+    border-radius: 12px;
+    background: var(--ivory);
+    color: var(--espresso);
+    min-width: 0;
+  }
+</style>

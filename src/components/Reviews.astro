@@ -1,0 +1,89 @@
+---
+import { site } from '../data/site';
+const [first, ...rest] = site.reviews;
+---
+
+<section class="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <h2 id="reviews-title" class="eyebrow reviews__label">What guests say</h2>
+    {first && (
+      <figure class="lead" data-reveal>
+        <blockquote>“{first.quote}”</blockquote>
+        <figcaption>{first.name} · on {first.source}</figcaption>
+      </figure>
+    )}
+    <div class="more" data-reveal>
+      {rest.map((r) => (
+        <figure class="small">
+          <blockquote>“{r.quote}”</blockquote>
+          <figcaption>{r.name} · on {r.source}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <a class="reviews__link" href={site.location.mapsUrl} target="_blank" rel="noopener">Read all reviews on Google</a>
+  </div>
+</section>
+
+<style>
+  .reviews {
+    background: var(--espresso);
+    color: var(--ivory);
+    padding-block: clamp(64px, 9vw, 112px);
+  }
+  .reviews__label {
+    color: var(--sea-glass);
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+  .lead {
+    margin: 0 auto;
+    max-width: 960px;
+    text-align: center;
+  }
+  .lead blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.6vw, 3rem);
+    line-height: 1.15;
+    color: var(--peach);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+  figcaption {
+    margin-top: 18px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .more {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 28px;
+    margin-top: clamp(40px, 6vw, 64px);
+  }
+  .small {
+    margin: 0;
+    padding: 26px 28px;
+    border: 2px solid rgba(251, 245, 236, 0.3);
+    border-radius: var(--radius);
+  }
+  .small:nth-child(2) {
+    border-radius: 140px 140px var(--radius) var(--radius);
+    padding: 64px 40px 28px;
+    text-align: center;
+  }
+  .small blockquote {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .reviews__link {
+    display: table;
+    margin: 40px auto 0;
+    padding: 10px 0;
+    font-weight: 700;
+    color: var(--sea-glass);
+  }
+</style>

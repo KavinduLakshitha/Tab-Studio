@@ -1,0 +1,93 @@
+---
+import { site } from '../data/site';
+const links = [
+  { href: '#workshops', label: 'Workshops' },
+  { href: '#studio', label: 'The studio' },
+  { href: '#sessions', label: 'Sessions' },
+  { href: '#visit', label: 'Visit' },
+];
+---
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a href="#top" class="brand" aria-label={`${site.name}, ${site.meaning}, back to top`}>
+      <span class="brand__name">TAB Studio</span>
+      <span class="brand__meaning script">The Art of Being</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--dark header__cta" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
+      Book a workshop
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    background: var(--sand);
+  }
+  .header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 28px;
+    padding-block: 18px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .brand__name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: 1.9rem;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    letter-spacing: -0.01em;
+  }
+  .brand__meaning {
+    font-size: 1.45rem;
+    color: var(--clay);
+    margin: -2px 0 0 28px;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-weight: 600;
+  }
+  .nav a {
+    display: inline-block;
+    padding: 10px 0;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 85% / 0 2px no-repeat;
+    transition: background-size 0.25s ease;
+  }
+  .nav a:hover {
+    background-size: 100% 2px;
+  }
+  @media (max-width: 760px) {
+    nav {
+      order: 3;
+      width: 100%;
+    }
+    .nav {
+      gap: 0 20px;
+      font-size: 1rem;
+    }
+    .header__cta {
+      min-height: 46px;
+      padding: 10px 18px;
+      font-size: 1rem;
+    }
+  }
+</style>

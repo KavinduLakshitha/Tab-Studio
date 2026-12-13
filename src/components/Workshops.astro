@@ -1,0 +1,130 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="workshops" class="workshops" aria-labelledby="workshops-title">
+  <div class="wrap workshops__inner">
+    <div class="workshops__side" data-reveal>
+      <p class="eyebrow">The workshop</p>
+      <h2 id="workshops-title" class="workshops__title">What's on the <em>wheel</em></h2>
+      <p class="workshops__lede">
+        Our two-hour workshops cover four ways into clay. Not sure where to start? Message us and we'll help
+        you choose.
+      </p>
+      <div class="price">
+        {site.price ? (
+          <>
+            <p class="price__amount">{site.price.amount}</p>
+            {site.price.note && <p class="price__note">{site.price.note}</p>}
+          </>
+        ) : (
+          <p class="price__note">Message us for the current workshop price.</p>
+        )}
+      </div>
+      <a class="btn btn--dark" href={site.contact.whatsapp.question} target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Ask about a session
+      </a>
+    </div>
+
+    <ol class="menu" data-reveal>
+      {site.workshops.map((w, i) => (
+        <li class="menu__item">
+          <span class="menu__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="menu__title">{w.title}</h3>
+            <p>{w.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .workshops {
+    background: var(--peach);
+    padding-block: clamp(56px, 8vw, 96px) clamp(40px, 6vw, 72px);
+  }
+  .workshops__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: flex-start;
+  }
+  .workshops__side {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .workshops__side .eyebrow {
+    color: var(--clay);
+  }
+  .workshops__title {
+    font-size: clamp(2.8rem, 5.6vw, 4.8rem);
+    line-height: 0.95;
+  }
+  .workshops__title em {
+    font-style: italic;
+    color: var(--clay);
+  }
+  .workshops__lede {
+    max-width: 380px;
+  }
+  .price {
+    border-top: 2px dashed var(--espresso-soft);
+    border-bottom: 2px dashed var(--espresso-soft);
+    padding: 14px 0;
+    width: 100%;
+    max-width: 380px;
+  }
+  .price__amount {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2rem;
+  }
+  .price__note {
+    font-style: italic;
+  }
+  .menu {
+    flex: 2 1 540px;
+    min-width: 0;
+    list-style: none;
+    margin: 0;
+    padding: clamp(24px, 4vw, 44px);
+    background: var(--ivory);
+    border: 3px solid var(--espresso);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .menu__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    padding-bottom: 24px;
+    border-bottom: 2px dotted var(--espresso-soft);
+  }
+  .menu__item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .menu__num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.6rem;
+    line-height: 1.1;
+    color: var(--clay);
+  }
+  .menu__title {
+    font-style: italic;
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+</style>

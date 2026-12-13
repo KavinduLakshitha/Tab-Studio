@@ -1,0 +1,147 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="visit" class="visit" aria-labelledby="visit-title">
+  <div class="wrap visit__inner">
+    <div class="visit__copy" data-reveal>
+      <h2 id="visit-title" class="visit__title">Create. Relax. Breathe. <em>By the sea.</em></h2>
+      <div class="visit__cols">
+        <div>
+          <p class="eyebrow visit__label">Where</p>
+          <address>
+            {site.location.address.map((line) => <span>{line}</span>)}
+          </address>
+          <a class="visit__map" href={site.location.mapsUrl} target="_blank" rel="noopener">
+            <Icon name="pin" /> Open in Google Maps
+          </a>
+        </div>
+        <div>
+          <p class="eyebrow visit__label">Sessions</p>
+          <ul class="visit__times">
+            {site.sessions.map((s) => <li>{s.name} · {s.start} to {s.end}</li>)}
+          </ul>
+          <p class="visit__note">Reservations are necessary.</p>
+        </div>
+      </div>
+      <div class="visit__actions">
+        <a class="btn btn--dark" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
+          <Icon name="whatsapp" /> Book a workshop
+        </a>
+        <a class="btn btn--outline" href={site.contact.tel}><Icon name="phone" /> {site.contact.phoneDisplay}</a>
+      </div>
+    </div>
+
+    <a class="mapcard" href={site.location.mapsUrl} target="_blank" rel="noopener" aria-label="Open TAB Studio in Google Maps" data-reveal>
+      <svg viewBox="0 0 520 420" aria-hidden="true">
+        <rect width="520" height="420" fill="#fbf5ec" />
+        <path d="M0 300 C 90 270, 170 340, 260 305 S 420 260, 520 300 V420 H0Z" fill="#a9cdc6" />
+        <path d="M0 316 C 90 286, 170 356, 260 321 S 420 276, 520 316" stroke="#fbf5ec" stroke-width="3" fill="none" stroke-dasharray="10 8" />
+        <path d="M30 80 C 150 100, 300 60, 500 120" stroke="#2e211a" stroke-width="10" stroke-linecap="round" fill="none" />
+        <path d="M300 100 C 300 170, 280 220, 262 290" stroke="#2e211a" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round" fill="none" />
+        <circle cx="296" cy="175" r="22" fill="#575d33" stroke="#2e211a" stroke-width="3" />
+        <circle cx="296" cy="175" r="8" fill="#fbf5ec" />
+        <text x="328" y="183" font-family="Allura, cursive" font-size="40" fill="#2e211a">TAB Studio</text>
+        <text x="150" y="58" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="17" fill="#2e211a">Galle–Matara Road (A2)</text>
+        <text x="96" y="388" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="22" fill="#2e211a">Unawatuna beach</text>
+      </svg>
+      <span class="mapcard__hint">Not to scale · tap for directions</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .visit {
+    background: var(--sand);
+    padding-block: clamp(64px, 9vw, 112px);
+  }
+  .visit__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+  }
+  .visit__copy {
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+  .visit__title {
+    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+    line-height: 0.95;
+  }
+  .visit__title em {
+    font-style: italic;
+    color: var(--olive);
+  }
+  .visit__cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 48px;
+    margin: 36px 0;
+  }
+  .visit__cols > div {
+    flex: 1 1 220px;
+  }
+  .visit__label {
+    color: var(--clay);
+    margin-bottom: 8px;
+  }
+  address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+  }
+  .visit__map {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 8px;
+    font-weight: 700;
+  }
+  .visit__map svg {
+    width: 20px;
+  }
+  .visit__times {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .visit__note {
+    margin-top: 8px;
+    font-style: italic;
+  }
+  .visit__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .mapcard {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    padding: 14px;
+    background: var(--ivory);
+    border: 3px solid var(--espresso);
+    border-radius: 120px 24px 120px 24px;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+  }
+  .mapcard:hover {
+    transform: rotate(-1deg);
+  }
+  .mapcard svg {
+    width: 100%;
+    height: auto;
+    border-radius: 106px 12px 106px 12px;
+  }
+  .mapcard__hint {
+    text-align: center;
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+</style>
