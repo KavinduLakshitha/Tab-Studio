@@ -1,12 +1,13 @@
 ---
 import { site } from '../data/site';
 import Scene from './Scene.astro';
+import Icon from './Icon.astro';
 ---
 
 <section id="studio" class="studio" aria-labelledby="studio-title">
   <div class="wrap">
     <div class="studio__head" data-reveal>
-      <p class="eyebrow">The studio</p>
+      <p class="eyebrow studio__eyebrow"><Icon name="sea" class="studio__sea" /> The studio</p>
       <h2 id="studio-title" class="studio__title">Clay on the table, <em>sea on the horizon.</em></h2>
     </div>
 
@@ -42,9 +43,17 @@ import Scene from './Scene.astro';
     color: var(--ivory);
     padding-block: clamp(32px, 5vw, 56px) clamp(64px, 9vw, 112px);
   }
-  .studio__head .eyebrow {
+  .studio__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     color: var(--peach);
     margin-bottom: 14px;
+  }
+  .studio__eyebrow :global(.studio__sea) {
+    width: 40px;
+    height: 40px;
+    color: var(--sea-glass);
   }
   .studio__title {
     font-size: clamp(2.6rem, 6vw, 5.2rem);

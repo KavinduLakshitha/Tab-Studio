@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import Icon from './Icon.astro';
 const links = [
   { href: '#workshops', label: 'Workshops' },
   { href: '#studio', label: 'The studio' },
@@ -11,8 +12,11 @@ const links = [
 <header class="header">
   <div class="wrap header__inner">
     <a href="#top" class="brand" aria-label={`${site.name}, ${site.meaning}, back to top`}>
-      <span class="brand__name">TAB Studio</span>
-      <span class="brand__meaning script">The Art of Being</span>
+      <Icon name="wheel" class="brand__icon" />
+      <span class="brand__text">
+        <span class="brand__name">TAB Studio</span>
+        <span class="brand__meaning script">The Art of Being</span>
+      </span>
     </a>
     <nav aria-label="Main">
       <ul class="nav">
@@ -39,9 +43,19 @@ const links = [
   }
   .brand {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
     line-height: 1;
+  }
+  .brand :global(.brand__icon) {
+    width: 46px;
+    height: 46px;
+    color: var(--clay);
+  }
+  .brand__text {
+    display: flex;
+    flex-direction: column;
   }
   .brand__name {
     font-family: var(--font-display);

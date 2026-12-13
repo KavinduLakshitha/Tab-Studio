@@ -28,7 +28,18 @@ const year = new Date().getFullYear();
       ))}
     </div>
   </div>
-  <p class="wrap footer__small">© {year} TAB Studio, The Art of Being</p>
+  <div class="wrap footer__small">
+    <p>© {year} TAB Studio, The Art of Being</p>
+    <p class="footer__credits">
+      Icons from <a href="https://thenounproject.com" target="_blank" rel="noopener">Noun Project</a> (CC BY 3.0):{' '}
+      {site.iconCredits.map((c, i) => (
+        <>
+          {i > 0 && ', '}
+          <a href={c.url} target="_blank" rel="noopener">{c.what.toLowerCase()} by {c.by}</a>
+        </>
+      ))}. Brand logos from <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a>.
+    </p>
+  </div>
 </footer>
 
 <style>
@@ -86,12 +97,19 @@ const year = new Date().getFullYear();
     display: flex;
     flex-direction: column;
   }
-  .footer__contact svg {
+  .footer__contact :global(.icon) {
     width: 20px;
+    height: 20px;
   }
   .footer__small {
     margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
     font-size: 0.875rem;
-    opacity: 0.75;
+    color: rgba(251, 245, 236, 0.75);
+  }
+  .footer__credits a {
+    color: inherit;
   }
 </style>

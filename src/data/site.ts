@@ -59,18 +59,22 @@ export const site = {
   workshops: [
     {
       title: 'Pottery wheel throwing',
+      icon: 'wheel' as const,
       text: 'Sit at the wheel, centre the clay and pull up your first pot with a potter beside you.',
     },
     {
       title: 'Hand building techniques',
+      icon: 'hand-building' as const,
       text: 'Pinch, coil and slab. Shape cups, bowls and little sculptures without a wheel.',
     },
     {
       title: 'Paint your own pottery',
+      icon: 'paint' as const,
       text: 'Choose a piece and glaze it in your own colours, patterns and ideas.',
     },
     {
       title: 'Clay, ceramics & culture',
+      icon: 'amphora' as const,
       text: 'Learn the basics of clay and ceramics, and the craft traditions behind them.',
     },
   ],
@@ -82,6 +86,17 @@ export const site = {
     { title: 'Boosts creativity', text: 'The sound of the waves helps you feel inspired and present.' },
     { title: 'Relax & reconnect', text: 'A peaceful, mindful escape from the daily routine.' },
     { title: 'A mindful break', text: 'Slow down, be in the moment and enjoy something hands-on.' },
+  ],
+
+  /**
+   * Icon credits. Free Noun Project icons are CC BY 3.0 and must be credited.
+   * Remove an entry if you replace that icon or buy a Noun Pro licence.
+   */
+  iconCredits: [
+    { what: 'Pottery icons', by: 'Vectorstall', url: 'https://thenounproject.com/browse/collection-icon/pottery-ceramic-classes-line-glyphs-114192/' },
+    { what: 'Sea', by: 'iconisme', url: 'https://thenounproject.com/icon/sea-8369433/' },
+    { what: 'Location pin', by: 'Jason Santos', url: 'https://thenounproject.com/icon/location-pin-3994185/' },
+    { what: 'Phone', by: 'komsiatun', url: 'https://thenounproject.com/icon/phone-call-8015924/' },
   ],
 
   /** Real Google reviews, quoted word for word. */
@@ -108,3 +123,4 @@ export const site = {
 };
 
 export type Site = typeof site;
+export type WorkshopIcon = 'wheel' | 'hand-building' | 'paint' | 'amphora';

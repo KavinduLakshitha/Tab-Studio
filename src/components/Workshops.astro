@@ -28,9 +28,9 @@ import Icon from './Icon.astro';
     </div>
 
     <ol class="menu" data-reveal>
-      {site.workshops.map((w, i) => (
+      {site.workshops.map((w) => (
         <li class="menu__item">
-          <span class="menu__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <Icon name={w.icon} class="menu__icon" />
           <div>
             <h3 class="menu__title">{w.title}</h3>
             <p>{w.text}</p>
@@ -105,7 +105,8 @@ import Icon from './Icon.astro';
   .menu__item {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 18px;
+    gap: 22px;
+    align-items: start;
     padding-bottom: 24px;
     border-bottom: 2px dotted var(--espresso-soft);
   }
@@ -113,12 +114,9 @@ import Icon from './Icon.astro';
     border-bottom: 0;
     padding-bottom: 0;
   }
-  .menu__num {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 800;
-    font-size: 1.6rem;
-    line-height: 1.1;
+  .menu__item :global(.menu__icon) {
+    width: 56px;
+    height: 56px;
     color: var(--clay);
   }
   .menu__title {

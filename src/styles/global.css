@@ -137,10 +137,21 @@ svg {
 .btn:hover {
   transform: translateY(-2px);
 }
-.btn svg {
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+svg.icon {
+  background: none;
+}
+.btn .icon {
   width: 22px;
   height: 22px;
-  flex: none;
 }
 .btn--dark {
   background: var(--espresso);

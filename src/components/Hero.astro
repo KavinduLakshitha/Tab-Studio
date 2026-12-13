@@ -91,11 +91,12 @@ import Scene from './Scene.astro';
     font-weight: 700;
     text-decoration: none;
   }
-  .hero__secondary svg {
+  .hero__secondary :global(.icon) {
     width: 20px;
+    height: 20px;
     transition: transform 0.2s ease;
   }
-  .hero__secondary:hover svg {
+  .hero__secondary:hover :global(.icon) {
     transform: translateX(4px);
   }
   .hero__art {
