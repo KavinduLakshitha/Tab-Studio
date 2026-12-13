@@ -6,10 +6,10 @@ import Icon from './Icon.astro';
 <section id="visit" class="visit" aria-labelledby="visit-title">
   <div class="wrap visit__inner">
     <div class="visit__copy" data-reveal>
-      <h2 id="visit-title" class="visit__title">Create. Relax. Breathe. <em>By the sea.</em></h2>
+      <h2 id="visit-title" class="visit__title">How to <em>find us</em></h2>
       <div class="visit__cols">
         <div>
-          <p class="eyebrow visit__label">Where</p>
+          <p class="eyebrow visit__label">Address</p>
           <address>
             {site.location.address.map((line) => <span>{line}</span>)}
           </address>
@@ -18,16 +18,13 @@ import Icon from './Icon.astro';
           </a>
         </div>
         <div>
-          <p class="eyebrow visit__label">Sessions</p>
-          <dl class="visit__times">
-            {site.sessions.map((s) => <><dt>{s.name}</dt><dd>{s.start} to {s.end}</dd></>)}
-          </dl>
-          <p class="visit__note">Reservations are necessary.</p>
+          <p class="eyebrow visit__label">Before you come</p>
+          <p>Reservations are necessary, so message us first and we'll hold a seat for you.</p>
         </div>
       </div>
       <div class="visit__actions">
         <a class="btn btn--dark" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
-          <Icon name="whatsapp" /> Book a workshop
+          <Icon name="whatsapp" /> Book on WhatsApp
         </a>
         <a class="btn btn--outline" href={site.contact.tel}><Icon name="phone" /> {site.contact.phoneDisplay}</a>
       </div>
@@ -54,12 +51,12 @@ import Icon from './Icon.astro';
 <style>
   .visit {
     background: var(--sand);
-    padding-block: clamp(64px, 9vw, 112px);
+    padding-block: var(--section-y);
   }
   .visit__inner {
     display: flex;
     flex-wrap: wrap;
-    gap: 48px;
+    gap: var(--s-6);
     align-items: center;
   }
   .visit__copy {
@@ -77,15 +74,15 @@ import Icon from './Icon.astro';
   .visit__cols {
     display: flex;
     flex-wrap: wrap;
-    gap: 28px 48px;
-    margin: 36px 0;
+    gap: var(--s-5) var(--s-6);
+    margin: var(--s-5) 0;
   }
   .visit__cols > div {
     flex: 1 1 220px;
   }
   .visit__label {
     color: var(--clay);
-    margin-bottom: 8px;
+    margin-bottom: var(--s-1);
   }
   address {
     font-style: normal;
@@ -103,22 +100,6 @@ import Icon from './Icon.astro';
   .visit__map :global(.icon) {
     width: 20px;
     height: 20px;
-  }
-  .visit__times {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 2px 18px;
-    margin: 0;
-  }
-  .visit__times dt {
-    font-weight: 700;
-  }
-  .visit__times dd {
-    margin: 0;
-  }
-  .visit__note {
-    margin-top: 8px;
-    font-style: italic;
   }
   .visit__actions {
     display: flex;

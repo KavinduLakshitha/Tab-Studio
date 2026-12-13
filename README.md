@@ -51,10 +51,29 @@ import balcony from '../assets/photos/balcony.jpg';
 <Image src={balcony} alt="The sea from the TAB Studio balcony" widths={[400, 800, 1200]} sizes="(max-width: 640px) 100vw, 40vw" />
 ```
 
+### Teacher photo and gallery
+
+These two need no code changes:
+
+- **Teacher photo:** save it as `src/assets/teacher.jpg` (or `.png` / `.webp`). The
+  "Who you'll work with" section picks it up. Add a bio in `teacher.bio` in `src/data/site.ts`.
+- **Gallery:** drop images into `src/assets/gallery/`. They show in file-name order. To give
+  one proper alt text, or credit a guest who sent it, add an entry to `gallery` in
+  `src/data/site.ts`, keyed by file name:
+
+```ts
+gallery: {
+  '01-bowls.jpg': { alt: 'Three glazed bowls drying on a shelf' },
+  '02-wheel.jpg': { alt: 'A guest throwing a pot on the wheel', credit: 'Mike Foy' },
+},
+```
+
+Only use a guest's photo (for example from a Google review) with their permission.
+
 ## Still to confirm with the owner
 
 - Current workshop price and what it includes
 - Private session details (area covered, group size, price)
 - Opening days, cancellation, age and participant policies
-- Real photos and the logo files
+- Real photos, a photo of Malshi and a short bio, and the logo files
 - The final domain (set `site` in `astro.config.mjs`)

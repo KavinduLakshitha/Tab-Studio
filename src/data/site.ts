@@ -80,13 +80,28 @@ export const site = {
   ],
 
   studioFeatures: [
-    { title: 'Beachside', text: 'Just steps from the ocean in Unawatuna.' },
-    { title: 'Sea view', text: 'A calm, open view of the ocean from the studio balcony.' },
-    { title: 'Fresh sea breeze', text: 'Work, breathe and create in a naturally refreshing space.' },
-    { title: 'Boosts creativity', text: 'The sound of the waves helps you feel inspired and present.' },
-    { title: 'Relax & reconnect', text: 'A peaceful, mindful escape from the daily routine.' },
-    { title: 'A mindful break', text: 'Slow down, be in the moment and enjoy something hands-on.' },
+    { title: 'Steps from the ocean', text: "The studio is a short walk from the beach, and you can see the sea from the balcony." },
+    { title: 'A sea breeze', text: 'Fresh air comes in off the water while you work.' },
+    { title: 'Time to slow down', text: 'Two hours with your hands in the clay and not much else to think about.' },
   ],
+
+  /**
+   * The person who leads the sessions. Guests name Malshi in their Google
+   * reviews. Add a short bio in the studio's own words when there is one,
+   * and put her photo at src/assets/teacher.jpg (or .png/.webp).
+   */
+  teacher: {
+    name: 'Malshi',
+    bio: null as null | string,
+    photoAlt: 'Malshi at the potter\'s wheel in TAB Studio',
+  },
+
+  /**
+   * Gallery photos live in src/assets/gallery/. Any image dropped in there
+   * shows up on the page. Add an entry here, keyed by file name, to give it
+   * proper alt text and, for a guest's photo, a credit.
+   */
+  gallery: {} as Record<string, { alt: string; credit?: string }>,
 
   /**
    * Icon credits. Free Noun Project icons are CC BY 3.0 and must be credited.

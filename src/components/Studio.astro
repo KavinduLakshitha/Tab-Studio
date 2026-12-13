@@ -41,14 +41,14 @@ import Icon from './Icon.astro';
   .studio {
     background: var(--olive);
     color: var(--ivory);
-    padding-block: clamp(32px, 5vw, 56px) clamp(64px, 9vw, 112px);
+    padding-block: var(--s-5) var(--section-y);
   }
   .studio__eyebrow {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--s-2);
     color: var(--peach);
-    margin-bottom: 14px;
+    margin-bottom: var(--s-3);
   }
   .studio__eyebrow :global(.studio__sea) {
     width: 40px;
@@ -65,17 +65,17 @@ import Icon from './Icon.astro';
     color: var(--sea-glass);
   }
   .studio__art {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px;
-    align-items: flex-end;
-    margin-block: clamp(40px, 6vw, 64px);
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: var(--s-5);
+    align-items: end;
+    margin-block: var(--s-7);
   }
   .frame {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--s-2);
     min-width: 0;
   }
   .frame > :global(svg) {
@@ -87,35 +87,28 @@ import Icon from './Icon.astro';
     font-style: italic;
     font-weight: 600;
   }
-  .frame--circle {
-    flex: 1 1 240px;
-  }
   .frame--circle > :global(svg) {
     aspect-ratio: 1;
     border-radius: 50%;
   }
-  .frame--arch {
-    flex: 1.4 1 320px;
-  }
   .frame--arch > :global(svg) {
     aspect-ratio: 4 / 5;
     border-radius: 999px 999px 24px 24px;
-  }
-  .frame--soft {
-    flex: 1 1 240px;
   }
   .frame--soft > :global(svg) {
     aspect-ratio: 3 / 4;
     border-radius: 24px;
   }
   @media (max-width: 640px) {
+    .studio__art {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-4) var(--s-3);
+    }
     .frame--arch {
       order: -1;
-      flex-basis: 100%;
-    }
-    .frame--circle,
-    .frame--soft {
-      flex: 1 1 40%;
+      grid-column: 1 / -1;
+      width: min(100%, 360px);
+      justify-self: center;
     }
     .frame figcaption {
       font-size: 0.95rem;
@@ -123,20 +116,26 @@ import Icon from './Icon.astro';
   }
   .features {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    gap: 28px 48px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-5) var(--s-6);
     margin: 0;
+  }
+  @media (max-width: 720px) {
+    .features {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
   }
   .feature {
     border-top: 2px solid rgba(251, 245, 236, 0.35);
-    padding-top: 16px;
+    padding-top: var(--s-3);
   }
   .feature dt {
     font-family: var(--font-display);
     font-style: italic;
     font-weight: 800;
     font-size: 1.6rem;
-    margin-bottom: 6px;
+    margin-bottom: var(--s-1);
   }
   .feature dd {
     margin: 0;

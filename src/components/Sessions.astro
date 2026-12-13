@@ -1,14 +1,17 @@
 ---
 import { site } from '../data/site';
 import Icon from './Icon.astro';
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const say = (n: number) => words[n] ?? String(n);
+const sessionCount = say(site.sessions.length);
 const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
 ---
 
 <section id="sessions" class="sessions" aria-labelledby="sessions-title">
   <div class="wrap">
     <div class="sessions__head" data-reveal>
-      <h2 id="sessions-title" class="sessions__title">Pre-book your session <em>to secure your slot</em></h2>
-      <p class="seats"><span class="seats__num">{site.seatsPerSession}</span><span>seats per<br />session</span></p>
+      <p class="eyebrow sessions__eyebrow">Sessions</p>
+      <h2 id="sessions-title" class="sessions__title">{sessionCount[0].toUpperCase() + sessionCount.slice(1)} sessions, <em>{say(site.seatsPerSession)} seats in each</em></h2>
     </div>
 
     <ol class="times" data-reveal>
@@ -24,11 +27,11 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
       <div class="book__copy">
         <h3 class="book__title">Reservations are necessary</h3>
         <p>
-          Tell us which session and day you'd like and we'll reply on WhatsApp to confirm your seat. Your place is
-          only booked once we've replied.
+          Tell us the session and day you'd like, and we'll reply on WhatsApp to confirm. Your seat is booked once
+          we've replied.
         </p>
         <p class="book__alt">
-          Prefer to call? Ring <a href={site.contact.tel}>{site.contact.phoneDisplay}</a>, or message us on
+          You can also call us on <a href={site.contact.tel}>{site.contact.phoneDisplay}</a> or message us on{' '}
           <a href={site.contact.telegram} target="_blank" rel="noopener">Telegram</a>.
         </p>
       </div>
@@ -53,7 +56,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
             </select>
           </label>
         </div>
-        <button class="btn btn--olive" type="submit"><Icon name="whatsapp" /> Send enquiry on WhatsApp</button>
+        <button class="btn btn--olive" type="submit"><Icon name="whatsapp" /> Send on WhatsApp</button>
       </form>
     </div>
   </div>
@@ -79,17 +82,13 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
 <style>
   .sessions {
     background: var(--ivory);
-    padding-block: clamp(40px, 6vw, 72px) clamp(64px, 9vw, 112px);
+    padding-block: var(--s-6) var(--section-y);
   }
-  .sessions__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
+  .sessions__eyebrow {
+    color: var(--clay);
+    margin-bottom: var(--s-3);
   }
   .sessions__title {
-    flex: 1 1 560px;
     font-size: clamp(2.6rem, 5.6vw, 4.8rem);
     line-height: 0.95;
   }
@@ -97,38 +96,19 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
     font-style: italic;
     color: var(--olive);
   }
-  .seats {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 22px 14px 18px;
-    background: var(--peach);
-    border: 3px solid var(--espresso);
-    border-radius: 999px;
-    transform: rotate(-4deg);
-    font-weight: 700;
-    line-height: 1.15;
-  }
-  .seats__num {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 900;
-    font-size: 3rem;
-    line-height: 1;
-  }
   .times {
     list-style: none;
-    margin: clamp(36px, 5vw, 56px) 0;
+    margin: var(--s-7) 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    grid-template-columns: repeat(3, 1fr);
     border-top: 3px solid var(--espresso);
   }
   .time {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 22px 0;
+    gap: var(--s-1);
+    padding: var(--s-4) 0;
     border-bottom: 3px solid var(--espresso);
   }
   .time__name {
@@ -138,27 +118,32 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
     font-family: var(--font-display);
     font-style: italic;
     font-weight: 800;
-    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-size: clamp(1.9rem, 4vw, 3.4rem);
     line-height: 1;
     font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
   }
-  @media (min-width: 840px) {
+  @media (max-width: 639px) {
+    .times {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (min-width: 640px) {
     .time + .time {
-      padding-left: 28px;
+      padding-left: var(--s-5);
       border-left: 3px solid var(--espresso);
     }
   }
   .book {
     display: flex;
     flex-wrap: wrap;
-    gap: 40px;
+    gap: var(--s-6);
     align-items: flex-start;
   }
   .book__copy {
     flex: 1 1 360px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: var(--s-3);
     max-width: 520px;
   }
   .book__title {
@@ -173,22 +158,22 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
     flex: 1 1 380px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: clamp(22px, 3vw, 32px);
+    gap: var(--s-3);
+    padding: clamp(var(--s-4), 3vw, var(--s-5));
     background: var(--sand);
     border-radius: var(--radius);
   }
   .book__form label {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--s-1);
     font-weight: 700;
     font-size: 0.95rem;
   }
   .book__pair {
     display: grid;
     grid-template-columns: 1fr 110px;
-    gap: 14px;
+    gap: var(--s-3);
   }
   .book__form select,
   .book__form input {

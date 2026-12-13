@@ -28,15 +28,13 @@ const [first, ...rest] = site.reviews;
   .reviews {
     background: var(--espresso);
     color: var(--ivory);
-    padding-block: clamp(64px, 9vw, 112px);
+    padding-block: var(--section-y);
   }
   .reviews__label {
     color: var(--sea-glass);
     text-align: center;
     font-family: var(--font-body);
-    font-size: 0.8125rem;
-    line-height: 1.6;
-    margin-bottom: 28px;
+    margin-bottom: var(--s-4);
   }
   .lead {
     margin: 0 auto;
@@ -54,7 +52,7 @@ const [first, ...rest] = site.reviews;
     font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
   }
   figcaption {
-    margin-top: 18px;
+    margin-top: var(--s-3);
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -71,18 +69,18 @@ const [first, ...rest] = site.reviews;
   .more {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 28px;
-    margin-top: clamp(40px, 6vw, 64px);
+    gap: var(--s-4);
+    margin-top: var(--s-7);
   }
   .small {
     margin: 0;
-    padding: 26px 28px;
+    padding: var(--s-5);
     border: 2px solid rgba(251, 245, 236, 0.3);
     border-radius: var(--radius);
   }
   .small:nth-child(2) {
     border-radius: 140px 140px var(--radius) var(--radius);
-    padding: 64px 40px 28px;
+    padding: 64px var(--s-6) var(--s-5);
     text-align: center;
   }
   .small blockquote {
@@ -91,7 +89,7 @@ const [first, ...rest] = site.reviews;
   }
   .reviews__link {
     display: table;
-    margin: 40px auto 0;
+    margin: var(--s-6) auto 0;
     padding: 10px 0;
     font-weight: 700;
     color: var(--sea-glass);

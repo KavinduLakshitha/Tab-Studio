@@ -3,18 +3,15 @@ import { site } from '../data/site';
 ---
 
 <section class="intro" aria-labelledby="intro-title">
-  <ul class="strip wrap" aria-label="What you can do at the studio">
-    {site.workshops.map((w) => <li>{w.title}</li>)}
-  </ul>
   <div class="wrap intro__body" data-reveal>
-    <h2 id="intro-title" class="intro__title">More than just <em>a workshop</em></h2>
+    <h2 id="intro-title" class="intro__title">Why we call it <em>The Art of Being</em></h2>
     <div class="intro__text">
       <p>
-        TAB stands for <strong>The Art of Being</strong>. Our hands-on pottery sessions in {site.town} are a
-        chance to slow down, be in the moment and enjoy a hands-on, healing experience, with the sound of the
-        waves never far away.
+        TAB is short for <strong>The Art of Being</strong>. A session here is two hours of working with your
+        hands, at your own pace, in a studio near the beach in {site.town}. You can hear the waves from the
+        table.
       </p>
-      <p class="intro__script script">Shape your ideas, feel the clay and take home a piece of you!</p>
+      <p class="intro__script script">Take home a piece of you</p>
     </div>
   </div>
 </section>
@@ -23,45 +20,17 @@ import { site } from '../data/site';
   .intro {
     background: var(--espresso);
     color: var(--ivory);
-    padding-bottom: clamp(56px, 8vw, 96px);
-  }
-  .strip {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 0;
-    margin: 0 auto;
-    padding-top: 4px;
-    padding-bottom: clamp(40px, 6vw, 72px);
-    list-style: none;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--peach);
-  }
-  .strip li {
-    display: flex;
-    align-items: center;
-  }
-  .strip li + li::before {
-    content: '';
-    width: 30px;
-    height: 10px;
-    margin: 0 18px;
-    background: var(--sea-glass);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 10'%3E%3Cpath d='M1 5c3.5-4 7-4 10.5 0s7 4 10.5 0 5-3 7-2' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 10'%3E%3Cpath d='M1 5c3.5-4 7-4 10.5 0s7 4 10.5 0 5-3 7-2' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    padding-block: var(--s-6) var(--section-y);
   }
   .intro__body {
     display: flex;
     flex-wrap: wrap;
-    gap: 32px 64px;
+    gap: var(--s-5) var(--s-7);
     align-items: flex-start;
   }
   .intro__title {
     flex: 1 1 420px;
-    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
     line-height: 0.95;
   }
   .intro__title em {
@@ -72,7 +41,7 @@ import { site } from '../data/site';
     flex: 1 1 380px;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: var(--s-4);
     font-size: 1.2rem;
   }
   .intro__script {

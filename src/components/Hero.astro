@@ -9,18 +9,18 @@ import Scene from './Scene.astro';
     <div class="hero__copy">
       <p class="hero__where eyebrow">Pottery workshops in {site.town}, Sri Lanka</p>
       <h1 id="hero-title" class="hero__title">
-        A creative experience <em>by the sea.</em>
+        Clay, a wheel and <em>the sea next door.</em>
       </h1>
       <div class="hero__row">
         <p class="hero__lede">
-          Slow down, feel the clay and make something that's yours, in a small studio just steps from the ocean.
-          Only {site.seatsPerSession} seats per session.
+          Two-hour pottery workshops in a small studio a few steps from the ocean. Each session has {site.seatsPerSession}
+          seats.
         </p>
         <div class="hero__actions">
           <a class="btn btn--dark" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
-            <Icon name="whatsapp" /> Book a workshop
+            <Icon name="whatsapp" /> Book on WhatsApp
           </a>
-          <a class="hero__secondary" href="#studio">Explore the studio <Icon name="arrow" /></a>
+          <a class="hero__secondary" href="#workshops">See the workshops <Icon name="arrow" /></a>
         </div>
       </div>
     </div>
@@ -41,9 +41,9 @@ import Scene from './Scene.astro';
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 40px;
-    padding-top: clamp(16px, 4vw, 40px);
-    padding-bottom: 24px;
+    gap: var(--s-6);
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-4);
   }
   .hero__copy {
     flex: 1 1 560px;
@@ -52,7 +52,7 @@ import Scene from './Scene.astro';
   }
   .hero__where {
     color: var(--clay);
-    margin-bottom: 18px;
+    margin-bottom: var(--s-3);
   }
   .hero__title {
     font-size: clamp(3.2rem, 8.2vw, 7.4rem);
@@ -68,8 +68,8 @@ import Scene from './Scene.astro';
   .hero__row {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px 32px;
-    margin-top: 32px;
+    gap: var(--s-4) var(--s-5);
+    margin-top: var(--s-5);
     align-items: flex-start;
   }
   .hero__lede {
@@ -81,7 +81,7 @@ import Scene from './Scene.astro';
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: var(--s-2);
   }
   .hero__secondary {
     display: inline-flex;
