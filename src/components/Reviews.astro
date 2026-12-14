@@ -5,7 +5,7 @@ const [first, ...rest] = site.reviews;
 
 <section class="reviews" aria-labelledby="reviews-title">
   <div class="wrap">
-    <h2 id="reviews-title" class="eyebrow reviews__label">What guests say</h2>
+    <h2 id="reviews-title" class="visually-hidden">What guests say</h2>
     {first && (
       <figure class="lead" data-reveal>
         <blockquote>“{first.quote}”</blockquote>
@@ -29,12 +29,6 @@ const [first, ...rest] = site.reviews;
     background: var(--espresso);
     color: var(--ivory);
     padding-block: var(--section-y);
-  }
-  .reviews__label {
-    color: var(--sea-glass);
-    text-align: center;
-    font-family: var(--font-body);
-    margin-bottom: var(--s-4);
   }
   .lead {
     margin: 0 auto;
