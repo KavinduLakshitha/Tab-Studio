@@ -18,7 +18,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
       {site.sessions.map((s) => (
         <li class="time">
           <span class="time__name eyebrow">{s.name}</span>
-          <span class="time__range">{s.start}<span aria-hidden="true"> – </span><span class="visually-hidden"> to </span>{s.end}</span>
+          <span class="time__range">{s.start}<span aria-hidden="true"> - </span><span class="visually-hidden"> to </span>{s.end}</span>
         </li>
       ))}
     </ol>

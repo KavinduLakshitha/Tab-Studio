@@ -51,9 +51,9 @@ export const site = {
   seatsPerSession: 6,
 
   sessions: [
-    { name: 'Morning', time: '09:00 – 11:00', start: '9 AM', end: '11 AM' },
-    { name: 'Midday', time: '12:00 – 14:00', start: '12 PM', end: '2 PM' },
-    { name: 'Afternoon', time: '15:00 – 17:00', start: '3 PM', end: '5 PM' },
+    { name: 'Morning', time: '09:00 - 11:00', start: '9 AM', end: '11 AM' },
+    { name: 'Midday', time: '12:00 - 14:00', start: '12 PM', end: '2 PM' },
+    { name: 'Afternoon', time: '15:00 - 17:00', start: '3 PM', end: '5 PM' },
   ],
 
   workshops: [
