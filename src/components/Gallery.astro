@@ -10,7 +10,8 @@ const photos = Object.entries(found)
   .map(([path, mod]) => {
     const file = path.split('/').pop() ?? '';
     const info = site.gallery[file];
-    return { src: mod.default, alt: info?.alt ?? 'Pottery made at TAB Studio', credit: info?.credit };
+    const tall = mod.default.height / mod.default.width > 1.6;
+    return { src: mod.default, alt: info?.alt ?? 'Pottery made at TAB Studio', credit: info?.credit, tall };
   });
 
 // Until real photos are added, show quiet placeholders in the same layout.
@@ -25,8 +26,8 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
     <div class="grid" data-reveal>
       {photos.length > 0
         ? photos.map((p) => (
-            <figure class="grid__item">
-              <Image src={p.src} alt={p.alt} widths={[400, 700]} sizes="(min-width: 900px) 380px, 50vw" loading="lazy" />
+            <figure class:list={['grid__item', { 'grid__item--tall': p.tall }]}>
+              <Image src={p.src} alt={p.alt} widths={[400, 700]} sizes="(min-width: 900px) 290px, 50vw" loading="lazy" />
               {p.credit && <figcaption>Photo: {p.credit}</figcaption>}
             </figure>
           ))
@@ -61,18 +62,37 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
     color: var(--clay);
   }
   .grid {
-    columns: 3 260px;
-    column-gap: var(--s-4);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: dense;
+    gap: var(--s-4);
   }
   .grid__item {
-    margin: 0 0 var(--s-4);
-    break-inside: avoid;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .grid__item--tall {
+    grid-row: span 2;
+    position: relative;
+    /* A tall photo goes first so its two rows are always filled beside it. */
+    order: -1;
   }
   .grid__item :global(img),
   .grid__placeholder {
+    display: block;
     width: 100%;
+    aspect-ratio: 3 / 4;
     height: auto;
+    object-fit: cover;
     border-radius: var(--radius);
+  }
+  .grid__item--tall :global(img) {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    height: 100%;
   }
   .grid__item figcaption {
     margin-top: var(--s-1);
@@ -89,23 +109,13 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
     font-style: italic;
     font-size: 0.95rem;
   }
-  .grid__placeholder--tall {
-    aspect-ratio: 3 / 4;
-  }
   .grid__placeholder--wide {
-    aspect-ratio: 4 / 3;
     background: var(--peach);
   }
-  .grid__placeholder--square {
-    aspect-ratio: 1;
-  }
-  @media (max-width: 600px) {
+  @media (max-width: 900px) {
     .grid {
-      columns: 2;
-      column-gap: var(--s-3);
-    }
-    .grid__item {
-      margin-bottom: var(--s-3);
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--s-3);
     }
   }
 </style>

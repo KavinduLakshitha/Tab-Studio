@@ -101,7 +101,15 @@ export const site = {
    * shows up on the page. Add an entry here, keyed by file name, to give it
    * proper alt text and, for a guest's photo, a credit.
    */
-  gallery: {} as Record<string, { alt: string; credit?: string }>,
+  gallery: {
+    '02.jpeg': { alt: 'A young guest stands by a table of small clay pots on the beach while Malshi works at the wheel' },
+    '03.jpeg': { alt: 'A hand with henna holds a small dark pot decorated with white dots, beside the wheel' },
+    '04.jpeg': { alt: 'Malshi guides a child at the potter\'s wheel under beach umbrellas' },
+    '05.jpeg': { alt: 'Malshi smiles as she helps a guest shape clay on the spinning wheel' },
+    '06.jpeg': { alt: 'Seen from above, a child\'s hands and Malshi\'s centre clay on the wheel' },
+    '07.webp': { alt: 'A guest and Malshi at the wheel in the shaded beach studio, with finished pieces on a small table' },
+    '08.jpeg': { alt: 'Finished pots, shells and a candle laid out on a terracotta table' },
+  } as Record<string, { alt: string; credit?: string }>,
 
   /**
    * Icon credits. Free Noun Project icons are CC BY 3.0 and must be credited.
