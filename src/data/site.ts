@@ -120,6 +120,7 @@ export const site = {
     { what: 'Sea', by: 'iconisme', url: 'https://thenounproject.com/icon/sea-8369433/' },
     { what: 'Location pin', by: 'Jason Santos', url: 'https://thenounproject.com/icon/location-pin-3994185/' },
     { what: 'Phone', by: 'komsiatun', url: 'https://thenounproject.com/icon/phone-call-8015924/' },
+    { what: 'Menu', by: 'Xela Ub', url: 'https://thenounproject.com/search/?q=Xela%20Ub' },
   ],
 
   /** Real Google reviews, quoted word for word. */

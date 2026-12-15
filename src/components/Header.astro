@@ -19,16 +19,47 @@ const links = [
         <span class="brand__meaning script">The Art of Being</span>
       </span>
     </a>
-    <nav aria-label="Main">
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+      <Icon name="menu" class="menu-toggle__icon" />
+      <span class="menu-toggle__label">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul class="nav">
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
+      <a class="btn btn--dark site-nav__book" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Book on WhatsApp
+      </a>
     </nav>
-    <a class="btn btn--dark header__cta" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
-      Book a workshop
-    </a>
   </div>
 </header>
+
+<script>
+  // Mobile menu. Without JS the links simply stay visible.
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    toggle.hidden = false;
+    const label = toggle.querySelector('.menu-toggle__label');
+    const set = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      if (label) label.textContent = open ? 'Close' : 'Menu';
+    };
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) set(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
 
 <style>
   .header {
@@ -39,7 +70,7 @@ const links = [
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px 28px;
+    gap: var(--s-2) var(--s-5);
     padding-block: 18px;
   }
   .brand {
@@ -74,7 +105,7 @@ const links = [
   .nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 26px;
+    gap: 4px 28px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -90,19 +121,81 @@ const links = [
   .nav a:hover {
     background-size: 100% 2px;
   }
-  @media (max-width: 760px) {
-    nav {
-      order: 3;
+  /* The hero already has the booking button, so on desktop the header keeps to links. */
+  .site-nav__book {
+    display: none;
+  }
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .menu-toggle:not([hidden]) {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-1);
+      min-height: 48px;
+      padding: 8px 14px;
+      border: 2px solid var(--espresso);
+      border-radius: 14px;
+      background: transparent;
+      color: var(--espresso);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .menu-toggle :global(.menu-toggle__icon) {
+      width: 26px;
+      height: 26px;
+      color: var(--clay);
+    }
+    .site-nav {
       width: 100%;
     }
-    .nav {
-      gap: 0 20px;
-      font-size: 1rem;
+    /* With JS on, the menu folds away until the button opens it. */
+    :global(.js) .site-nav {
+      display: none;
     }
-    .header__cta {
-      min-height: 46px;
-      padding: 10px 18px;
-      font-size: 1rem;
+    :global(.js) .site-nav.is-open {
+      display: block;
+      padding: var(--s-2) 0 var(--s-3);
+    }
+    .nav {
+      flex-direction: column;
+      gap: 0;
+      font-size: 1.35rem;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+    }
+    .nav li + li {
+      border-top: 1px solid rgba(46, 33, 26, 0.18);
+    }
+    .nav a {
+      display: block;
+      padding: 14px 0;
+      background: none;
+    }
+    .site-nav__book {
+      display: flex;
+      width: 100%;
+      margin-top: var(--s-3);
+    }
+  }
+  @media (max-width: 440px) {
+    .header__inner {
+      column-gap: var(--s-2);
+    }
+    .menu-toggle:not([hidden]) {
+      padding: 8px 10px;
+    }
+    .menu-toggle__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
   }
 </style>
