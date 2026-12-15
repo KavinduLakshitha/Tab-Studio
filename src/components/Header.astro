@@ -21,17 +21,22 @@ const links = [
     </a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
-      <Icon name="menu" class="menu-toggle__icon" />
-      <span class="menu-toggle__label">Menu</span>
+      <Icon name="menu" class="menu-toggle__icon menu-toggle__open" />
+      <svg class="menu-toggle__icon menu-toggle__close" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+      </svg>
+      <span class="visually-hidden menu-toggle__label">Open menu</span>
     </button>
 
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul class="nav">
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-      </ul>
-      <a class="btn btn--dark site-nav__book" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
-        <Icon name="whatsapp" /> Book on WhatsApp
-      </a>
+      <div class="site-nav__inner">
+        <ul class="nav">
+          {links.map((l, i) => <li style={`--i: ${i}`}><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+        <a class="btn btn--dark site-nav__book" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
+          <Icon name="whatsapp" /> Book on WhatsApp
+        </a>
+      </div>
     </nav>
   </div>
 </header>
@@ -46,7 +51,7 @@ const links = [
     const set = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
-      if (label) label.textContent = open ? 'Close' : 'Menu';
+      if (label) label.textContent = open ? 'Close menu' : 'Open menu';
     };
     toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
     nav.addEventListener('click', (e) => {
@@ -131,33 +136,68 @@ const links = [
 
   @media (max-width: 860px) {
     .menu-toggle:not([hidden]) {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--s-1);
-      min-height: 48px;
-      padding: 8px 14px;
+      display: inline-grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      padding: 0;
       border: 2px solid var(--espresso);
       border-radius: 14px;
       background: transparent;
-      color: var(--espresso);
-      font: inherit;
-      font-weight: 700;
+      color: var(--clay);
       cursor: pointer;
     }
+    .menu-toggle > :global(*) {
+      grid-area: 1 / 1;
+    }
     .menu-toggle :global(.menu-toggle__icon) {
-      width: 26px;
-      height: 26px;
-      color: var(--clay);
+      width: 28px;
+      height: 28px;
+      transition: opacity 0.25s ease, transform 0.35s ease;
+    }
+    .menu-toggle .menu-toggle__close {
+      color: var(--espresso);
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.6);
+    }
+    .menu-toggle[aria-expanded='true'] :global(.menu-toggle__open) {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.6);
+    }
+    .menu-toggle[aria-expanded='true'] .menu-toggle__close {
+      opacity: 1;
+      transform: none;
     }
     .site-nav {
       width: 100%;
     }
-    /* With JS on, the menu folds away until the button opens it. */
+    /*
+     * With JS on, the menu folds away and opens by growing its row from 0 to
+     * its full height, so it slides down without a fixed max-height.
+     */
     :global(.js) .site-nav {
-      display: none;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        grid-template-rows 0.35s ease,
+        opacity 0.25s ease,
+        visibility 0s linear 0.35s;
     }
     :global(.js) .site-nav.is-open {
-      display: block;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      transition:
+        grid-template-rows 0.35s ease,
+        opacity 0.3s ease;
+    }
+    .site-nav__inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+    :global(.js) .site-nav.is-open .site-nav__inner {
       padding: var(--s-2) 0 var(--s-3);
     }
     .nav {
@@ -171,6 +211,18 @@ const links = [
     .nav li + li {
       border-top: 1px solid rgba(46, 33, 26, 0.18);
     }
+    :global(.js) .nav li,
+    :global(.js) .site-nav__book {
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    :global(.js) .site-nav.is-open .nav li,
+    :global(.js) .site-nav.is-open .site-nav__book {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(var(--i, 5) * 40ms + 80ms);
+    }
     .nav a {
       display: block;
       padding: 14px 0;
@@ -180,22 +232,6 @@ const links = [
       display: flex;
       width: 100%;
       margin-top: var(--s-3);
-    }
-  }
-  @media (max-width: 440px) {
-    .header__inner {
-      column-gap: var(--s-2);
-    }
-    .menu-toggle:not([hidden]) {
-      padding: 8px 10px;
-    }
-    .menu-toggle__label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
     }
   }
 </style>
