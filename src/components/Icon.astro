@@ -24,7 +24,7 @@ interface Props {
   class?: string;
 }
 const { name, label, class: className } = Astro.props;
-const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' };
+const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': 'true' as const };
 ---
 
 {name === 'arrow' ? (

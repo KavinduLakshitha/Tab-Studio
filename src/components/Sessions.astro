@@ -46,7 +46,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
         <div class="book__pair">
           <label>
             Day
-            <input type="date" name="date" />
+            <input type="date" name="date" required />
           </label>
           <label>
             People
@@ -63,6 +63,13 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
 
 <script define:vars={{ digits: site.contact.phoneDigits }}>
   const form = document.getElementById('enquiry');
+  // Only allow today or later. Uses the visitor's local date, not UTC.
+  const day = form?.querySelector('input[type="date"]');
+  if (day) {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    day.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  }
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     const data = new FormData(form);
@@ -151,6 +158,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
   }
   .book__form {
     flex: 1 1 380px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: var(--s-3);
@@ -167,7 +175,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
   }
   .book__pair {
     display: grid;
-    grid-template-columns: 1fr 110px;
+    grid-template-columns: minmax(0, 1fr) 110px;
     gap: var(--s-3);
   }
   .book__form select,
