@@ -57,6 +57,10 @@ const links = [
     nav.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a')) set(false);
     });
+    // A tap on the dimmed page closes the menu.
+    document.addEventListener('click', (e) => {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !(e.target as HTMLElement).closest('.header')) set(false);
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         set(false);
@@ -161,7 +165,7 @@ const links = [
       width: 52px;
       height: 52px;
       padding: 0;
-      border: 2px solid var(--espresso);
+      border: 1.5px solid rgba(46, 33, 26, 0.35);
       border-radius: 14px;
       background: transparent;
       color: var(--clay);
@@ -204,7 +208,8 @@ const links = [
       right: 0;
       padding-inline: var(--gutter);
       background: var(--sand);
-      box-shadow: 0 12px 24px -12px rgba(46, 33, 26, 0.35);
+      box-shadow: 0 0 0 100vmax rgba(46, 33, 26, 0);
+      clip-path: inset(0 0 -100vmax 0);
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
@@ -212,22 +217,27 @@ const links = [
       transition:
         grid-template-rows 0.35s ease,
         opacity 0.25s ease,
-        visibility 0s linear 0.35s;
+        visibility 0s linear 0.35s,
+        box-shadow 0.3s ease;
     }
     :global(.js) .site-nav.is-open {
+      /* Dim the page below the open menu so it reads as a layer, not part of the page. */
+      box-shadow: 0 0 0 100vmax rgba(46, 33, 26, 0.55);
+      clip-path: inset(0 0 -100vmax 0);
       grid-template-rows: 1fr;
       opacity: 1;
       visibility: visible;
       transition:
         grid-template-rows 0.35s ease,
-        opacity 0.3s ease;
+        opacity 0.3s ease,
+        box-shadow 0.3s ease;
     }
     .site-nav__inner {
       min-height: 0;
       overflow: hidden;
     }
     :global(.js) .site-nav.is-open .site-nav__inner {
-      padding: var(--s-2) 0 var(--s-3);
+      padding: var(--s-2) 0 var(--s-5);
     }
     .nav {
       flex-direction: column;
