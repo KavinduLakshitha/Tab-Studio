@@ -48,18 +48,25 @@ const links = [
   if (toggle && nav) {
     toggle.hidden = false;
     const label = toggle.querySelector('.menu-toggle__label');
+    const header = toggle.closest('header');
     const set = (open: boolean) => {
+      if (open && header) {
+        // Start the menu right under the header, wherever the page is scrolled.
+        const bottom = Math.max(0, header.getBoundingClientRect().bottom);
+        nav.style.setProperty('--menu-top', `${bottom}px`);
+      }
       toggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('menu-open', open);
       if (label) label.textContent = open ? 'Close menu' : 'Open menu';
     };
     toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
     nav.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a')) set(false);
     });
-    // A tap on the dimmed page closes the menu.
-    document.addEventListener('click', (e) => {
-      if (toggle.getAttribute('aria-expanded') === 'true' && !(e.target as HTMLElement).closest('.header')) set(false);
+    // Close it if the screen grows past the phone layout.
+    window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
+      if (e.matches) set(false);
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
@@ -196,53 +203,47 @@ const links = [
       width: 100%;
     }
     /*
-     * With JS on, the menu floats over the page just under the header, so
-     * opening or closing it never pushes the page. That keeps a tapped link
-     * landing on its section. It folds away and opens by growing its row from
-     * 0 to its full height, so it slides down without a fixed max-height.
+     * With JS on, the open menu covers the whole screen below the header. It is
+     * fixed in place, so opening or closing it never moves the page, and a
+     * tapped link lands on its section. It slides down by unclipping from the top.
      */
     :global(.js) .site-nav {
-      position: absolute;
-      top: 100%;
+      position: fixed;
+      top: var(--menu-top, 88px);
+      bottom: 0;
       left: 0;
       right: 0;
+      z-index: 20;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       padding-inline: var(--gutter);
       background: var(--sand);
-      box-shadow: 0 0 0 100vmax rgba(46, 33, 26, 0);
-      clip-path: inset(0 0 -100vmax 0);
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
+      clip-path: inset(0 0 100% 0);
       visibility: hidden;
       transition:
-        grid-template-rows 0.35s ease,
-        opacity 0.25s ease,
-        visibility 0s linear 0.35s,
-        box-shadow 0.3s ease;
+        clip-path 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+        visibility 0s linear 0.4s;
     }
     :global(.js) .site-nav.is-open {
-      /* Dim the page below the open menu so it reads as a layer, not part of the page. */
-      box-shadow: 0 0 0 100vmax rgba(46, 33, 26, 0.55);
-      clip-path: inset(0 0 -100vmax 0);
-      grid-template-rows: 1fr;
-      opacity: 1;
+      clip-path: inset(0);
       visibility: visible;
-      transition:
-        grid-template-rows 0.35s ease,
-        opacity 0.3s ease,
-        box-shadow 0.3s ease;
+      transition: clip-path 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    .site-nav__inner {
-      min-height: 0;
+    :global(html.menu-open) {
       overflow: hidden;
     }
-    :global(.js) .site-nav.is-open .site-nav__inner {
-      padding: var(--s-2) 0 var(--s-5);
+    .site-nav__inner {
+      display: flex;
+      flex-direction: column;
+    }
+    :global(.js) .site-nav__inner {
+      min-height: 100%;
+      padding: var(--s-2) 0 max(var(--s-6), env(safe-area-inset-bottom));
     }
     .nav {
       flex-direction: column;
       gap: 0;
-      font-size: 1.35rem;
+      font-size: 1.75rem;
       font-family: var(--font-display);
       font-style: italic;
       font-weight: 700;
@@ -264,13 +265,20 @@ const links = [
     }
     .nav a {
       display: block;
-      padding: 14px 0;
+      padding: 16px 0;
       background: none;
     }
     .site-nav__book {
       display: flex;
       width: 100%;
-      margin-top: var(--s-3);
+      margin-top: var(--s-5);
+    }
+    /* On the full-screen menu the booking button rests at the bottom. */
+    :global(.js) .nav {
+      margin-bottom: var(--s-5);
+    }
+    :global(.js) .site-nav .site-nav__book {
+      margin-top: auto;
     }
   }
 </style>
