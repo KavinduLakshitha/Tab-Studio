@@ -10,7 +10,7 @@ const links = [
 ];
 ---
 
-<header class="header">
+<header class="header" data-header>
   <div class="wrap header__inner">
     <a href="#top" class="brand" aria-label={`${site.name}, ${site.meaning}, back to top`}>
       <Icon name="wheel" class="brand__icon" />
@@ -33,13 +33,20 @@ const links = [
         <ul class="nav">
           {links.map((l, i) => <li style={`--i: ${i}`}><a href={l.href}>{l.label}</a></li>)}
         </ul>
-        <a class="btn btn--dark site-nav__book" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
-          <Icon name="whatsapp" /> Book on WhatsApp
+        <a class="btn btn--dark site-nav__book" href={site.contact.whatsapp.booking} target="_blank" rel="noopener" aria-label="Book on WhatsApp">
+          <Icon name="whatsapp" /> <span>Book<span class="site-nav__book-more"> on WhatsApp</span></span>
         </a>
       </div>
     </nav>
   </div>
 </header>
+
+<!-- On phones, a booking bar that stays at the bottom once the first button has scrolled away. -->
+<div class="book-bar" data-book-bar hidden>
+  <a class="btn btn--dark book-bar__btn" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
+    <Icon name="whatsapp" /> Book on WhatsApp
+  </a>
+</div>
 
 <script>
   // Mobile menu. Without JS the links simply stay visible.
@@ -75,13 +82,47 @@ const links = [
       }
     });
   }
+
+  // The header stays at the top of the screen. Once the page has moved it gets
+  // slimmer, and once the hero's booking button is out of sight a booking
+  // button appears: in the header on wide screens, in a bottom bar on phones.
+  const root = document.documentElement;
+  const stuck = () => root.classList.toggle('is-scrolled', window.scrollY > 24);
+  stuck();
+  window.addEventListener('scroll', stuck, { passive: true });
+
+  const bar = document.querySelector<HTMLElement>('[data-book-bar]');
+  const heroActions = document.querySelector('[data-hero-actions]');
+  if (heroActions && 'IntersectionObserver' in window) {
+    if (bar) bar.hidden = false;
+    new IntersectionObserver(
+      ([entry]) => {
+        // "Past" only when the button has gone off the top, not when it is still below the fold.
+        root.classList.toggle('past-hero', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+      },
+      { rootMargin: '-72px 0px 0px 0px' },
+    ).observe(heroActions);
+
+    // The bar steps aside while the booking form is on screen, so it never covers the form's own button.
+    const form = document.getElementById('enquiry');
+    if (form) {
+      new IntersectionObserver(([entry]) => root.classList.toggle('at-form', entry.isIntersecting), {
+        rootMargin: '0px 0px -80px 0px',
+      }).observe(form);
+    }
+  }
 </script>
 
 <style>
   .header {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 20;
     background: var(--sand);
+    transition: box-shadow 0.3s ease;
+  }
+  :global(html.is-scrolled) .header {
+    box-shadow: 0 1px 0 rgba(46, 33, 26, 0.16), 0 10px 24px -18px rgba(46, 33, 26, 0.55);
   }
   .header__inner {
     display: flex;
@@ -90,6 +131,27 @@ const links = [
     justify-content: space-between;
     gap: var(--s-2) var(--s-5);
     padding-block: 18px;
+    transition: padding 0.3s ease;
+  }
+  /* Once the page has moved, the pinned header slims down to leave room for the page. */
+  :global(html.is-scrolled) .header__inner {
+    padding-block: 8px;
+  }
+  .brand :global(.brand__icon),
+  .brand__name,
+  .brand__meaning {
+    transition: width 0.3s ease, height 0.3s ease, font-size 0.3s ease, margin 0.3s ease;
+  }
+  :global(html.is-scrolled) .brand :global(.brand__icon) {
+    width: 38px;
+    height: 38px;
+  }
+  :global(html.is-scrolled) .brand__name {
+    font-size: 1.6rem;
+  }
+  :global(html.is-scrolled) .brand__meaning {
+    font-size: 1.25rem;
+    margin-left: 22px;
   }
   .brand {
     display: flex;
@@ -139,12 +201,113 @@ const links = [
   .nav a:hover {
     background-size: 100% 2px;
   }
-  /* The hero already has the booking button, so on desktop the header keeps to links. */
+  /*
+   * The hero already has the booking button, so on desktop the header keeps to
+   * links at first. Once that button has scrolled out of sight, the header
+   * grows its own, so booking is always one click away.
+   */
   .site-nav__book {
     display: none;
   }
+  @media (min-width: 861px) {
+    .site-nav__inner {
+      display: flex;
+      align-items: center;
+    }
+    :global(.js) .site-nav__book {
+      display: inline-flex;
+      min-height: 44px;
+      padding: 8px 18px;
+      font-size: 1rem;
+      white-space: nowrap;
+      /* Folded away until it is needed, so the links don't jump. */
+      max-width: 0;
+      margin-left: 0;
+      padding-inline: 0;
+      border-width: 0;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        max-width 0.4s ease,
+        margin 0.4s ease,
+        padding 0.4s ease,
+        opacity 0.3s ease,
+        visibility 0s linear 0.4s,
+        background-color 0.2s ease,
+        transform 0.2s ease;
+    }
+    :global(html.past-hero) .site-nav__book {
+      max-width: 240px;
+      margin-left: 28px;
+      padding-inline: 18px;
+      opacity: 1;
+      visibility: visible;
+      transition:
+        max-width 0.4s ease,
+        margin 0.4s ease,
+        padding 0.4s ease,
+        opacity 0.3s ease 0.1s,
+        background-color 0.2s ease,
+        transform 0.2s ease;
+    }
+  }
+  @media (min-width: 861px) and (max-width: 1099px) {
+    /* On narrower screens the button says just "Book", so the header stays on one row. */
+    .site-nav__book-more {
+      display: none;
+    }
+    .nav {
+      column-gap: 22px;
+    }
+    :global(html.past-hero) .site-nav__book {
+      margin-left: 22px;
+    }
+  }
+  @media (min-width: 861px) and (max-width: 939px) {
+    .nav {
+      column-gap: 14px;
+    }
+    :global(html.past-hero) .site-nav__book {
+      margin-left: 14px;
+    }
+  }
   .menu-toggle {
     display: none;
+  }
+
+  /* The phone booking bar. Hidden on wide screens, where the header carries the button. */
+  .book-bar {
+    display: none;
+  }
+  @media (max-width: 860px) {
+    .book-bar:not([hidden]) {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 15;
+      padding: 10px var(--gutter) max(10px, env(safe-area-inset-bottom));
+      background: var(--sand);
+      box-shadow: 0 -1px 0 rgba(46, 33, 26, 0.16), 0 -10px 24px -18px rgba(46, 33, 26, 0.55);
+      transform: translateY(110%);
+      visibility: hidden;
+      transition:
+        transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        visibility 0s linear 0.35s;
+    }
+    :global(html.past-hero:not(.at-form):not(.menu-open):not(.lightbox-open)) .book-bar {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .book-bar__btn {
+      display: flex;
+      width: 100%;
+      min-height: 48px;
+      padding-block: 10px;
+    }
   }
 
   @media (max-width: 400px) {

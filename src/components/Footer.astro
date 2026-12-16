@@ -48,6 +48,12 @@ const year = new Date().getFullYear();
     color: var(--ivory);
     padding-block: 56px 28px;
   }
+  @media (max-width: 860px) {
+    /* Leave room for the phone booking bar, so it never covers the last lines. */
+    :global(.js) .footer {
+      padding-bottom: calc(28px + 72px + env(safe-area-inset-bottom));
+    }
+  }
   .footer__inner {
     display: flex;
     flex-wrap: wrap;

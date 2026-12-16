@@ -38,6 +38,13 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
       <form class="book__form" id="enquiry" action={`https://wa.me/${site.contact.phoneDigits}`} method="get" target="_blank">
         <input type="hidden" name="text" value="Hi TAB Studio, I'd like to enquire about booking a pottery workshop." />
         <label>
+          Workshop
+          <select name="workshop">
+            {site.workshops.map((w) => <option value={w.title}>{w.title}</option>)}
+            <option value="Not sure yet, please help me choose">Not sure yet, help me choose</option>
+          </select>
+        </label>
+        <label>
           Session
           <select name="session">
             {site.sessions.map((s) => <option value={`${s.name} (${s.time})`}>{s.name}, {s.start} to {s.end}</option>)}
@@ -76,6 +83,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
     const date = data.get('date');
     const lines = [
       "Hi TAB Studio, I'd like to enquire about booking a pottery workshop.",
+      `Workshop: ${data.get('workshop')}`,
       `Session: ${data.get('session')}`,
       date ? `Day: ${new Date(date + 'T00:00').toDateString()}` : null,
       `People: ${data.get('people')}`,

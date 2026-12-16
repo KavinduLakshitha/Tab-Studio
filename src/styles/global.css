@@ -45,6 +45,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* The header stays pinned, so a jump to a section stops just below it. */
+  scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
 }
 

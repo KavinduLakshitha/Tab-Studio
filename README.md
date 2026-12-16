@@ -70,6 +70,15 @@ gallery: {
 
 Only use a guest's photo (for example from a Google review) with their permission.
 
+Visitors can tap any gallery photo to see it large and swipe through the rest. Nothing to
+set up: every photo in the folder is included.
+
+### Link preview picture
+
+`public/og.jpg` (1200 x 630) is the picture WhatsApp, Instagram and others show when someone
+shares the site's link. Replace the file to change it, keeping the same name and size. Sharing
+apps only show it once `site` is set in `astro.config.mjs`, because they need the full address.
+
 ## Still to confirm with the owner
 
 - Current workshop price and what it includes
