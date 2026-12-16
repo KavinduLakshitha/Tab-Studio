@@ -2,28 +2,19 @@
 /**
  * "From clay to pot": a scene that stays on screen while the page scrolls.
  * A lump of clay on the wheel is centred, opened, pulled up and shaped into
- * a pot, step by step, with the words for each step beside it. The pot's
- * stages live in src/lib/pot.ts.
+ * a pot, step by step, with the words for each step beside it. The pot is a
+ * 3D render from Blender: the page scrubs through its frames as you scroll.
+ * Steps and frame details are in src/data/story.ts.
  *
  * Without JavaScript, or with reduced motion on, it is an ordinary section:
  * the finished pot and the six steps as a list.
  */
-import { STAGES, CENTRE_X, WHEEL_Y, drawPot } from '../lib/pot';
+import { STEPS, LAST_FRAME, FRAME_WIDTH, FRAME_HEIGHT, frameUrl } from '../data/story';
 
-const finished = drawPot(STAGES[STAGES.length - 1].shape);
 const pad = (i: number) => String(i + 1).padStart(2, '0');
-
-// Shells pressed into the finished pot, placed on its belly.
-const shells = [
-  { x: CENTRE_X - 50, y: 352, r: 7, turn: -20 },
-  { x: CENTRE_X - 18, y: 372, r: 6, turn: 15 },
-  { x: CENTRE_X + 20, y: 362, r: 7.5, turn: -8 },
-  { x: CENTRE_X + 54, y: 342, r: 6, turn: 25 },
-  { x: CENTRE_X - 2, y: 336, r: 5, turn: 0 },
-];
 ---
 
-<section id="story" class="story" aria-labelledby="story-title" style={`--steps: ${STAGES.length}`}>
+<section id="story" class="story" aria-labelledby="story-title" style={`--steps: ${STEPS.length}`}>
   <div class="story__stage">
     <div class="wrap story__inner">
       <div class="story__copy">
@@ -31,7 +22,7 @@ const shells = [
         <h2 id="story-title" class="story__title">Two hours, <em>one pot</em></h2>
 
         <ol class="story__steps">
-          {STAGES.map((s, i) => (
+          {STEPS.map((s, i) => (
             <li class="story__step" data-step={i}>
               <span class="story__num" aria-hidden="true">{pad(i)}</span>
               <h3 class="story__step-title">{s.title}</h3>
@@ -41,85 +32,88 @@ const shells = [
         </ol>
 
         <ol class="story__dots" aria-hidden="true">
-          {STAGES.map((_, i) => <li data-dot={i}></li>)}
+          {STEPS.map((_, i) => <li data-dot={i}></li>)}
         </ol>
       </div>
 
       <div class="story__art">
-        <svg class="story__svg" viewBox="0 0 400 500" role="img" aria-label="Illustration: a pot taking shape on the potter's wheel">
-          <defs>
-            <radialGradient id="story-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#f3d2bb" stop-opacity="0.55" />
-              <stop offset="60%" stop-color="#f3d2bb" stop-opacity="0.12" />
-              <stop offset="100%" stop-color="#f3d2bb" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="story-clay" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0%" stop-color="#000" stop-opacity="0.3" />
-              <stop offset="20%" stop-color="#fff" stop-opacity="0.04" />
-              <stop offset="36%" stop-color="#fff" stop-opacity="0.2" />
-              <stop offset="52%" stop-color="#fff" stop-opacity="0.06" />
-              <stop offset="76%" stop-color="#000" stop-opacity="0.1" />
-              <stop offset="100%" stop-color="#000" stop-opacity="0.38" />
-            </linearGradient>
-          </defs>
-
-          <circle class="story__glow" cx="200" cy="300" r="190" fill="url(#story-glow)" />
-
-          <g class="story__wheel">
-            <ellipse cx="200" cy={WHEEL_Y + 36} rx="150" ry="22" fill="#1d140f" opacity="0.6" />
-            <path d={`M70 ${WHEEL_Y}v14a130 26 0 0 0 260 0v-14z`} fill="#4a372d" />
-            <ellipse cx="200" cy={WHEEL_Y} rx="130" ry="26" fill="#6b5446" />
-            <ellipse class="story__spin" cx="200" cy={WHEEL_Y} rx="104" ry="20" fill="none" stroke="#a08573" stroke-width="2.5" stroke-dasharray="40 26 8 26" stroke-linecap="round" />
-            <ellipse class="story__spin story__spin--slow" cx="200" cy={WHEEL_Y} rx="70" ry="13" fill="none" stroke="#8a6f5f" stroke-width="2" stroke-dasharray="22 30" stroke-linecap="round" />
-          </g>
-
-          <g class="story__pot">
-            <path class="story__body" d={finished.body} fill="#b87858" />
-            <path class="story__shade" d={finished.body} fill="url(#story-clay)" />
-            <g class="story__rings" fill="none" stroke="#fbf5ec" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round">
-              {[0, 1, 2].map((i) => <path class="story__ring" d={finished.rings[i] ?? ''} stroke-dasharray="18 14" />)}
-            </g>
-            <ellipse class="story__rim" cx={finished.rim.cx} cy={finished.rim.cy} rx={finished.rim.rx} ry={finished.rim.ry} fill="#2a1d16" />
-            <g class="story__shells">
-              {shells.map((s) => (
-                <g transform={`translate(${s.x} ${s.y}) rotate(${s.turn})`}>
-                  <path d={`M0 ${-s.r}C${s.r} ${-s.r} ${s.r * 1.1} ${s.r * 0.5} 0 ${s.r}C${-s.r * 1.1} ${s.r * 0.5} ${-s.r} ${-s.r} 0 ${-s.r}Z`} fill="#fbf5ec" />
-                  <path d={`M0 ${-s.r * 0.7}V${s.r * 0.8}M${-s.r * 0.45} ${-s.r * 0.4}L${-s.r * 0.3} ${s.r * 0.7}M${s.r * 0.45} ${-s.r * 0.4}L${s.r * 0.3} ${s.r * 0.7}`} stroke="#d8c3ad" stroke-width="1" fill="none" />
-                </g>
-              ))}
-            </g>
-          </g>
-        </svg>
+        <img
+          class="story__poster"
+          src={frameUrl(LAST_FRAME)}
+          width={FRAME_WIDTH}
+          height={FRAME_HEIGHT}
+          alt="A finished terracotta pot with shells pressed into it, lifted off the potter's wheel"
+          loading="lazy"
+          decoding="async"
+        />
+        <canvas class="story__canvas" width={FRAME_WIDTH} height={FRAME_HEIGHT} aria-hidden="true"></canvas>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  import { STAGES, drawPot, shapeAt } from '../lib/pot';
+  import { STEPS, FRAMES_PER_STEP, LAST_FRAME, frameUrl } from '../data/story';
 
   const section = document.getElementById('story');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = section?.querySelector<HTMLCanvasElement>('.story__canvas');
+  const context = canvas?.getContext('2d');
 
-  if (section && !calm.matches) {
+  if (section && canvas && context && !calm.matches) {
     section.classList.add('is-scrolly');
-    const last = STAGES.length - 1;
+    const last = STEPS.length - 1;
     const steps = Array.from(section.querySelectorAll<HTMLElement>('[data-step]'));
     const dots = Array.from(section.querySelectorAll<HTMLElement>('[data-dot]'));
-    const body = section.querySelector<SVGPathElement>('.story__body')!;
-    const shade = section.querySelector<SVGPathElement>('.story__shade')!;
-    const rings = Array.from(section.querySelectorAll<SVGPathElement>('.story__ring'));
-    const rim = section.querySelector<SVGEllipseElement>('.story__rim')!;
-    const shells = section.querySelector<SVGGElement>('.story__shells')!;
-    const pot = section.querySelector<SVGGElement>('.story__pot')!;
-    const wheel = section.querySelector<SVGGElement>('.story__wheel')!;
-    const glow = section.querySelector<SVGCircleElement>('.story__glow')!;
-
+    const frames: (HTMLImageElement | undefined)[] = [];
     const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
-    // Wet grey clay warms to the terracotta of a finished pot.
-    const wet = [154, 138, 124];
-    const dry = [184, 120, 88];
-    const clayAt = (t: number) => `rgb(${wet.map((c, i) => Math.round(c + (dry[i] - c) * t)).join(',')})`;
+
+    let wanted = 0;
+    let shown = -1;
+
+    // Draw the wanted frame, or the nearest one that has loaded so far.
+    const paint = () => {
+      for (let d = 0; d <= LAST_FRAME; d++) {
+        for (const f of [wanted - d, wanted + d]) {
+          const img = frames[f];
+          if (img) {
+            if (f !== shown) {
+              context.drawImage(img, 0, 0, canvas.width, canvas.height);
+              shown = f;
+            }
+            return;
+          }
+        }
+      }
+    };
+
+    // Load the frames once the scene is close: each step's frame first, then the ones between.
+    let loading = false;
+    const load = () => {
+      if (loading) return;
+      loading = true;
+      const order: number[] = [];
+      for (let f = 0; f <= LAST_FRAME; f += FRAMES_PER_STEP) order.push(f);
+      for (const step of [12, 6, 3, 1]) {
+        for (let f = 0; f <= LAST_FRAME; f += step) if (!order.includes(f)) order.push(f);
+      }
+      let next = 0;
+      const worker = async () => {
+        while (next < order.length) {
+          const f = order[next++];
+          const img = new Image();
+          img.src = frameUrl(f);
+          try {
+            await img.decode();
+            frames[f] = img;
+            if (Math.abs(f - wanted) < Math.abs(shown - wanted) || shown < 0) paint();
+          } catch {
+            // A frame that fails to load is skipped; its neighbours stand in.
+          }
+        }
+      };
+      for (let k = 0; k < 4; k++) worker();
+    };
 
     let queued = 0;
     let lastPosition = -1;
@@ -130,33 +124,16 @@ const shells = [
       const travel = rect.height - window.innerHeight;
       const progress = travel > 0 ? clamp(-rect.top / travel) : 0;
 
-      // Each stage holds still for a moment before the clay moves on to the next.
+      // Each step holds still for a moment before the clay moves on to the next.
       const raw = progress * last;
       const i = Math.min(last - 1, Math.floor(raw));
       const t = clamp((raw - i - 0.18) / 0.64);
       const position = i + t;
-      if (Math.abs(position - lastPosition) < 0.001) return;
+      if (Math.abs(position - lastPosition) < 0.0005) return;
       lastPosition = position;
 
-      const drawing = drawPot(shapeAt(position));
-      body.setAttribute('d', drawing.body);
-      shade.setAttribute('d', drawing.body);
-      rings.forEach((ring, k) => ring.setAttribute('d', drawing.rings[k] ?? ''));
-      rim.setAttribute('cy', String(drawing.rim.cy));
-      rim.setAttribute('rx', String(drawing.rim.rx));
-      rim.setAttribute('ry', String(drawing.rim.ry));
-
-      // Shells go on while the pot is being shaped; the clay darkens as it finishes.
-      shells.style.opacity = String(clamp((position - 3.5) / 0.5));
-      body.setAttribute('fill', clayAt(clamp(position - 3.4, 0, 1.6) / 1.6));
-
-      // The last step lifts the pot off the wheel: it's yours to take home.
-      const home = clamp(position - (last - 1));
-      pot.style.transform = `translateY(${(-46 * home).toFixed(1)}px)`;
-      wheel.style.opacity = String(1 - home);
-      rings.forEach((ring) => (ring.style.opacity = String(1 - home)));
-      glow.style.transform = `scale(${(1 + 0.25 * home).toFixed(3)})`;
-      section.classList.toggle('is-still', home > 0.5);
+      wanted = Math.round(position * FRAMES_PER_STEP);
+      paint();
 
       // The words for the nearest step fade in; the others fade out.
       const near = i + (t > 0.5 ? 1 : 0);
@@ -177,8 +154,12 @@ const shells = [
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
 
-    // Only spin the wheel while the scene is on screen.
-    new IntersectionObserver(([entry]) => section.classList.toggle('is-on-screen', entry.isIntersecting)).observe(section);
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) load();
+      },
+      { rootMargin: '150% 0px' },
+    ).observe(section);
   }
 </script>
 
@@ -251,19 +232,21 @@ const shells = [
     display: flex;
     justify-content: center;
   }
-  .story__svg {
+  .story__poster,
+  .story__canvas {
+    display: block;
     width: 100%;
     max-width: 460px;
     height: auto;
-    overflow: visible;
+    aspect-ratio: 4 / 5;
+    /* Fade the edges of the render into the page. */
+    mask-image:
+      linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+      linear-gradient(to bottom, #000 70%, transparent 97%);
+    mask-composite: intersect;
   }
-  .story__pot,
-  .story__glow {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .story__shells {
-    transition: none;
+  .story__canvas {
+    display: none;
   }
 
   /*
@@ -315,31 +298,12 @@ const shells = [
   .story__dots li[data-active] {
     background: var(--peach);
   }
-  .story.is-scrolly .story__shells {
-    opacity: 0;
+  .story.is-scrolly .story__poster {
+    display: none;
   }
-  .story.is-scrolly .story__svg {
-    max-width: min(520px, 62vh);
-  }
-
-  /* The wheel spins while the scene is on screen, and stops once the pot is lifted off. */
-  @media (prefers-reduced-motion: no-preference) {
-    .story.is-scrolly.is-on-screen .story__spin,
-    .story.is-scrolly.is-on-screen .story__ring {
-      animation: story-spin 0.9s linear infinite;
-    }
-    .story.is-scrolly.is-on-screen .story__spin--slow {
-      animation-duration: 1.4s;
-    }
-    .story.is-scrolly.is-still .story__spin,
-    .story.is-scrolly.is-still .story__ring {
-      animation-play-state: paused;
-    }
-  }
-  @keyframes story-spin {
-    to {
-      stroke-dashoffset: -100;
-    }
+  .story.is-scrolly .story__canvas {
+    display: block;
+    max-width: min(540px, 66vh);
   }
 
   @media (max-width: 760px) {
@@ -355,11 +319,12 @@ const shells = [
       flex: 1 1 auto;
       min-height: 0;
     }
-    .story.is-scrolly .story__svg {
+    .story.is-scrolly .story__canvas {
       max-width: none;
       width: auto;
       height: 100%;
-      max-height: 46vh;
+      max-height: 48vh;
+      margin-inline: auto;
     }
     .story.is-scrolly .story__copy {
       flex: none;
