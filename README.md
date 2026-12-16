@@ -38,6 +38,14 @@ Two things move as the page scrolls: the drips stretch as each edge travels up t
 (their shape is in `src/lib/drip.ts`), and the pot in the header logo turns on its wheel.
 Both stay still for visitors who have reduced motion turned on.
 
+`Story.astro` is the "From clay to pot" scene: it stays pinned while the page scrolls and a
+ball of clay on the wheel becomes a finished pot, one step at a time. The six steps (words and
+pot shapes) are in `src/lib/pot.ts`. With reduced motion on it is a plain list beside the
+finished pot.
+
+The FAQ answers are the `faq` list in `src/data/site.ts`. `{price}` and `{seats}` in an
+answer are filled in from the same file.
+
 ## Adding photos
 
 The site uses drawn illustrations (`src/components/Scene.astro`) until real photos arrive.
