@@ -91,6 +91,54 @@ const links = [
   stuck();
   window.addEventListener('scroll', stuck, { passive: true });
 
+  // The pot in the logo turns on its wheel as the page scrolls: forward on the
+  // way down, back on the way up. When scrolling stops it eases round to face
+  // front again, so the logo always rests the right way.
+  const pot = document.querySelector<HTMLElement>('.brand__icon');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (pot) {
+    const perPixel = 0.55; // degrees turned for each pixel scrolled
+    let offset = -window.scrollY * perPixel; // start facing front wherever the page opens
+    let target = 0;
+    let shown = 0;
+    let turning = false;
+    let rest = 0;
+
+    const step = () => {
+      shown += (target - shown) * 0.2;
+      if (Math.abs(target - shown) < 0.3) {
+        shown = target;
+        turning = false;
+      }
+      pot.style.transform = shown % 360 === 0 ? '' : `perspective(160px) rotateY(${shown.toFixed(1)}deg)`;
+      if (turning) requestAnimationFrame(step);
+    };
+    const turn = () => {
+      if (!turning) {
+        turning = true;
+        requestAnimationFrame(step);
+      }
+    };
+    const settle = () => {
+      // The pot looks the same from the front and the back, so the nearest half turn will do.
+      const front = Math.round(target / 180) * 180;
+      offset += front - target;
+      target = front;
+      turn();
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (calm.matches) return;
+        target = window.scrollY * perPixel + offset;
+        turn();
+        window.clearTimeout(rest);
+        rest = window.setTimeout(settle, 140);
+      },
+      { passive: true },
+    );
+  }
+
   const bar = document.querySelector<HTMLElement>('[data-book-bar]');
   const heroActions = document.querySelector('[data-hero-actions]');
   if (heroActions && 'IntersectionObserver' in window) {

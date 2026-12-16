@@ -34,6 +34,10 @@ Colours and fonts are CSS variables at the top of `src/styles/global.css`.
 `src/pages/index.astro` lists the sections in order. Each section is a component in
 `src/components/`. `Drip.astro` draws the glaze-drip edges between sections.
 
+Two things move as the page scrolls: the drips stretch as each edge travels up the screen
+(their shape is in `src/lib/drip.ts`), and the pot in the header logo turns on its wheel.
+Both stay still for visitors who have reduced motion turned on.
+
 ## Adding photos
 
 The site uses drawn illustrations (`src/components/Scene.astro`) until real photos arrive.
