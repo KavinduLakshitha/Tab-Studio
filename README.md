@@ -39,18 +39,19 @@ Two things move as the page scrolls: the drips stretch as each edge travels up t
 Both stay still for visitors who have reduced motion turned on.
 
 `Story.astro` is the "From clay to pot" scene: it stays pinned while the page scrolls and a
-ball of clay on the wheel becomes a finished pot, one step at a time. The pot is a 3D render:
-`design/blender/clay_to_pot.py` builds the scene in Blender and renders 121 frames, which live
-in `public/story/` as WebP files, and the page scrubs through them as you scroll. The words for
-each step are in `src/data/story.ts`. With reduced motion on it is a plain list beside the
-finished pot.
+lump of clay on the wheel becomes a finished pot, one step at a time. The pot is a 3D render:
+`design/blender/clay_to_pot.py` builds the scene in Blender and renders it, the frames live in
+`public/story/` as WebP files with a transparent background, and the page scrubs through them
+as you scroll. The words for each step are in `src/data/story.ts`. With reduced motion on it
+is a plain list beside the finished pot.
 
-To change the animation, edit the script (or open the scene in Blender), then render and
-convert the frames:
+To change the animation, edit the script (the pot's outlines, timing, clay and lights are all
+near the top), then render and convert the frames. The site uses frames 0 to 120; the rest
+(up to 173) complete a seamless loop for video.
 
 ```sh
 blender -b -P design/blender/clay_to_pot.py -- --render /tmp/frames --size 720
-# then convert /tmp/frames/*.png to public/story/*.webp (quality about 72)
+python design/blender/frames_to_webp.py /tmp/frames public/story --last 120
 ```
 
 The FAQ answers are the `faq` list in `src/data/site.ts`. `{price}` and `{seats}` in an
