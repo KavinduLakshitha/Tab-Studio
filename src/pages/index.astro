@@ -4,12 +4,14 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Drip from '../components/Drip.astro';
 import Intro from '../components/Intro.astro';
+import Story from '../components/Story.astro';
 import Workshops from '../components/Workshops.astro';
 import Studio from '../components/Studio.astro';
 import Sessions from '../components/Sessions.astro';
 import Teacher from '../components/Teacher.astro';
 import Gallery from '../components/Gallery.astro';
 import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
 import Private from '../components/Private.astro';
 import Visit from '../components/Visit.astro';
 import Footer from '../components/Footer.astro';
@@ -30,7 +32,9 @@ const c = {
     <Hero />
     <Drip from={c.sand} to={c.espresso} />
     <Intro />
-    <Drip from={c.espresso} to={c.peach} flip />
+    <Drip from={c.espresso} to={c.ivory} flip />
+    <Story />
+    <Drip from={c.ivory} to={c.peach} />
     <Workshops />
     <Drip from={c.peach} to={c.olive} />
     <Studio />
@@ -39,6 +43,7 @@ const c = {
     <Teacher />
     <Reviews />
     <Gallery />
+    <Faq />
     <Private />
     <Visit />
   </main>

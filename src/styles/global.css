@@ -45,6 +45,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* The header stays pinned, so a jump to a section stops just below it. */
+  scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -148,7 +150,9 @@ svg {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   font-weight: 700;
+  line-height: 1.6;
   text-decoration: none;
+  cursor: pointer;
   border: 2px solid transparent;
   transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }

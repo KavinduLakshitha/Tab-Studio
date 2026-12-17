@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 .DS_Store
+
+# Python caches from the Blender scripts
+__pycache__/

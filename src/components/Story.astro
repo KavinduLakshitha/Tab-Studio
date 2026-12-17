@@ -1,0 +1,348 @@
+---
+/**
+ * "From clay to pot": a scene that stays on screen while the page scrolls.
+ * A lump of clay on the wheel is centred, opened, pulled up and shaped into
+ * a pot, step by step, with the words for each step beside it. The pot is a
+ * 3D render from Blender: the page scrubs through its frames as you scroll.
+ * The frames have a transparent background, so the section's colour shows
+ * through. Steps and frame details are in src/data/story.ts.
+ *
+ * Without JavaScript, or with reduced motion on, it is an ordinary section:
+ * the finished pot and the six steps as a list.
+ */
+import { STEPS, LAST_FRAME, FRAME_WIDTH, FRAME_HEIGHT, frameUrl } from '../data/story';
+
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<section id="story" class="story" aria-labelledby="story-title" style={`--steps: ${STEPS.length}`}>
+  <div class="story__stage">
+    <div class="wrap story__inner">
+      <div class="story__copy">
+        <p class="eyebrow story__eyebrow">From clay to pot</p>
+        <h2 id="story-title" class="story__title">Two hours, <em>one pot</em></h2>
+
+        <ol class="story__steps">
+          {STEPS.map((s, i) => (
+            <li class="story__step" data-step={i}>
+              <span class="story__num" aria-hidden="true">{pad(i)}</span>
+              <h3 class="story__step-title">{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <ol class="story__dots" aria-hidden="true">
+          {STEPS.map((_, i) => <li data-dot={i}></li>)}
+        </ol>
+      </div>
+
+      <div class="story__art">
+        <img
+          class="story__poster"
+          src={frameUrl(LAST_FRAME)}
+          width={FRAME_WIDTH}
+          height={FRAME_HEIGHT}
+          alt="A finished, hand-thrown terracotta pot lifted off the potter's wheel"
+          loading="lazy"
+          decoding="async"
+        />
+        <canvas class="story__canvas" width={FRAME_WIDTH} height={FRAME_HEIGHT} aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { STEPS, FRAMES_PER_STEP, LAST_FRAME, frameUrl } from '../data/story';
+
+  const section = document.getElementById('story');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = section?.querySelector<HTMLCanvasElement>('.story__canvas');
+  const context = canvas?.getContext('2d');
+
+  if (section && canvas && context && !calm.matches) {
+    section.classList.add('is-scrolly');
+    const last = STEPS.length - 1;
+    const steps = Array.from(section.querySelectorAll<HTMLElement>('[data-step]'));
+    const dots = Array.from(section.querySelectorAll<HTMLElement>('[data-dot]'));
+    const frames: (HTMLImageElement | undefined)[] = [];
+    const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+
+    let wanted = 0;
+    let shown = -1;
+
+    // Draw the wanted frame, or the nearest one that has loaded so far.
+    const paint = () => {
+      for (let d = 0; d <= LAST_FRAME; d++) {
+        for (const f of [wanted - d, wanted + d]) {
+          const img = frames[f];
+          if (img) {
+            if (f !== shown) {
+              context.clearRect(0, 0, canvas.width, canvas.height);
+              context.drawImage(img, 0, 0, canvas.width, canvas.height);
+              shown = f;
+            }
+            return;
+          }
+        }
+      }
+    };
+
+    // Load the frames once the scene is close: each step's frame first, then the ones between.
+    let loading = false;
+    const load = () => {
+      if (loading) return;
+      loading = true;
+      const order: number[] = [];
+      for (let f = 0; f <= LAST_FRAME; f += FRAMES_PER_STEP) order.push(f);
+      for (const step of [12, 6, 3, 1]) {
+        for (let f = 0; f <= LAST_FRAME; f += step) if (!order.includes(f)) order.push(f);
+      }
+      let next = 0;
+      const worker = async () => {
+        while (next < order.length) {
+          const f = order[next++];
+          const img = new Image();
+          img.src = frameUrl(f);
+          try {
+            await img.decode();
+            frames[f] = img;
+            if (Math.abs(f - wanted) < Math.abs(shown - wanted) || shown < 0) paint();
+          } catch {
+            // A frame that fails to load is skipped; its neighbours stand in.
+          }
+        }
+      };
+      for (let k = 0; k < 4; k++) worker();
+    };
+
+    let queued = 0;
+    let lastPosition = -1;
+
+    const draw = () => {
+      queued = 0;
+      const rect = section.getBoundingClientRect();
+      const travel = rect.height - window.innerHeight;
+      const progress = travel > 0 ? clamp(-rect.top / travel) : 0;
+
+      // Each step holds still for a moment before the clay moves on to the next.
+      const raw = progress * last;
+      const i = Math.min(last - 1, Math.floor(raw));
+      const t = clamp((raw - i - 0.18) / 0.64);
+      const position = i + t;
+      if (Math.abs(position - lastPosition) < 0.0005) return;
+      lastPosition = position;
+
+      wanted = Math.round(position * FRAMES_PER_STEP);
+      paint();
+
+      // The words for the nearest step fade in; the others fade out.
+      const near = i + (t > 0.5 ? 1 : 0);
+      steps.forEach((step, k) => {
+        const distance = k - (i + t);
+        const show = clamp(1 - Math.abs(distance) * 2.2);
+        step.style.opacity = show.toFixed(3);
+        step.style.transform = `translateY(${(distance * 28).toFixed(1)}px)`;
+        step.toggleAttribute('data-active', k === near);
+      });
+      dots.forEach((dot, k) => dot.toggleAttribute('data-active', k <= near));
+    };
+
+    const queue = () => {
+      if (!queued) queued = requestAnimationFrame(draw);
+    };
+    draw();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) load();
+      },
+      { rootMargin: '150% 0px' },
+    ).observe(section);
+  }
+</script>
+
+<style>
+  .story {
+    background: var(--ivory);
+    color: var(--espresso);
+    padding-block: var(--section-y);
+  }
+  .story__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-6);
+  }
+  .story__copy {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+  .story__eyebrow {
+    color: var(--olive);
+    margin-bottom: var(--s-2);
+  }
+  .story__title {
+    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+    line-height: 0.95;
+  }
+  .story__title em {
+    font-style: italic;
+    color: var(--clay);
+  }
+  .story__steps {
+    list-style: none;
+    margin: var(--s-6) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-4);
+  }
+  .story__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--s-3);
+    max-width: 460px;
+  }
+  .story__step p {
+    grid-column: 2;
+    color: var(--espresso-soft);
+  }
+  .story__num {
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--clay);
+  }
+  .story__step-title {
+    font-style: italic;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    margin-bottom: 4px;
+    color: var(--espresso);
+  }
+  .story__dots {
+    display: none;
+  }
+  .story__art {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+  }
+  .story__poster,
+  .story__canvas {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .story__canvas {
+    display: none;
+  }
+
+  /*
+   * The scroll scene. The section is several screens tall; the stage stays
+   * pinned while the page scrolls through it, and the script moves the pot.
+   */
+  .story.is-scrolly {
+    height: calc(var(--steps) * 85vh + 100vh);
+    padding: 0;
+  }
+  .story.is-scrolly .story__stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    padding-top: 72px;
+    overflow: hidden;
+  }
+  .story.is-scrolly .story__inner {
+    flex-wrap: nowrap;
+  }
+  .story.is-scrolly .story__steps {
+    display: block;
+    position: relative;
+    min-height: 13rem;
+  }
+  .story.is-scrolly .story__step {
+    position: absolute;
+    inset: 0 0 auto 0;
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+  .story.is-scrolly .story__dots {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: var(--s-4) 0 0;
+    padding: 0;
+  }
+  .story__dots li {
+    width: 28px;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(46, 33, 26, 0.16);
+    transition: background-color 0.3s ease;
+  }
+  .story__dots li[data-active] {
+    background: var(--clay);
+  }
+  .story.is-scrolly .story__poster {
+    display: none;
+  }
+  .story.is-scrolly .story__canvas {
+    display: block;
+    max-width: min(540px, 66vh);
+  }
+
+  @media (max-width: 760px) {
+    /* On phones the pot sits above the words, both on the one pinned screen. */
+    .story.is-scrolly .story__inner {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      justify-content: center;
+      gap: var(--s-2);
+      height: 100%;
+    }
+    .story.is-scrolly .story__art {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .story.is-scrolly .story__canvas {
+      max-width: none;
+      width: auto;
+      height: 100%;
+      max-height: 48vh;
+      margin-inline: auto;
+    }
+    .story.is-scrolly .story__copy {
+      flex: none;
+      padding-bottom: var(--s-5);
+    }
+    .story.is-scrolly .story__title {
+      font-size: 2.2rem;
+    }
+    .story.is-scrolly .story__steps {
+      margin-top: var(--s-3);
+      min-height: 9.5rem;
+    }
+    .story.is-scrolly .story__step-title {
+      font-size: 1.5rem;
+    }
+    .story.is-scrolly .story__step p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .story.is-scrolly .story__dots {
+      margin-top: var(--s-2);
+    }
+  }
+</style>

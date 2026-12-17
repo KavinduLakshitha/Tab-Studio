@@ -117,10 +117,49 @@ export const site = {
    */
   iconCredits: [
     { what: 'Pottery icons', by: 'Vectorstall', url: 'https://thenounproject.com/browse/collection-icon/pottery-ceramic-classes-line-glyphs-114192/' },
-    { what: 'Sea', by: 'iconisme', url: 'https://thenounproject.com/icon/sea-8369433/' },
     { what: 'Location pin', by: 'Jason Santos', url: 'https://thenounproject.com/icon/location-pin-3994185/' },
     { what: 'Phone', by: 'komsiatun', url: 'https://thenounproject.com/icon/phone-call-8015924/' },
     { what: 'Menu', by: 'Xela Ub', url: 'https://thenounproject.com/search/?q=Xela%20Ub' },
+  ],
+
+  /**
+   * Questions guests ask before they come, answered by the studio. Add, remove
+   * or reword them here. A `{price}` in an answer becomes the price above, or
+   * "message us for the current price" while it isn't set.
+   */
+  faq: [
+    {
+      q: 'Do I need any experience?',
+      a: "None at all. Most guests have never touched clay before. Malshi guides you through every step, and you'll leave with a pot you made yourself.",
+    },
+    {
+      q: 'Can I take my pot home?',
+      a: 'Yes. What you make is yours, and you take it home with you.',
+    },
+    {
+      q: 'Is there an age limit?',
+      a: 'No. Children and grown-ups are both welcome, so it works well as a family activity.',
+    },
+    {
+      q: 'What language are sessions in?',
+      a: 'English.',
+    },
+    {
+      q: 'What should I wear?',
+      a: "Whatever you like. Come as you are, straight from the beach if you want.",
+    },
+    {
+      q: 'Do I pay in advance?',
+      a: 'No. Nothing is paid in advance, you pay at the studio on the day. {price}',
+    },
+    {
+      q: 'What if my plans change?',
+      a: "There's nothing to cancel and no fee, because you haven't paid anything. Just send us a WhatsApp message so we can offer your seat to someone else.",
+    },
+    {
+      q: 'How long is a session, and how many people?',
+      a: 'Two hours, with up to {seats} people in each session.',
+    },
   ],
 
   /** Real Google reviews, quoted word for word. */

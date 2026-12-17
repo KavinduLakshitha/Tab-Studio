@@ -1,18 +1,22 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { site } from '../data/site';
 
 // Every image in src/assets/gallery/ is shown, in file-name order.
 const found = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.{jpg,jpeg,png,webp}', { eager: true });
-const photos = Object.entries(found)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, mod]) => {
-    const file = path.split('/').pop() ?? '';
-    const info = site.gallery[file];
-    const tall = mod.default.height / mod.default.width > 1.6;
-    return { src: mod.default, alt: info?.alt ?? 'Pottery made at TAB Studio', credit: info?.credit, tall };
-  });
+const photos = await Promise.all(
+  Object.entries(found)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(async ([path, mod]) => {
+      const file = path.split('/').pop() ?? '';
+      const info = site.gallery[file];
+      const tall = mod.default.height / mod.default.width > 1.6;
+      // A larger copy for the tap-to-enlarge viewer. It only loads when opened.
+      const full = await getImage({ src: mod.default, width: Math.min(1200, mod.default.width), format: 'webp', quality: 68 });
+      return { src: mod.default, full, alt: info?.alt ?? 'Pottery made at TAB Studio', credit: info?.credit, tall };
+    }),
+);
 
 // Until real photos are added, show quiet placeholders in the same layout.
 const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
@@ -27,7 +31,17 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
       {photos.length > 0
         ? photos.map((p) => (
             <figure class:list={['grid__item', { 'grid__item--tall': p.tall }]}>
-              <Image src={p.src} alt={p.alt} widths={[400, 700]} sizes="(min-width: 900px) 290px, 50vw" loading="lazy" />
+              <a
+                class="grid__link"
+                href={p.full.src}
+                data-lightbox
+                data-width={p.full.attributes.width}
+                data-height={p.full.attributes.height}
+                data-credit={p.credit}
+              >
+                <Image src={p.src} alt={p.alt} widths={[400, 700]} sizes="(min-width: 900px) 290px, 50vw" loading="lazy" />
+                <span class="visually-hidden">Enlarge photo</span>
+              </a>
               {p.credit && <figcaption>Photo: {p.credit}</figcaption>}
             </figure>
           ))
@@ -40,7 +54,109 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
           ))}
     </div>
   </div>
+
+  {photos.length > 0 && (
+    <dialog class="lightbox" aria-label="Photo viewer">
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" alt="" />
+        <figcaption class="lightbox__caption">
+          <span class="lightbox__count" aria-live="polite"></span>
+          <span class="lightbox__credit"></span>
+        </figcaption>
+      </figure>
+      <button class="lightbox__btn lightbox__prev" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button class="lightbox__btn lightbox__next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <button class="lightbox__btn lightbox__close" type="button" aria-label="Close photo viewer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </dialog>
+  )}
 </section>
+
+<script>
+  // Tap a gallery photo to see it large. Without JS the link opens the photo itself.
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'));
+  if (dialog && links.length && typeof dialog.showModal === 'function') {
+    // Tall photos are shown first in the grid, so step through them in that order too.
+    const order = [
+      ...links.filter((a) => a.closest('.grid__item--tall')),
+      ...links.filter((a) => !a.closest('.grid__item--tall')),
+    ];
+    const img = dialog.querySelector<HTMLImageElement>('.lightbox__img')!;
+    const count = dialog.querySelector<HTMLElement>('.lightbox__count')!;
+    const credit = dialog.querySelector<HTMLElement>('.lightbox__credit')!;
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + order.length) % order.length;
+      const link = order[current];
+      const thumb = link.querySelector('img');
+      img.width = Number(link.dataset.width);
+      img.height = Number(link.dataset.height);
+      img.alt = thumb?.alt ?? '';
+      img.src = link.href;
+      count.textContent = `Photo ${current + 1} of ${order.length}`;
+      credit.textContent = link.dataset.credit ? `Photo: ${link.dataset.credit}` : '';
+      // Fetch the next one quietly so stepping forward feels instant.
+      new Image().src = order[(current + 1) % order.length].href;
+    };
+
+    for (const link of order) {
+      link.addEventListener('click', (event) => {
+        // Leave ctrl/cmd/middle clicks alone so the photo can open in a new tab.
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+        event.preventDefault();
+        show(order.indexOf(link));
+        dialog.showModal();
+        document.documentElement.classList.add('lightbox-open');
+      });
+    }
+
+    dialog.querySelector('.lightbox__prev')?.addEventListener('click', () => show(current - 1));
+    dialog.querySelector('.lightbox__next')?.addEventListener('click', () => show(current + 1));
+    dialog.querySelector('.lightbox__close')?.addEventListener('click', () => dialog.close());
+    // A tap on the dark area around the photo closes the viewer.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || (event.target as HTMLElement).classList.contains('lightbox__figure')) dialog.close();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('lightbox-open');
+      img.removeAttribute('src');
+      // Put focus back on the photo that is showing, so keyboard users keep their place.
+      order[current]?.focus({ preventScroll: true });
+    });
+
+    // Swipe left or right on a touch screen.
+    let startX = 0;
+    let startY = 0;
+    dialog.addEventListener(
+      'touchstart',
+      (event) => {
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    dialog.addEventListener(
+      'touchend',
+      (event) => {
+        const dx = event.changedTouches[0].clientX - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+      },
+      { passive: true },
+    );
+  }
+</script>
 
 <style>
   .gallery {
@@ -75,6 +191,12 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
     /* A tall photo goes first so its two rows are always filled beside it. */
     order: -1;
   }
+  .grid__link {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius);
+    cursor: zoom-in;
+  }
   .grid__item :global(img),
   .grid__placeholder {
     display: block;
@@ -84,9 +206,17 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
     object-fit: cover;
     border-radius: var(--radius);
   }
-  .grid__item--tall :global(img) {
+  .grid__link :global(img) {
+    transition: transform 0.5s ease;
+  }
+  .grid__link:hover :global(img) {
+    transform: scale(1.04);
+  }
+  .grid__item--tall .grid__link {
     position: absolute;
     inset: 0;
+  }
+  .grid__item--tall :global(img) {
     aspect-ratio: auto;
     height: 100%;
   }
@@ -112,6 +242,127 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
     .grid {
       grid-template-columns: repeat(2, 1fr);
       gap: var(--s-3);
+    }
+  }
+
+  /* The tap-to-enlarge photo viewer */
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(46, 33, 26, 0.94);
+    color: var(--ivory);
+    overflow: hidden;
+  }
+  .lightbox::backdrop {
+    background: rgba(46, 33, 26, 0.94);
+  }
+  .lightbox[open] {
+    display: grid;
+    animation: lightbox-in 0.25s ease;
+  }
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+    }
+  }
+  :global(html.lightbox-open) {
+    overflow: hidden;
+  }
+  .lightbox__figure {
+    margin: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    padding: 64px clamp(12px, 7vw, 96px) max(var(--s-4), env(safe-area-inset-bottom));
+  }
+  .lightbox__img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    min-height: 0;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 14px;
+    background: rgba(251, 245, 236, 0.08);
+  }
+  .lightbox__caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px var(--s-3);
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--peach);
+  }
+  .lightbox__btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ivory);
+    color: var(--espresso);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .lightbox__btn:hover {
+    transform: scale(1.08);
+  }
+  .lightbox__btn:focus-visible {
+    outline-color: var(--sea-glass);
+    border-radius: 50%;
+  }
+  .lightbox__btn svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .lightbox__close {
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+  }
+  .lightbox__prev,
+  .lightbox__next {
+    top: 50%;
+    margin-top: -24px;
+  }
+  .lightbox__prev {
+    left: clamp(8px, 2vw, 24px);
+  }
+  .lightbox__next {
+    right: clamp(8px, 2vw, 24px);
+  }
+  @media (max-width: 639px) {
+    /* On phones the arrows sit under the photo, out of its way. Swiping works too. */
+    .lightbox__figure {
+      padding: 68px 12px calc(76px + env(safe-area-inset-bottom));
+    }
+    .lightbox__prev,
+    .lightbox__next {
+      top: auto;
+      bottom: max(14px, env(safe-area-inset-bottom));
+    }
+    .lightbox__prev {
+      left: calc(50% - 60px);
+    }
+    .lightbox__next {
+      right: calc(50% - 60px);
     }
   }
 </style>

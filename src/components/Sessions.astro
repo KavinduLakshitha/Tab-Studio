@@ -38,6 +38,13 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
       <form class="book__form" id="enquiry" action={`https://wa.me/${site.contact.phoneDigits}`} method="get" target="_blank">
         <input type="hidden" name="text" value="Hi TAB Studio, I'd like to enquire about booking a pottery workshop." />
         <label>
+          Workshop
+          <select name="workshop">
+            {site.workshops.map((w) => <option value={w.title}>{w.title}</option>)}
+            <option value="Not sure yet, please help me choose">Not sure yet, help me choose</option>
+          </select>
+        </label>
+        <label>
           Session
           <select name="session">
             {site.sessions.map((s) => <option value={`${s.name} (${s.time})`}>{s.name}, {s.start} to {s.end}</option>)}
@@ -46,7 +53,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
         <div class="book__pair">
           <label>
             Day
-            <input type="date" name="date" />
+            <input type="date" name="date" required />
           </label>
           <label>
             People
@@ -63,12 +70,20 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
 
 <script define:vars={{ digits: site.contact.phoneDigits }}>
   const form = document.getElementById('enquiry');
+  // Only allow today or later. Uses the visitor's local date, not UTC.
+  const day = form?.querySelector('input[type="date"]');
+  if (day) {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    day.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  }
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const date = data.get('date');
     const lines = [
       "Hi TAB Studio, I'd like to enquire about booking a pottery workshop.",
+      `Workshop: ${data.get('workshop')}`,
       `Session: ${data.get('session')}`,
       date ? `Day: ${new Date(date + 'T00:00').toDateString()}` : null,
       `People: ${data.get('people')}`,
@@ -151,6 +166,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
   }
   .book__form {
     flex: 1 1 380px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: var(--s-3);
@@ -167,7 +183,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
   }
   .book__pair {
     display: grid;
-    grid-template-columns: 1fr 110px;
+    grid-template-columns: minmax(0, 1fr) 110px;
     gap: var(--s-3);
   }
   .book__form select,

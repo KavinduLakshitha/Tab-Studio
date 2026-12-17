@@ -16,7 +16,7 @@ import Scene from './Scene.astro';
           Slow down, get your hands in the clay, and make something of your own. All just steps from
           the ocean in {site.town}.
         </p>
-        <div class="hero__actions">
+        <div class="hero__actions" data-hero-actions>
           <a class="btn btn--dark" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
             <Icon name="whatsapp" /> Book on WhatsApp
           </a>
@@ -107,7 +107,7 @@ import Scene from './Scene.astro';
     width: 100%;
     max-width: 420px;
     aspect-ratio: 4 / 5;
-    border-radius: 999px 999px 24px 24px;
+    border-radius: 50% 50% 24px 24px / 40% 40% 24px 24px;
     overflow: hidden;
     border: 3px solid var(--espresso);
   }

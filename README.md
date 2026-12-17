@@ -34,6 +34,29 @@ Colours and fonts are CSS variables at the top of `src/styles/global.css`.
 `src/pages/index.astro` lists the sections in order. Each section is a component in
 `src/components/`. `Drip.astro` draws the glaze-drip edges between sections.
 
+Two things move as the page scrolls: the drips stretch as each edge travels up the screen
+(their shape is in `src/lib/drip.ts`), and the pot in the header logo turns on its wheel.
+Both stay still for visitors who have reduced motion turned on.
+
+`Story.astro` is the "From clay to pot" scene: it stays pinned while the page scrolls and a
+lump of clay on the wheel becomes a finished pot, one step at a time. The pot is a 3D render:
+`design/blender/clay_to_pot.py` builds the scene in Blender and renders it, the frames live in
+`public/story/` as WebP files with a transparent background, and the page scrubs through them
+as you scroll. The words for each step are in `src/data/story.ts`. With reduced motion on it
+is a plain list beside the finished pot.
+
+To change the animation, edit the script (the pot's outlines, timing, clay and lights are all
+near the top), then render and convert the frames. The site uses frames 0 to 120; the rest
+(up to 173) complete a seamless loop for video.
+
+```sh
+blender -b -P design/blender/clay_to_pot.py -- --render /tmp/frames --size 720
+python design/blender/frames_to_webp.py /tmp/frames public/story --last 120
+```
+
+The FAQ answers are the `faq` list in `src/data/site.ts`. `{price}` and `{seats}` in an
+answer are filled in from the same file.
+
 ## Adding photos
 
 The site uses drawn illustrations (`src/components/Scene.astro`) until real photos arrive.
@@ -69,6 +92,15 @@ gallery: {
 ```
 
 Only use a guest's photo (for example from a Google review) with their permission.
+
+Visitors can tap any gallery photo to see it large and swipe through the rest. Nothing to
+set up: every photo in the folder is included.
+
+### Link preview picture
+
+`public/og.jpg` (1200 x 630) is the picture WhatsApp, Instagram and others show when someone
+shares the site's link. Replace the file to change it, keeping the same name and size. Sharing
+apps only show it once `site` is set in `astro.config.mjs`, because they need the full address.
 
 ## Still to confirm with the owner
 

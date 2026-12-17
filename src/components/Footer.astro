@@ -17,6 +17,7 @@ const year = new Date().getFullYear();
         <li><a href="#workshops">Workshops</a></li>
         <li><a href="#sessions">Sessions</a></li>
         <li><a href="#private">Private sessions</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#visit">Visit</a></li>
       </ul>
     </nav>
@@ -29,16 +30,7 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="wrap footer__small">
-    <p>© {year} TAB Studio, The Art of Being</p>
-    <p class="footer__credits">
-      Icons from <a href="https://thenounproject.com" target="_blank" rel="noopener">Noun Project</a> (CC BY 3.0):{' '}
-      {site.iconCredits.map((c, i) => (
-        <>
-          {i > 0 && ', '}
-          <a href={c.url} target="_blank" rel="noopener">{c.what.toLowerCase()} by {c.by}</a>
-        </>
-      ))}. Brand logos from <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a>.
-    </p>
+    <p>© {year} TAB Studio, The Art of Being</p>    
   </div>
 </footer>
 
@@ -47,6 +39,12 @@ const year = new Date().getFullYear();
     background: var(--espresso);
     color: var(--ivory);
     padding-block: 56px 28px;
+  }
+  @media (max-width: 860px) {
+    /* Leave room for the phone booking bar, so it never covers the last lines. */
+    :global(.js) .footer {
+      padding-bottom: calc(28px + 72px + env(safe-area-inset-bottom));
+    }
   }
   .footer__inner {
     display: flex;

@@ -1,0 +1,118 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+const priceLine = site.price
+  ? `It's ${site.price.amount}${site.price.note ? ` ${site.price.note}` : ''}.`
+  : 'Message us for the current price.';
+const fill = (text: string) =>
+  text.replace('{price}', priceLine).replace('{seats}', String(site.seatsPerSession)).trim();
+---
+
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <div class="wrap faq__inner">
+    <div class="faq__head" data-reveal>
+      <h2 id="faq-title" class="faq__title">Good to <em>know</em></h2>
+      <p class="faq__intro">Anything else, just ask us on WhatsApp.</p>
+      <a class="btn btn--dark" href={site.contact.whatsapp.question} target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Ask a question
+      </a>
+    </div>
+
+    <div class="faq__list" data-reveal>
+      {site.faq.map((item, i) => (
+        <details class="faq__item" open={i === 0}>
+          <summary>
+            <span>{item.q}</span>
+            <svg class="faq__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </summary>
+          <p>{fill(item.a)}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--sand);
+    padding-block: var(--section-y);
+  }
+  .faq__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-6) var(--s-7);
+    align-items: flex-start;
+  }
+  .faq__head {
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-4);
+  }
+  .faq__title {
+    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+    line-height: 0.95;
+  }
+  .faq__title em {
+    font-style: italic;
+    color: var(--clay);
+  }
+  .faq__list {
+    flex: 2 1 480px;
+    min-width: 0;
+    border-top: 3px solid var(--espresso);
+  }
+  .faq__item {
+    border-bottom: 1.5px solid rgba(46, 33, 26, 0.3);
+  }
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    padding: 18px 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    line-height: 1.25;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__mark {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: var(--clay);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    transition: transform 0.3s ease;
+  }
+  .faq__item[open] .faq__mark {
+    transform: rotate(45deg);
+  }
+  .faq__item p {
+    padding: 0 0 20px;
+    max-width: 620px;
+  }
+  /* Where the browser supports it, the answer slides open instead of jumping. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq__item {
+      interpolate-size: allow-keywords;
+    }
+    .faq__item::details-content {
+      height: 0;
+      overflow: hidden;
+      transition: height 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .faq__item[open]::details-content {
+      height: auto;
+    }
+  }
+</style>
