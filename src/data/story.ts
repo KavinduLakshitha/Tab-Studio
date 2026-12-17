@@ -4,7 +4,8 @@
  *
  * The frames are rendered in Blender from design/blender/clay_to_pot.py, one
  * step every FRAMES_PER_STEP frames, and live in public/story/ as 000.webp,
- * 001.webp and so on. Re-render them there if the steps change.
+ * 001.webp and so on, with a transparent background. Re-render them there if
+ * the steps change (see the README).
  */
 
 export const FRAMES_PER_STEP = 24;
@@ -35,7 +36,7 @@ export const STEPS: Step[] = [
   },
   {
     title: 'Make it yours',
-    text: 'Shape a belly, narrow the neck, press in shells from the beach outside.',
+    text: 'Shape a belly, narrow the neck, leave your fingermarks in it. No two pots come out the same.',
   },
   {
     title: 'Take it home',
