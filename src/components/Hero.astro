@@ -1,7 +1,6 @@
 ---
 import { site } from '../data/site';
 import Icon from './Icon.astro';
-import Scene from './Scene.astro';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -26,7 +25,31 @@ import Scene from './Scene.astro';
     </div>
     <div class="hero__art">
       <div class="hero__arch">
-        <Scene kind="wheel" label="Illustration: a clay pot on the potter's wheel with the sea behind" />
+        <!--
+          The still picture is what loads first (and all that people who ask
+          for less motion or less data ever get). The short loop only starts
+          downloading once the page has finished loading, then fades in.
+        -->
+        <img
+          class="hero__poster"
+          src="/video/hero-poster.webp"
+          width="720"
+          height="900"
+          alt="Two friends laughing as they shape clay on the potter's wheel"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <video
+          class="hero__video"
+          data-hero-video
+          data-src="/video/hero-loop.mp4"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
       </div>
     </div>
   </div>
@@ -110,5 +133,45 @@ import Scene from './Scene.astro';
     border-radius: 50% 50% 24px 24px / 40% 40% 24px 24px;
     overflow: hidden;
     border: 3px solid var(--espresso);
+    position: relative;
+    background: var(--clay);
+  }
+  .hero__poster,
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero__video {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .hero__video.is-playing {
+    opacity: 1;
   }
 </style>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    ?.saveData;
+
+  if (video && !calm && !saveData) {
+    const start = () => {
+      video.src = video.dataset.src ?? '';
+      video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
+      // Only play while the hero is on screen, to spare phones the work.
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      }).observe(video);
+    };
+    const later = () =>
+      'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 200);
+    if (document.readyState === 'complete') later();
+    else window.addEventListener('load', later, { once: true });
+  }
+</script>

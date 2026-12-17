@@ -15,3 +15,7 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /og.jpg
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The hero video and its still picture keep their names when they change too.
+/video/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
