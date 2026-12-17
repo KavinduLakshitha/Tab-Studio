@@ -12,10 +12,6 @@ import Icon from './Icon.astro';
     </div>
 
     <div class="studio__art" data-reveal>
-      <figure class="frame frame--circle">
-        <Scene kind="pots" label="Illustration: glazed pots drying on wooden shelves" />
-        <figcaption>Pieces waiting for the kiln</figcaption>
-      </figure>
       <figure class="frame frame--arch">
         <Scene kind="balcony" label="Illustration: the sea and a palm tree seen from the studio balcony" />
         <figcaption>The view from the balcony</figcaption>
@@ -66,10 +62,11 @@ import Icon from './Icon.astro';
   }
   .studio__art {
     display: grid;
-    grid-template-columns: 1fr 1.4fr 1fr;
+    grid-template-columns: 1.4fr 1fr;
     gap: var(--s-5);
     align-items: end;
-    margin-block: var(--s-7);
+    max-width: 760px;
+    margin: var(--s-7) auto;
   }
   .frame {
     margin: 0;
@@ -87,10 +84,6 @@ import Icon from './Icon.astro';
     font-style: italic;
     font-weight: 600;
   }
-  .frame--circle > :global(svg) {
-    aspect-ratio: 1;
-    border-radius: 50%;
-  }
   .frame--arch > :global(svg) {
     aspect-ratio: 4 / 5;
     border-radius: 50% 50% 24px 24px / 40% 40% 24px 24px;
@@ -101,14 +94,8 @@ import Icon from './Icon.astro';
   }
   @media (max-width: 640px) {
     .studio__art {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--s-4) var(--s-3);
-    }
-    .frame--arch {
-      order: -1;
-      grid-column: 1 / -1;
-      width: min(100%, 360px);
-      justify-self: center;
+      grid-template-columns: 1.2fr 1fr;
+      gap: var(--s-3);
     }
     .frame figcaption {
       font-size: 0.95rem;
