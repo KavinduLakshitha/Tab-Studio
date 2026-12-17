@@ -4,3 +4,9 @@ dist/
 .env
 .env.*
 .DS_Store
+
+# Working files for the hero video: the stock clips downloaded from Pexels and
+# the DaVinci Resolve edit. Hundreds of MB, and only the finished cut in
+# public/video/ belongs in the repo.
+src/assets/videos/
+hero-edit/
