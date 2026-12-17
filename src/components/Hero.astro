@@ -160,8 +160,24 @@ import Icon from './Icon.astro';
     ?.saveData;
 
   if (video && !calm && !saveData) {
-    const start = () => {
-      video.src = video.dataset.src ?? '';
+    // iPhones only autoplay a video that is muted and inline, so say so in
+    // code as well as in the markup before anything tries to play it.
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    const start = async () => {
+      // Safari asks for video in small pieces, and our host sends the whole
+      // file instead, which Safari refuses to play. The loop is small, so
+      // fetch it in one go and play it from memory: that works everywhere.
+      let url = video.dataset.src ?? '';
+      try {
+        const res = await fetch(url);
+        if (res.ok) url = URL.createObjectURL(await res.blob());
+      } catch {
+        // Fall back to playing straight from the address.
+      }
+      video.src = url;
       video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
       // Only play while the hero is on screen, to spare phones the work.
       new IntersectionObserver(([entry]) => {
@@ -170,7 +186,9 @@ import Icon from './Icon.astro';
       }).observe(video);
     };
     const later = () =>
-      'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 200);
+      'requestIdleCallback' in window
+        ? requestIdleCallback(() => void start(), { timeout: 2000 })
+        : setTimeout(() => void start(), 200);
     if (document.readyState === 'complete') later();
     else window.addEventListener('load', later, { once: true });
   }
