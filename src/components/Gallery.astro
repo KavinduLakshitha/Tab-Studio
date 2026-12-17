@@ -18,42 +18,53 @@ const photos = await Promise.all(
     }),
 );
 
-// Until real photos are added, show quiet placeholders in the same layout.
-const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
 ---
 
 <section id="gallery" class="gallery section" aria-labelledby="gallery-title">
   <div class="wrap">
-    <div class="gallery__head" data-reveal>
-      <h2 id="gallery-title" class="gallery__title">From <em>the studio</em></h2>
-    </div>
-    <div class="grid" data-reveal>
-      {photos.length > 0
-        ? photos.map((p) => (
-            <figure class:list={['grid__item', { 'grid__item--tall': p.tall }]}>
-              <a
-                class="grid__link"
-                href={p.full.src}
-                data-lightbox
-                data-width={p.full.attributes.width}
-                data-height={p.full.attributes.height}
-                data-credit={p.credit}
-              >
-                <Image src={p.src} alt={p.alt} width={700} widths={[400, 700]} sizes="(min-width: 900px) 290px, 50vw" loading="lazy" />
-                <span class="visually-hidden">Enlarge photo</span>
-              </a>
-              {p.credit && <figcaption>Photo: {p.credit}</figcaption>}
-            </figure>
-          ))
-        : placeholders.map((shape) => (
-            <figure class="grid__item">
-              <div class={`grid__placeholder grid__placeholder--${shape}`} aria-hidden="true">
-                <span>Photo to come</span>
-              </div>
-            </figure>
-          ))}
+    <div class="head gallery__head" data-reveal>
+      <p class="label"><span class="label__num">08</span> Gallery</p>
+      <div class="gallery__row">
+        <h2 id="gallery-title" class="title">From <em>the studio</em></h2>
+        {photos.length > 1 && (
+          <div class="gallery__nav" hidden>
+            <button type="button" data-strip-prev aria-label="Earlier photos">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+            </button>
+            <button type="button" data-strip-next aria-label="More photos">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   </div>
+
+  <!-- One long strip of photos that slides sideways: swipe it on a phone, or use the arrows. -->
+  {photos.length > 0 ? (
+    <ul class="strip" data-strip data-reveal tabindex="0" aria-label="Photos from the studio">
+      {photos.map((p) => (
+        <li class="strip__item">
+          <figure>
+            <a
+              class="strip__link"
+              href={p.full.src}
+              data-lightbox
+              data-width={p.full.attributes.width}
+              data-height={p.full.attributes.height}
+              data-credit={p.credit}
+            >
+              <Image src={p.src} alt={p.alt} width={800} widths={[480, 800]} sizes="(min-width: 900px) 420px, 75vw" loading="lazy" />
+              <span class="visually-hidden">Enlarge photo</span>
+            </a>
+            {p.credit && <figcaption>Photo: {p.credit}</figcaption>}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="wrap gallery__empty">Photos to come.</p>
+  )}
 
   {photos.length > 0 && (
     <dialog class="lightbox" aria-label="Photo viewer">
@@ -82,11 +93,7 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
   const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'));
   if (dialog && links.length && typeof dialog.showModal === 'function') {
-    // Tall photos are shown first in the grid, so step through them in that order too.
-    const order = [
-      ...links.filter((a) => a.closest('.grid__item--tall')),
-      ...links.filter((a) => !a.closest('.grid__item--tall')),
-    ];
+    const order = links;
     const img = dialog.querySelector<HTMLImageElement>('.lightbox__img')!;
     const count = dialog.querySelector<HTMLElement>('.lightbox__count')!;
     const credit = dialog.querySelector<HTMLElement>('.lightbox__credit')!;
@@ -156,103 +163,147 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
       { passive: true },
     );
   }
+
+  // Arrow buttons that slide the photo strip along, for people using a mouse.
+  const strip = document.querySelector<HTMLElement>('[data-strip]');
+  const stripNav = document.querySelector<HTMLElement>('.gallery__nav');
+  if (strip && stripNav) {
+    stripNav.hidden = false;
+    const prev = stripNav.querySelector<HTMLButtonElement>('[data-strip-prev]')!;
+    const next = stripNav.querySelector<HTMLButtonElement>('[data-strip-next]')!;
+    const slide = (dir: number) => strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: 'smooth' });
+    prev.addEventListener('click', () => slide(-1));
+    next.addEventListener('click', () => slide(1));
+    const ends = () => {
+      prev.disabled = strip.scrollLeft < 8;
+      next.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8;
+    };
+    ends();
+    strip.addEventListener('scroll', ends, { passive: true });
+    window.addEventListener('resize', ends);
+  }
 </script>
 
 <style>
   .gallery {
-    background: var(--ivory);
+    background: var(--paper);
+    padding-bottom: var(--section-y);
   }
   .gallery__head {
     margin-bottom: var(--s-6);
   }
-  .gallery__title {
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
-    line-height: 0.95;
-  }
-  .gallery__title em {
-    font-style: italic;
-    color: var(--clay);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-flow: dense;
+  .gallery__row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
     gap: var(--s-4);
   }
-  .grid__item {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
+  .gallery__nav {
+    display: none;
+    gap: 10px;
+    flex: none;
   }
-  .grid__item--tall {
-    grid-row: span 2;
+  @media (min-width: 900px) {
+    .gallery__nav:not([hidden]) {
+      display: flex;
+    }
+  }
+  .gallery__nav button {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  }
+  .gallery__nav button:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .gallery__nav button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .gallery__nav svg,
+  .lightbox__btn svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .strip {
+    --strip-h: clamp(300px, 104vw, 460px);
     position: relative;
-    /* A tall photo goes first so its two rows are always filled beside it. */
-    order: -1;
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
-  .grid__link {
+  .strip::-webkit-scrollbar {
+    display: none;
+  }
+  .strip:focus-visible {
+    outline-offset: -3px;
+  }
+  @media (min-width: 900px) {
+    .strip {
+      --strip-h: clamp(420px, 62vh, 620px);
+      gap: 16px;
+    }
+  }
+  .strip__item {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .strip figure {
+    margin: 0;
+  }
+  .strip__link {
+    /* Keeps the hidden "Enlarge photo" label inside the strip, so it can't widen the page. */
+    position: relative;
     display: block;
     overflow: hidden;
-    border-radius: var(--radius);
     cursor: zoom-in;
   }
-  .grid__item :global(img),
-  .grid__placeholder {
+  .strip__link :global(img) {
     display: block;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    height: auto;
+    height: var(--strip-h);
+    width: auto;
+    max-width: none;
+    /* Very tall photos are trimmed a little so they don't look like slivers. */
+    min-width: calc(var(--strip-h) * 0.66);
     object-fit: cover;
-    border-radius: var(--radius);
+    transition: transform 0.6s ease;
   }
-  .grid__link :global(img) {
-    transition: transform 0.5s ease;
+  .strip__link:hover :global(img) {
+    transform: scale(1.03);
   }
-  .grid__link:hover :global(img) {
-    transform: scale(1.04);
-  }
-  /*
-   * The tall photo's link is taken out of the flow, so on its own the item has
-   * no height and leans on the photos beside it. On phones the two tall photos
-   * share a row with nothing else, so this keeps each at least two photos tall.
-   */
-  .grid__item--tall::before {
-    content: '';
-    display: block;
-    padding-top: calc(800% / 3);
-  }
-  .grid__item--tall .grid__link {
-    position: absolute;
-    inset: 0;
-  }
-  .grid__item--tall :global(img) {
-    aspect-ratio: auto;
-    height: 100%;
-  }
-  .grid__item figcaption {
+  .strip figcaption {
     margin-top: var(--s-1);
-    font-size: 0.9rem;
-    font-style: italic;
-    color: var(--espresso-soft);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
   }
-  .grid__placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--sand);
-    color: var(--espresso-soft);
-    font-style: italic;
-    font-size: 0.95rem;
-  }
-  .grid__placeholder--wide {
-    background: var(--peach);
-  }
-  @media (max-width: 900px) {
-    .grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--s-3);
-    }
+  .gallery__empty {
+    color: var(--ink-soft);
   }
 
   /* The tap-to-enlarge photo viewer */
@@ -265,12 +316,12 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
     margin: 0;
     padding: 0;
     border: 0;
-    background: rgba(46, 33, 26, 0.94);
-    color: var(--ivory);
+    background: rgba(8, 24, 32, 0.96);
+    color: var(--white);
     overflow: hidden;
   }
   .lightbox::backdrop {
-    background: rgba(46, 33, 26, 0.94);
+    background: rgba(8, 24, 32, 0.96);
   }
   .lightbox[open] {
     display: grid;
@@ -301,17 +352,18 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
     min-height: 0;
     max-height: 100%;
     object-fit: contain;
-    border-radius: 14px;
-    background: rgba(251, 245, 236, 0.08);
+    background: rgba(255, 255, 255, 0.06);
   }
   .lightbox__caption {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 4px var(--s-3);
-    font-size: 0.95rem;
-    font-style: italic;
-    color: var(--peach);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
   }
   .lightbox__btn {
     position: absolute;
@@ -322,26 +374,16 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: var(--ivory);
-    color: var(--espresso);
+    background: var(--white);
+    color: var(--ink);
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: background-color 0.2s ease;
   }
   .lightbox__btn:hover {
-    transform: scale(1.08);
+    background: var(--foam);
   }
   .lightbox__btn:focus-visible {
-    outline-color: var(--sea-glass);
-    border-radius: 50%;
-  }
-  .lightbox__btn svg {
-    width: 24px;
-    height: 24px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    outline-color: var(--clay-light);
   }
   .lightbox__close {
     top: max(12px, env(safe-area-inset-top));

@@ -9,19 +9,11 @@ const photo = Object.values(found)[0]?.default;
 const { teacher } = site;
 ---
 
-<section id="teacher" class="teacher section" aria-labelledby="teacher-title">
-  <div class="wrap teacher__inner">
-    <figure class="teacher__photo" data-reveal>
-      {photo ? (
-        <Image src={photo} alt={teacher.photoAlt} width={800} widths={[360, 560, 800]} sizes="(min-width: 900px) 420px, 80vw" />
-      ) : (
-        <div class="teacher__placeholder" role="img" aria-label={`Photo of ${teacher.name} to come`}>
-          <span>Photo of {teacher.name} to come</span>
-        </div>
-      )}
-    </figure>
-    <div class="teacher__copy" data-reveal>
-      <h2 id="teacher-title" class="teacher__title">Sessions are led by <em>{teacher.name}</em></h2>
+<section id="teacher" class="teacher" aria-labelledby="teacher-title">
+  <div class="teacher__copy">
+    <div data-reveal>
+      <p class="label"><span class="label__num">06</span> Your teacher</p>
+      <h2 id="teacher-title" class="title teacher__title">Sessions are led by <em>{teacher.name}</em></h2>
       {teacher.bio ? (
         <p class="teacher__bio">{teacher.bio}</p>
       ) : (
@@ -31,68 +23,75 @@ const { teacher } = site;
       )}
     </div>
   </div>
+  <figure class="teacher__photo" data-reveal>
+    {photo ? (
+      <Image src={photo} alt={teacher.photoAlt} width={1100} widths={[420, 720, 1100]} sizes="(min-width: 901px) 50vw, 100vw" />
+    ) : (
+      <div class="teacher__placeholder" role="img" aria-label={`Photo of ${teacher.name} to come`}>
+        <span>Photo of {teacher.name} to come</span>
+      </div>
+    )}
+  </figure>
 </section>
 
 <style>
   .teacher {
+    display: grid;
     background: var(--sand);
   }
-  .teacher__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-6) var(--s-7);
+  .teacher__copy {
+    padding: var(--section-y) var(--gutter) var(--s-6);
+    display: grid;
+    align-content: center;
+  }
+  .teacher__title {
+    margin-top: var(--s-4);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .teacher__bio {
+    margin-top: var(--s-4);
+    max-width: 30em;
+    font-size: 1.125rem;
   }
   .teacher__photo {
-    flex: 0 1 420px;
-    width: 100%;
-    margin: 0 auto;
-    min-width: 0;
+    margin: 0;
+    position: relative;
+    min-height: 0;
   }
   .teacher__photo :global(img),
   .teacher__placeholder {
-    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    object-position: 50% 30%;
-    border-radius: 50% 50% var(--radius) var(--radius) / 40% 40% var(--radius) var(--radius);
-    border: 3px solid var(--espresso);
+    object-position: 50% 20%;
   }
   .teacher__placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--s-5);
-    background: var(--ivory);
-    font-style: italic;
-    color: var(--espresso-soft);
-    text-align: center;
+    display: grid;
+    place-items: center;
+    background: var(--foam);
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
-  @media (max-width: 640px) {
-    .teacher__photo {
-      flex-basis: 100%;
-      max-width: 300px;
+  @media (min-width: 901px) {
+    .teacher {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
-  }
-  .teacher__copy {
-    flex: 1 1 380px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-4);
-  }
-  .teacher__title {
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
-    line-height: 0.95;
-  }
-  .teacher__title em {
-    font-style: italic;
-    color: var(--olive);
-  }
-  .teacher__bio {
-    max-width: 520px;
-    font-size: 1.2rem;
+    .teacher__copy {
+      padding: var(--section-y) clamp(48px, 6vw, 96px) var(--section-y) var(--gutter);
+    }
+    .teacher__photo :global(img),
+    .teacher__placeholder {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .teacher__photo {
+      min-height: min(760px, 56vw);
+    }
   }
 </style>

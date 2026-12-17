@@ -4,12 +4,10 @@ import Icon from './Icon.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
+<footer class="footer on-dark">
   <div class="wrap footer__inner">
-    <div>
-      <p class="footer__name">TAB Studio</p>
-      <p class="footer__meaning script">The Art of Being</p>
-      <p class="footer__kind eyebrow">Art Studio</p>
+    <div class="footer__about">
+      <p class="label">{site.meaning}, Art Studio</p>
       <p class="footer__town">{site.town}, Sri Lanka</p>
     </div>
     <nav aria-label="Footer">
@@ -29,58 +27,40 @@ const year = new Date().getFullYear();
       ))}
     </div>
   </div>
+  <!-- The studio's name, as wide as the page. -->
+  <p class="footer__name" aria-hidden="true"><b>TAB</b> Studio</p>
   <div class="wrap footer__small">
-    <p>© {year} TAB Studio, The Art of Being</p>    
+    <p>© {year} TAB Studio, The Art of Being</p>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 
 <style>
   .footer {
-    background: var(--espresso);
-    color: var(--ivory);
-    padding-block: 56px 28px;
-  }
-  @media (max-width: 860px) {
-    /* Leave room for the phone booking bar, so it never covers the last lines. */
-    :global(.js) .footer {
-      padding-bottom: calc(28px + 72px + env(safe-area-inset-bottom));
-    }
+    background: var(--ink);
+    color: var(--white);
+    padding-top: var(--s-7);
+    overflow: hidden;
   }
   .footer__inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 32px 48px;
-  }
-  .footer__name {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 900;
-    font-size: clamp(2.6rem, 6vw, 4rem);
-    line-height: 1;
-    color: var(--peach);
-    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
-  }
-  .footer__meaning {
-    font-size: 1.8rem;
-    color: var(--sea-glass);
-  }
-  .footer__kind {
-    margin-top: 10px;
-    color: var(--peach);
+    display: grid;
+    gap: var(--s-5);
   }
   .footer__town {
-    margin-top: 6px;
+    margin-top: var(--s-1);
+    color: rgba(255, 255, 255, 0.75);
   }
   .footer__links {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--s-4);
   }
   .footer__links a,
-  .footer__contact a {
+  .footer__contact a,
+  .footer__small a {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -88,26 +68,56 @@ const year = new Date().getFullYear();
     text-decoration: none;
   }
   .footer__links a:hover,
-  .footer__contact a:hover {
+  .footer__contact a:hover,
+  .footer__small a:hover {
     text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .footer__contact {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    justify-items: start;
   }
-  .footer__contact :global(.icon) {
-    width: 20px;
-    height: 20px;
+  .footer__name {
+    margin-top: var(--s-6);
+    padding-inline: var(--gutter);
+    font-family: var(--font-display);
+    font-size: 19.5vw;
+    font-weight: 300;
+    letter-spacing: -0.06em;
+    line-height: 0.8;
+    white-space: nowrap;
+    text-align: center;
+    color: var(--white);
+  }
+  .footer__name b {
+    font-weight: 800;
+    color: var(--clay-light);
   }
   .footer__small {
-    margin-top: 36px;
     display: flex;
-    flex-direction: column;
-    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--s-4);
+    margin-top: var(--s-5);
+    padding-block: var(--s-3) calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line-light);
     font-size: 0.875rem;
-    color: rgba(251, 245, 236, 0.75);
+    color: rgba(255, 255, 255, 0.75);
   }
-  .footer__credits a {
-    color: inherit;
+  @media (max-width: 900px) {
+    /* Room for the booking bar that sits over the bottom of the screen. */
+    .footer__small {
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  @media (min-width: 760px) {
+    .footer__inner {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--s-6);
+    }
+    .footer__links {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

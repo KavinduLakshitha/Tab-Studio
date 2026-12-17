@@ -7,22 +7,23 @@ const sessionCount = say(site.sessions.length);
 const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
 ---
 
-<section id="sessions" class="sessions" aria-labelledby="sessions-title">
+<section id="sessions" class="sessions section" aria-labelledby="sessions-title">
   <div class="wrap">
-    <div class="sessions__head" data-reveal>
-      <h2 id="sessions-title" class="sessions__title">{sessionCount[0].toUpperCase() + sessionCount.slice(1)} sessions, <em>{say(site.seatsPerSession)} seats in each</em></h2>
+    <div class="head" data-reveal>
+      <p class="label"><span class="label__num">05</span> Sessions</p>
+      <h2 id="sessions-title" class="title">{sessionCount[0].toUpperCase() + sessionCount.slice(1)} sessions, <em>{say(site.seatsPerSession)} seats in each</em></h2>
     </div>
 
     <ol class="times" data-reveal>
       {site.sessions.map((s) => (
         <li class="time">
-          <span class="time__name eyebrow">{s.name}</span>
-          <span class="time__range">{s.start}<span aria-hidden="true"> - </span><span class="visually-hidden"> to </span>{s.end}</span>
+          <span class="time__name">{s.name}</span>
+          <span class="time__range">{s.start}<span class="time__dash" aria-hidden="true"></span><span class="visually-hidden"> to </span>{s.end}</span>
         </li>
       ))}
     </ol>
 
-    <div class="book" data-reveal>
+    <div class="book on-dark" data-reveal>
       <div class="book__copy">
         <h3 class="book__title">Reservations are necessary</h3>
         <p>
@@ -62,7 +63,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
             </select>
           </label>
         </div>
-        <button class="btn btn--olive" type="submit"><Icon name="whatsapp" /> Send on WhatsApp</button>
+        <button class="btn btn--clay" type="submit"><Icon name="whatsapp" /> Send on WhatsApp</button>
       </form>
     </div>
   </div>
@@ -95,91 +96,113 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
 
 <style>
   .sessions {
-    background: var(--ivory);
-    padding-block: var(--s-6) var(--section-y);
+    background: var(--paper);
   }
-  .sessions__title {
-    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
-    line-height: 0.95;
-  }
-  .sessions__title em {
-    font-style: italic;
-    color: var(--olive);
-  }
+  /* The three times of day, as large as a timetable board. */
   .times {
     list-style: none;
-    margin: var(--s-7) 0;
+    margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-top: 3px solid var(--espresso);
+    border-top: 2px solid var(--ink);
   }
   .time {
     display: flex;
-    flex-direction: column;
-    gap: var(--s-1);
-    padding: var(--s-4) 0;
-    border-bottom: 3px solid var(--espresso);
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-3);
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--line);
   }
   .time__name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: var(--clay);
   }
   .time__range {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
     font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 800;
-    font-size: clamp(1.9rem, 4vw, 3.4rem);
+    font-size: clamp(1.875rem, 8.4vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
     line-height: 1;
-    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
-  @media (max-width: 639px) {
+  .time__dash {
+    width: 0.5em;
+    height: 0.07em;
+    min-height: 2px;
+    background: currentColor;
+  }
+  @media (min-width: 900px) {
     .times {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-  }
-  @media (min-width: 640px) {
+    .time {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: var(--s-6);
+      padding: var(--s-4) var(--s-4) var(--s-5) 0;
+      border-bottom: 1px solid var(--ink);
+    }
     .time + .time {
-      padding-left: var(--s-5);
-      border-left: 3px solid var(--espresso);
+      padding-left: var(--s-4);
+      border-left: 1px solid var(--line);
+    }
+    .time__range {
+      font-size: clamp(2.25rem, 4.3vw, 4.25rem);
     }
   }
+
   .book {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-6);
-    align-items: flex-start;
+    display: grid;
+    gap: var(--s-5);
+    margin-top: var(--s-7);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: var(--s-6) var(--gutter);
+    background: var(--ink);
+    color: var(--white);
   }
   .book__copy {
-    flex: 1 1 360px;
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: var(--s-3);
+    align-content: start;
     max-width: 520px;
   }
   .book__title {
-    font-style: italic;
-    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .book__copy p {
+    color: rgba(255, 255, 255, 0.85);
   }
   .book__alt {
-    font-size: 1rem;
-    color: var(--espresso-soft);
+    font-size: 0.9375rem;
+  }
+  .book__alt a {
+    color: var(--white);
+    font-weight: 600;
+    text-underline-offset: 3px;
   }
   .book__form {
-    flex: 1 1 380px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: var(--s-3);
-    padding: clamp(var(--s-4), 3vw, var(--s-5));
-    background: var(--sand);
-    border-radius: var(--radius);
+    min-width: 0;
   }
   .book__form label {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-1);
-    font-weight: 700;
-    font-size: 0.95rem;
+    display: grid;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    min-width: 0;
   }
   .book__pair {
     display: grid;
@@ -189,14 +212,38 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
   .book__form select,
   .book__form input {
     font: inherit;
-    font-weight: 400;
+    font-family: var(--font-body);
+    font-weight: 500;
     font-size: 1rem;
-    min-height: 50px;
-    padding: 10px 12px;
-    border: 2px solid var(--espresso);
-    border-radius: 12px;
-    background: var(--ivory);
-    color: var(--espresso);
+    letter-spacing: 0;
+    text-transform: none;
+    width: 100%;
     min-width: 0;
+    min-height: 52px;
+    padding: 10px 14px;
+    border: 1.5px solid transparent;
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .book__form select:focus-visible,
+  .book__form input:focus-visible {
+    outline: 3px solid var(--clay-light);
+    outline-offset: 2px;
+  }
+  .book__form .btn {
+    margin-top: var(--s-1);
+    min-height: 56px;
+  }
+  .book__form .btn:focus-visible {
+    outline-color: var(--white);
+  }
+  @media (min-width: 900px) {
+    .book {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--s-7);
+      margin-inline: 0;
+      padding: clamp(40px, 5vw, 72px);
+    }
   }
 </style>

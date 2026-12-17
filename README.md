@@ -29,14 +29,18 @@ Almost everything you'd want to change lives in **`src/data/site.ts`**:
 
 Colours and fonts are CSS variables at the top of `src/styles/global.css`.
 
+## The design
+
+This branch is the "sea and chalk" design, an alternative to the original warm, drawn one:
+chalk-white pages, deep-sea ink, one terracotta accent, clean sans type (Bricolage Grotesque
+for headings, Instrument Sans for reading) and photos that run to the edge of the screen.
+The words, photos and booking flow are the same as in the original design.
+
 ## Page structure
 
 `src/pages/index.astro` lists the sections in order. Each section is a component in
-`src/components/`. `Drip.astro` draws the glaze-drip edges between sections.
-
-Two things move as the page scrolls: the drips stretch as each edge travels up the screen
-(their shape is in `src/lib/drip.ts`), and the pot in the header logo turns on its wheel.
-Both stay still for visitors who have reduced motion turned on.
+`src/components/`. `Hero.astro` also holds the strip of facts under the first screen, and
+`Gallery.astro` is the strip of photos that slides sideways.
 
 `Story.astro` is the "From clay to pot" scene: it stays pinned while the page scrolls and a
 lump of clay on the wheel becomes a finished pot, one step at a time. The pot is a 3D render:
@@ -59,11 +63,10 @@ answer are filled in from the same file.
 
 ## Adding photos
 
-The site uses drawn illustrations (`src/components/Scene.astro`) until real photos arrive.
-To swap one for a photo:
+Section photos live in `src/assets/photos/`. To use a new one:
 
-1. Put the photo in `src/assets/photos/` (create the folder).
-2. In the section, replace `<Scene … />` with Astro's image component, which resizes and
+1. Put the photo in `src/assets/photos/`.
+2. In the section, import it and show it with Astro's image component, which resizes and
    compresses automatically:
 
 ```astro

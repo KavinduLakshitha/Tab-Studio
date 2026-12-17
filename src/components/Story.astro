@@ -15,17 +15,17 @@ import { STEPS, LAST_FRAME, FRAME_WIDTH, FRAME_HEIGHT, FRAME_CROP_TOP, frameUrl 
 const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
-<section id="story" class="story" aria-labelledby="story-title" style={`--steps: ${STEPS.length}`}>
+<section id="story" class="story on-dark" aria-labelledby="story-title" style={`--steps: ${STEPS.length}`}>
   <div class="story__stage">
     <div class="wrap story__inner">
       <div class="story__copy">
-        <p class="eyebrow story__eyebrow">From clay to pot</p>
+        <p class="label story__eyebrow"><span class="label__num">02</span> From clay to pot</p>
         <h2 id="story-title" class="story__title">Two hours, <em>one&nbsp;pot</em></h2>
 
         <ol class="story__steps">
           {STEPS.map((s, i) => (
             <li class="story__step" data-step={i}>
-              <span class="story__num" aria-hidden="true">{pad(i)}</span>
+              <span class="story__num" aria-hidden="true">{pad(i)} <i>/ {pad(STEPS.length - 1)}</i></span>
               <h3 class="story__step-title">{s.title}</h3>
               <p>{s.text}</p>
             </li>
@@ -196,8 +196,8 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
 <style>
   .story {
-    background: var(--ivory);
-    color: var(--espresso);
+    background: var(--ink);
+    color: var(--white);
     padding-block: var(--section-y);
   }
   .story__inner {
@@ -211,16 +211,16 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     min-width: 0;
   }
   .story__eyebrow {
-    color: var(--olive);
-    margin-bottom: var(--s-2);
+    margin-bottom: var(--s-3);
   }
   .story__title {
     font-size: clamp(2.6rem, 5.6vw, 4.8rem);
     line-height: 0.95;
+    letter-spacing: -0.04em;
   }
   .story__title em {
-    font-style: italic;
-    color: var(--clay);
+    font-style: normal;
+    color: var(--clay-light);
   }
   .story__steps {
     list-style: none;
@@ -231,28 +231,31 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   }
   .story__step {
     display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: var(--s-3);
     max-width: 460px;
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--line-light);
   }
   .story__step p {
-    grid-column: 2;
-    color: var(--espresso-soft);
+    color: rgba(255, 255, 255, 0.8);
   }
   .story__num {
-    grid-row: span 2;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 800;
-    font-size: 1.1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     line-height: 1.6;
-    color: var(--clay);
+    color: var(--clay-light);
+    font-variant-numeric: tabular-nums;
+  }
+  .story__num i {
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.5);
   }
   .story__step-title {
-    font-style: italic;
     font-size: clamp(1.5rem, 2.4vw, 2rem);
-    margin-bottom: 4px;
-    color: var(--espresso);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-block: 4px 6px;
+    color: var(--white);
   }
   .story__dots {
     display: none;
@@ -290,7 +293,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     height: 100dvh;
     display: flex;
     align-items: center;
-    padding-top: 72px;
+    padding-top: var(--header-h);
     overflow: hidden;
   }
   /* The scene grows with the screen, so it fills a large monitor as well as a laptop. */
@@ -298,9 +301,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     flex-wrap: nowrap;
     max-width: max(var(--wrap), min(1560px, 80vw));
     gap: clamp(48px, 6vw, 128px);
-  }
-  .story.is-scrolly .story__eyebrow {
-    font-size: clamp(1.0625rem, 1vw, 1.4rem);
   }
   .story.is-scrolly .story__title {
     font-size: clamp(2.6rem, 5.2vw, 6.75rem);
@@ -313,9 +313,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   }
   .story.is-scrolly .story__step {
     max-width: clamp(460px, 36vw, 620px);
-  }
-  .story.is-scrolly .story__num {
-    font-size: clamp(1.1rem, 1vw, 1.5rem);
   }
   .story.is-scrolly .story__step-title {
     font-size: clamp(1.5rem, 2.3vw, 2.9rem);
@@ -338,13 +335,12 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   }
   .story__dots li {
     width: clamp(28px, 2.2vw, 44px);
-    height: 4px;
-    border-radius: 4px;
-    background: rgba(46, 33, 26, 0.16);
+    height: 3px;
+    background: rgba(255, 255, 255, 0.22);
     transition: background-color 0.3s ease;
   }
   .story__dots li[data-active] {
-    background: var(--clay);
+    background: var(--clay-light);
   }
   .story.is-scrolly .story__poster {
     display: none;
@@ -392,7 +388,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
      * clear of the booking bar.
      */
     .story.is-scrolly .story__stage {
-      padding-top: 68px;
+      padding-top: var(--header-h);
       padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     }
     .story.is-scrolly .story__inner {
@@ -408,7 +404,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     }
     .story.is-scrolly .story__eyebrow {
       order: 1;
-      font-size: 1rem;
       margin-bottom: var(--s-1);
     }
     .story.is-scrolly .story__title {

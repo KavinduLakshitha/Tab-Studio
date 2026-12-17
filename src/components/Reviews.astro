@@ -3,9 +3,12 @@ import { site } from '../data/site';
 const [first, ...rest] = site.reviews;
 ---
 
-<section class="reviews" aria-labelledby="reviews-title">
+<section class="reviews section on-dark" aria-labelledby="reviews-title">
   <div class="wrap">
-    <h2 id="reviews-title" class="visually-hidden">What guests say</h2>
+    <div class="reviews__top" data-reveal>
+      <p class="label"><span class="label__num">07</span> <span id="reviews-title">What guests say</span></p>
+    </div>
+
     {first && (
       <figure class="lead" data-reveal>
         <blockquote>“{first.quote}”</blockquote>
@@ -20,72 +23,80 @@ const [first, ...rest] = site.reviews;
         </figure>
       ))}
     </div>
-    <a class="reviews__link" href={site.location.mapsUrl} target="_blank" rel="noopener">Read all reviews on Google</a>
+    <a class="arrow-link reviews__link" href={site.location.mapsUrl} target="_blank" rel="noopener">Read all reviews on Google</a>
   </div>
 </section>
 
 <style>
   .reviews {
-    background: var(--espresso);
-    color: var(--ivory);
-    padding-block: var(--section-y);
+    background: var(--sea);
+    color: var(--white);
   }
-  .lead {
-    margin: 0 auto;
-    max-width: 960px;
-    text-align: center;
+  .reviews__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-5);
+    margin-bottom: var(--s-6);
+  }
+  .reviews :global(.label__num) {
+    color: var(--white);
+    opacity: 0.7;
+  }
+  figure {
+    margin: 0;
   }
   .lead blockquote {
     margin: 0;
     font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 700;
-    font-size: clamp(1.8rem, 3.6vw, 3rem);
-    line-height: 1.15;
-    color: var(--peach);
-    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    font-size: clamp(1.75rem, 4.6vw, 4rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    max-width: 22em;
   }
   figcaption {
-    margin-top: var(--s-3);
     display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 1rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin-top: var(--s-4);
   }
   .who {
-    font-weight: 700;
+    font-weight: 600;
   }
   .src {
-    font-size: 0.9rem;
-    font-style: italic;
-    color: var(--sea-glass);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.75;
   }
   .more {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: var(--s-4);
+    gap: var(--s-5);
     margin-top: var(--s-7);
-  }
-  .small {
-    margin: 0;
-    padding: var(--s-5);
-    border: 2px solid rgba(251, 245, 236, 0.3);
-    border-radius: var(--radius);
-  }
-  .small:nth-child(2) {
-    border-radius: 140px 140px var(--radius) var(--radius);
-    padding: 64px var(--s-6) var(--s-5);
-    text-align: center;
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line-light);
   }
   .small blockquote {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+    max-width: 30em;
+  }
+  .small figcaption {
+    margin-top: var(--s-3);
   }
   .reviews__link {
-    display: table;
-    margin: var(--s-6) auto 0;
-    padding: 10px 0;
-    font-weight: 700;
-    color: var(--sea-glass);
+    margin-top: var(--s-6);
+  }
+  @media (min-width: 760px) {
+    .more {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-7);
+    }
   }
 </style>

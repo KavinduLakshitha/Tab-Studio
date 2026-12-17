@@ -2,51 +2,53 @@
 import { site } from '../data/site';
 ---
 
-<section class="intro" aria-labelledby="intro-title">
-  <div class="wrap intro__body" data-reveal>
-    <h2 id="intro-title" class="intro__title">Why we call it <em>The Art of Being</em></h2>
-    <div class="intro__text">
-      <p>
+<section class="intro section" aria-labelledby="intro-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="label"><span class="label__num">01</span> The name</p>
+      <h2 id="intro-title" class="title">Why we call it <em>The Art of Being</em></h2>
+    </div>
+    <div class="intro__body indent" data-reveal>
+      <p class="intro__text">
         TAB is short for <strong>The Art of Being</strong>. A session here is two hours of working with your
         hands, at your own pace, in a studio near the beach in {site.town}. You can hear the waves from the
         table.
       </p>
-      <p class="intro__script script">Take home a piece of you</p>
+      <p class="intro__motto">Take home a piece of you</p>
     </div>
   </div>
 </section>
 
 <style>
   .intro {
-    background: var(--espresso);
-    color: var(--ivory);
-    padding-block: var(--s-6) var(--section-y);
+    background: var(--paper);
   }
   .intro__body {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-5) var(--s-7);
-    align-items: flex-start;
-  }
-  .intro__title {
-    flex: 1 1 420px;
-    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
-    line-height: 0.95;
-  }
-  .intro__title em {
-    font-style: italic;
-    color: var(--peach);
+    display: grid;
+    gap: var(--s-5);
   }
   .intro__text {
-    flex: 1 1 380px;
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-4);
-    font-size: 1.2rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.9vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    max-width: 24em;
   }
-  .intro__script {
-    font-size: clamp(2.2rem, 3.6vw, 3rem);
-    color: var(--sea-glass);
-    line-height: 1.05;
+  .intro__text strong {
+    font-weight: 600;
+  }
+  /* The studio's motto, set like a stamp. */
+  .intro__motto {
+    justify-self: start;
+    padding: 12px 22px;
+    border: 1.5px solid var(--clay);
+    border-radius: 999px;
+    color: var(--clay);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.4;
   }
 </style>

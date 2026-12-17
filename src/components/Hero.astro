@@ -1,144 +1,113 @@
 ---
 import { site } from '../data/site';
 import Icon from './Icon.astro';
+
+// The strip of plain facts under the first screen. All of it comes from site.ts.
+const names = site.sessions.map((s) => s.name.toLowerCase());
+const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+const facts = [
+  { big: '2', unit: 'hours', text: 'In each session, at your own pace' },
+  { big: String(site.seatsPerSession), unit: 'seats', text: 'In each session, so groups stay small' },
+  { big: String(site.sessions.length), unit: 'sessions a day', text: `${list[0].toUpperCase()}${list.slice(1)}` },
+  { big: '0', unit: 'experience needed', text: 'Most guests have never touched clay' },
+];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero__inner">
-    <div class="hero__copy">
-      <p class="hero__where eyebrow">Pottery workshops in {site.town}, Sri Lanka</p>
-      <h1 id="hero-title" class="hero__title">
-        Clay, a wheel and <em>the sea next door.</em>
-      </h1>
-      <div class="hero__row">
-        <p class="hero__lede">
-          Slow down, get your hands in the clay, and make something of your own. All just steps from
-          the ocean in {site.town}.
-        </p>
-        <div class="hero__actions" data-hero-actions>
-          <a class="btn btn--dark" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
-            <Icon name="whatsapp" /> Book on WhatsApp
-          </a>
-          <a class="hero__secondary" href="#workshops">See the workshops <Icon name="arrow" /></a>
-        </div>
-      </div>
-    </div>
-    <div class="hero__art">
-      <div class="hero__arch">
-        <!--
-          The still picture is what loads first (and all that people who ask
-          for less motion or less data ever get). The short loop only starts
-          downloading once the page has finished loading, then fades in.
-        -->
-        <img
-          class="hero__poster"
-          src="/video/hero-poster-a.webp"
-          width="720"
-          height="900"
-          alt="Wet hands raising a terracotta bowl on the potter's wheel"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <video
-          class="hero__video"
-          data-hero-video
-          data-src="/video/hero-loop-a.mp4"
-          muted
-          loop
-          playsinline
-          preload="none"
-          aria-hidden="true"
-          tabindex="-1"
-        ></video>
-        <button class="hero__toggle" type="button" data-hero-toggle aria-label="Play the video" hidden>
-          <svg class="hero__toggle-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
-          <svg class="hero__toggle-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
-        </button>
-      </div>
+  <div class="hero__media">
+    <!--
+      The still picture is what loads first (and all that people who ask
+      for less motion or less data ever get). The short loop only starts
+      downloading once the page has finished loading, then fades in.
+    -->
+    <img
+      class="hero__poster"
+      src="/video/hero-poster-a.webp"
+      width="720"
+      height="900"
+      alt="Wet hands raising a terracotta bowl on the potter's wheel"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <video
+      class="hero__video"
+      data-hero-video
+      data-src="/video/hero-loop-a.mp4"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-hidden="true"
+      tabindex="-1"
+    ></video>
+    <button class="hero__toggle" type="button" data-hero-toggle aria-label="Play the video" hidden>
+      <svg class="hero__toggle-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+      <svg class="hero__toggle-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+    </button>
+  </div>
+
+  <div class="hero__copy">
+    <p class="hero__where label">Pottery workshops in {site.town}, Sri Lanka</p>
+    <h1 id="hero-title" class="hero__title">Clay, a wheel and <em>the sea next door.</em></h1>
+    <p class="hero__lede">
+      Slow down, get your hands in the clay, and make something of your own. All just steps from the ocean
+      in {site.town}.
+    </p>
+    <div class="hero__actions" data-hero-actions>
+      <a class="btn btn--clay" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Book on WhatsApp
+      </a>
+      <a class="arrow-link" href="#workshops">See the workshops <Icon name="arrow" /></a>
     </div>
   </div>
 </section>
 
+<section class="facts" aria-label="At a glance">
+  <ul class="facts__list">
+    {facts.map((f) => (
+      <li class="fact">
+        <p class="fact__big">{f.big}<span>{f.unit}</span></p>
+        <p class="fact__text">{f.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
 <style>
+  /*
+   * Phones: the film fills the whole first screen and the words sit on it.
+   * Wide screens: words on the left, the film down the right-hand side.
+   */
   .hero {
-    background: var(--sand);
-  }
-  .hero__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: var(--s-6);
-    padding-top: var(--s-5);
-    padding-bottom: var(--s-4);
-  }
-  .hero__copy {
-    flex: 1 1 560px;
-    min-width: 0;
-    padding-bottom: 24px;
-  }
-  .hero__where {
-    color: var(--clay);
-    margin-bottom: var(--s-3);
-  }
-  .hero__title {
-    font-size: clamp(3.2rem, 8.2vw, 7.4rem);
-    line-height: 0.92;
-    letter-spacing: -0.02em;
-    font-weight: 800;
-  }
-  .hero__title em {
-    font-style: italic;
-    font-weight: 900;
-    color: var(--olive);
-  }
-  .hero__row {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--s-5);
-    margin-top: var(--s-5);
-  }
-  .hero__lede {
-    font-size: 1.2rem;
-    max-width: 480px;
-  }
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-3) var(--s-5);
-  }
-  .hero__secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .hero__secondary :global(.icon) {
-    width: 20px;
-    height: 20px;
-    transition: transform 0.2s ease;
-  }
-  .hero__secondary:hover :global(.icon) {
-    transform: translateX(4px);
-  }
-  .hero__art {
-    flex: 1 1 320px;
-    min-width: 0;
-    display: flex;
-    justify-content: center;
-    position: relative;
-  }
-  .hero__arch {
-    width: 100%;
-    max-width: 420px;
-    aspect-ratio: 4 / 5;
-    border-radius: 50% 50% 24px 24px / 40% 40% 24px 24px;
+    justify-content: flex-end;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--ink);
+    color: var(--white);
     overflow: hidden;
-    border: 3px solid var(--espresso);
-    position: relative;
-    background: var(--clay);
+  }
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    background: #7a3a22;
+  }
+  /* Darken the top for the header and the bottom for the words. */
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(8, 24, 32, 0.55) 0%,
+      rgba(8, 24, 32, 0) 22%,
+      rgba(8, 24, 32, 0) 34%,
+      rgba(8, 24, 32, 0.72) 68%,
+      rgba(8, 24, 32, 0.9) 100%
+    );
+    pointer-events: none;
   }
   .hero__poster,
   .hero__video {
@@ -155,34 +124,68 @@ import Icon from './Icon.astro';
   .hero__video.is-playing {
     opacity: 1;
   }
+  .hero__copy {
+    position: relative;
+    padding: calc(var(--header-h) + 40px) var(--gutter) 36px;
+  }
+  .hero__where {
+    display: block;
+    margin-bottom: var(--s-3);
+    color: var(--white);
+    text-wrap: balance;
+  }
+  .hero__title {
+    font-size: clamp(3rem, 14.5vw, 5.25rem);
+    font-weight: 600;
+    line-height: 0.93;
+    letter-spacing: -0.04em;
+  }
+  .hero__title em {
+    font-style: normal;
+    color: var(--clay-light);
+  }
+  .hero__lede {
+    margin-top: var(--s-4);
+    max-width: 30em;
+    font-size: 1.0625rem;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-5);
+    margin-top: var(--s-5);
+  }
   .hero__toggle {
     position: absolute;
-    right: 14px;
-    bottom: 14px;
-    width: 48px;
-    height: 48px;
+    z-index: 2;
+    right: var(--gutter);
+    top: calc(var(--header-h) + 12px);
+    width: 44px;
+    height: 44px;
     display: grid;
     place-items: center;
-    border: 2px solid var(--ivory);
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
     border-radius: 50%;
-    background: color-mix(in srgb, var(--espresso) 80%, transparent);
-    color: var(--ivory);
+    background: rgba(8, 24, 32, 0.45);
+    color: var(--white);
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: background-color 0.2s ease;
   }
   .hero__toggle[hidden] {
     display: none;
   }
   .hero__toggle:hover {
-    transform: scale(1.06);
+    background: rgba(8, 24, 32, 0.75);
   }
   .hero__toggle:focus-visible {
-    outline: 3px solid var(--olive);
+    outline: 3px solid var(--white);
     outline-offset: 3px;
   }
   .hero__toggle svg {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     fill: currentColor;
   }
   .hero__toggle .hero__toggle-pause,
@@ -191,6 +194,122 @@ import Icon from './Icon.astro';
   }
   .hero__toggle.is-playing .hero__toggle-pause {
     display: block;
+  }
+
+  @media (min-width: 901px) {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      min-height: max(600px, 100vh);
+      min-height: max(600px, 100svh);
+      padding-top: var(--header-h);
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .hero__media {
+      position: relative;
+      inset: auto;
+      grid-column: 2;
+      grid-row: 1;
+      min-height: 0;
+    }
+    .hero__media::after {
+      display: none;
+    }
+    .hero__copy {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+      padding: var(--s-6) var(--gutter) clamp(40px, 6vh, 72px);
+    }
+    .hero__where {
+      color: var(--ink);
+      margin-bottom: var(--s-4);
+    }
+    .hero__title {
+      font-size: clamp(3.75rem, 7.6vw, 8.5rem);
+      line-height: 0.9;
+    }
+    .hero__title em {
+      color: var(--clay);
+    }
+    .hero__lede {
+      margin-top: var(--s-5);
+      font-size: 1.25rem;
+      color: var(--ink-soft);
+    }
+    .hero__toggle {
+      top: auto;
+      right: 20px;
+      bottom: 20px;
+    }
+  }
+  /* A short, wide window (a laptop with toolbars open): keep the title on the screen. */
+  @media (min-width: 901px) and (max-height: 760px) {
+    .hero__title {
+      font-size: clamp(3.25rem, 6.2vw, 6rem);
+    }
+  }
+
+  /* The strip of facts under the first screen. */
+  .facts {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .facts__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .fact {
+    padding: var(--s-4) var(--gutter);
+    border-top: 1px solid var(--line);
+  }
+  .fact:nth-child(odd) {
+    border-right: 1px solid var(--line);
+  }
+  .fact:nth-child(even) {
+    padding-left: var(--s-4);
+  }
+  .fact__big {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .fact__big span {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+  .fact__text {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  @media (min-width: 901px) {
+    .facts__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .fact,
+    .fact:nth-child(even) {
+      padding: var(--s-5) var(--gutter);
+      border-right: 1px solid var(--line);
+    }
+    .fact:last-child {
+      border-right: 0;
+    }
   }
 </style>
 

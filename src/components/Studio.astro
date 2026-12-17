@@ -1,39 +1,37 @@
 ---
 import { site } from '../data/site';
 import { Image } from 'astro:assets';
-import Icon from './Icon.astro';
 import balcony from '../assets/photos/balcony.jpg';
 import hands from '../assets/photos/hands.jpg';
 ---
 
 <section id="studio" class="studio" aria-labelledby="studio-title">
-  <div class="wrap">
-    <div class="studio__head" data-reveal>
-      <p class="eyebrow studio__eyebrow"><Icon name="sea" class="studio__sea" /> The studio</p>
-      <h2 id="studio-title" class="studio__title">Clay on the table, <em>sea on the horizon.</em></h2>
-    </div>
+  <div class="studio__art" data-reveal>
+    <figure class="studio__main">
+      <Image
+        src={balcony}
+        alt="A palm tree and the sea seen over a wooden balcony railing"
+        widths={[420, 640, 850]}
+        sizes="(max-width: 900px) 100vw, 50vw"
+      />
+      <figcaption>The view from the balcony</figcaption>
+    </figure>
+    <figure class="studio__inset">
+      <Image
+        src={hands}
+        alt="Hands holding a terracotta jug and a clay bowl"
+        widths={[240, 360, 540]}
+        sizes="(max-width: 900px) 40vw, 20vw"
+      />
+      <figcaption>Hands in the clay</figcaption>
+    </figure>
+  </div>
 
-    <div class="studio__art" data-reveal>
-      <figure class="frame frame--arch">
-        <Image
-          src={balcony}
-          alt="A palm tree and the sea seen over a wooden balcony railing"
-          widths={[360, 560, 850]}
-          sizes="(max-width: 640px) 52vw, 440px"
-        />
-        <figcaption>The view from the balcony</figcaption>
-      </figure>
-      <figure class="frame frame--soft">
-        <Image
-          src={hands}
-          alt="Hands holding a terracotta jug and a clay bowl"
-          widths={[300, 480, 720]}
-          sizes="(max-width: 640px) 44vw, 320px"
-        />
-        <figcaption>Hands in the clay</figcaption>
-      </figure>
+  <div class="studio__copy">
+    <div data-reveal>
+      <p class="label"><span class="label__num">04</span> The studio</p>
+      <h2 id="studio-title" class="title studio__title">Clay on the table, <em>sea on the horizon.</em></h2>
     </div>
-
     <dl class="features" data-reveal>
       {site.studioFeatures.map((f) => (
         <div class="feature">
@@ -46,101 +44,141 @@ import hands from '../assets/photos/hands.jpg';
 </section>
 
 <style>
+  /* The photo runs to the edge of the screen; the words sit beside it on a pale sea colour. */
   .studio {
-    background: var(--olive);
-    color: var(--ivory);
-    padding-block: var(--s-5) var(--section-y);
-  }
-  .studio__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: var(--s-2);
-    color: var(--peach);
-    margin-bottom: var(--s-3);
-  }
-  .studio__eyebrow :global(.studio__sea) {
-    width: 1.6em;
-    height: 1.6em;
-    color: var(--sea-glass);
-  }
-  .studio__title {
-    font-size: clamp(2.6rem, 6vw, 5.2rem);
-    line-height: 0.95;
-    max-width: 880px;
-  }
-  .studio__title em {
-    font-style: italic;
-    color: var(--sea-glass);
+    display: grid;
+    background: var(--foam);
   }
   .studio__art {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: var(--s-5);
-    align-items: end;
-    max-width: 760px;
-    margin: var(--s-7) auto;
+    position: relative;
+    margin-bottom: clamp(56px, 14vw, 96px);
   }
-  .frame {
+  .studio__art figure {
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-2);
-    min-width: 0;
   }
-  .frame > img {
-    display: block;
-    border: 3px solid var(--espresso);
+  .studio__main :global(img) {
     width: 100%;
     height: auto;
+    aspect-ratio: 5 / 6;
     object-fit: cover;
-    background: var(--sand);
   }
-  .frame figcaption {
-    text-align: center;
-    font-style: italic;
-    font-weight: 600;
+  .studio__inset {
+    position: absolute;
+    right: var(--gutter);
+    bottom: calc(clamp(56px, 14vw, 96px) * -1);
+    width: min(40%, 300px);
+    border: 8px solid var(--foam);
+    border-bottom-width: 0;
+    background: var(--foam);
   }
-  .frame--arch > img {
-    aspect-ratio: 4 / 5;
-    border-radius: 50% 50% 24px 24px / 40% 40% 24px 24px;
-  }
-  .frame--soft > img {
+  .studio__inset :global(img) {
+    width: 100%;
+    height: auto;
     aspect-ratio: 3 / 4;
-    border-radius: 24px;
+    object-fit: cover;
   }
-  @media (max-width: 640px) {
-    .studio__art {
-      grid-template-columns: 1.2fr 1fr;
-      gap: var(--s-3);
-    }
-    .frame figcaption {
-      font-size: 0.95rem;
-    }
+  .studio figcaption {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .studio__main figcaption {
+    position: absolute;
+    left: var(--gutter);
+    top: calc(100% + 14px);
+    max-width: 45%;
+  }
+  .studio__inset figcaption {
+    padding-block: 10px 2px;
+  }
+  .studio__copy {
+    padding: var(--s-6) var(--gutter) var(--section-y);
+    display: grid;
+    gap: var(--s-6);
+    align-content: center;
+  }
+  .studio__title {
+    margin-top: var(--s-4);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .studio__title em {
+    color: var(--sea);
   }
   .features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--s-5) var(--s-6);
     margin: 0;
-  }
-  @media (max-width: 720px) {
-    .features {
-      grid-template-columns: 1fr;
-      gap: var(--s-4);
-    }
+    display: grid;
   }
   .feature {
-    border-top: 2px solid rgba(251, 245, 236, 0.35);
-    padding-top: var(--s-3);
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--ink);
+  }
+  .feature:last-child {
+    border-bottom: 1px solid var(--ink);
   }
   .feature dt {
     font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 800;
-    font-size: 1.6rem;
-    margin-bottom: var(--s-1);
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
   .feature dd {
-    margin: 0;
+    margin: 4px 0 0;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 901px) {
+    .studio {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .studio__art {
+      margin-bottom: 0;
+      min-height: 100%;
+    }
+    .studio__main,
+    .studio__main :global(img) {
+      height: 100%;
+    }
+    .studio__main :global(img) {
+      aspect-ratio: auto;
+      min-height: 640px;
+      position: absolute;
+      inset: 0;
+    }
+    .studio__main {
+      position: relative;
+      min-height: 640px;
+    }
+    .studio__main figcaption {
+      left: 20px;
+      top: auto;
+      bottom: 20px;
+      color: var(--white);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+    }
+    .studio__inset {
+      right: -48px;
+      bottom: 64px;
+      width: min(38%, 280px);
+      border-bottom-width: 8px;
+      z-index: 1;
+    }
+    .studio__inset figcaption {
+      padding: 10px 4px 2px;
+    }
+    .studio__copy {
+      padding: var(--section-y) var(--gutter) var(--section-y) clamp(72px, 8vw, 128px);
+    }
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--s-4);
+      padding-block: var(--s-4);
+    }
+    .feature dd {
+      margin: 0;
+    }
   }
 </style>
