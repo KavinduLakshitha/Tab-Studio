@@ -2,6 +2,7 @@
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource/allura/400.css';
+import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -28,6 +29,8 @@ const ogImageAlt = `A small clay pot decorated with seashells, held in a guest's
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Fetch the main text font straight away so the first screen settles quickly. -->
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}

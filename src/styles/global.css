@@ -3,6 +3,38 @@
  * warm ivory, sand and peach, espresso text, a dark olive panel and a
  * little sea-glass. Change a value here and it changes across the site.
  */
+/*
+ * Stand-ins shown for the moment before Fraunces arrives. Each one scales a
+ * font the phone or computer already has (Georgia on iPhone, Mac and Windows,
+ * Noto Serif on Android, Times as a last resort) to the width and height of
+ * Fraunces, so the text doesn't reflow when Fraunces swaps in. A device
+ * without that font skips the rule and tries the next one.
+ */
+@font-face {
+  font-family: 'Fraunces Fallback Georgia';
+  src: local('Georgia');
+  size-adjust: 105.3%;
+  ascent-override: 92.8%;
+  descent-override: 24.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback Noto';
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  size-adjust: 97.4%;
+  ascent-override: 100.4%;
+  descent-override: 26.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback Times';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Times');
+  size-adjust: 114.2%;
+  ascent-override: 85.6%;
+  descent-override: 22.3%;
+  line-gap-override: 0%;
+}
+
 :root {
   --ivory: #fbf5ec;
   --sand: #ecdcc3;
@@ -14,8 +46,9 @@
   --sea-glass: #a9cdc6;
   --clay: #9c4f2f;
 
-  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
-  --font-body: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-display: 'Fraunces Variable', 'Fraunces Fallback Georgia', 'Fraunces Fallback Noto',
+    'Fraunces Fallback Times', Georgia, serif;
+  --font-body: var(--font-display);
   --font-script: 'Allura', 'Snell Roundhand', cursive;
 
   --wrap: 1200px;

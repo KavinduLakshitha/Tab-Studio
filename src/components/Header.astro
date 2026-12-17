@@ -370,8 +370,10 @@ const links = [
     .brand__name {
       font-size: 1.6rem;
     }
-    .brand__meaning {
-      font-size: 1.25rem;
+    /* The thin script needs a little more size than this to read well on a phone. */
+    .brand__meaning,
+    :global(html.is-scrolled) .brand__meaning {
+      font-size: 1.4rem;
       margin-left: 22px;
     }
   }
