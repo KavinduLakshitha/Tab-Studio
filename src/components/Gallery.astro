@@ -39,7 +39,7 @@ const placeholders = ['square', 'wide', 'tall', 'wide', 'square', 'wide'];
                 data-height={p.full.attributes.height}
                 data-credit={p.credit}
               >
-                <Image src={p.src} alt={p.alt} widths={[400, 700]} sizes="(min-width: 900px) 290px, 50vw" loading="lazy" />
+                <Image src={p.src} alt={p.alt} width={700} widths={[400, 700]} sizes="(min-width: 900px) 290px, 50vw" loading="lazy" />
                 <span class="visually-hidden">Enlarge photo</span>
               </a>
               {p.credit && <figcaption>Photo: {p.credit}</figcaption>}

@@ -64,7 +64,7 @@ const { from, to, flip = false } = Astro.props;
   };
 
   if (edges.length) {
-    draw();
+    queue();
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     calm.addEventListener('change', queue);

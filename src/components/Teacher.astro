@@ -13,7 +13,7 @@ const { teacher } = site;
   <div class="wrap teacher__inner">
     <figure class="teacher__photo" data-reveal>
       {photo ? (
-        <Image src={photo} alt={teacher.photoAlt} widths={[360, 560, 800]} sizes="(min-width: 900px) 420px, 80vw" />
+        <Image src={photo} alt={teacher.photoAlt} width={800} widths={[360, 560, 800]} sizes="(min-width: 900px) 420px, 80vw" />
       ) : (
         <div class="teacher__placeholder" role="img" aria-label={`Photo of ${teacher.name} to come`}>
           <span>Photo of {teacher.name} to come</span>

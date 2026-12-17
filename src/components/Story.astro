@@ -90,20 +90,27 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     };
 
     // Load the frames once the scene is close: each step's frame first, then the ones between.
+    // On a data-saver connection only every third frame loads; the nearest one stands in.
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const finest = connection?.saveData ? 3 : 1;
     let loading = false;
     const load = () => {
       if (loading) return;
       loading = true;
       const order: number[] = [];
       for (let f = 0; f <= LAST_FRAME; f += FRAMES_PER_STEP) order.push(f);
-      for (const step of [12, 6, 3, 1]) {
+      const keyFrames = order.length;
+      for (const step of [12, 6, 3, 1].filter((s) => s >= finest)) {
         for (let f = 0; f <= LAST_FRAME; f += step) if (!order.includes(f)) order.push(f);
       }
       let next = 0;
       const worker = async () => {
         while (next < order.length) {
-          const f = order[next++];
+          const k = next++;
+          const f = order[k];
           const img = new Image();
+          // The in-between frames give way to anything else the page is fetching.
+          if (k >= keyFrames) img.fetchPriority = 'low';
           img.src = frameUrl(f);
           try {
             await img.decode();
@@ -152,16 +159,21 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     const queue = () => {
       if (!queued) queued = requestAnimationFrame(draw);
     };
-    draw();
+    queue();
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
 
-    new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) load();
-      },
-      { rootMargin: '150% 0px' },
-    ).observe(section);
+    // The frames are about 3 MB in all, so they wait until the rest of the page
+    // has loaded and the scene is within a screen of coming into view.
+    const watch = () =>
+      new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) load();
+        },
+        { rootMargin: '100% 0px' },
+      ).observe(section);
+    if (document.readyState === 'complete') watch();
+    else window.addEventListener('load', watch, { once: true });
   }
 </script>
 
