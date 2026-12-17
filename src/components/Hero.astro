@@ -50,6 +50,10 @@ import Icon from './Icon.astro';
           aria-hidden="true"
           tabindex="-1"
         ></video>
+        <button class="hero__toggle" type="button" data-hero-toggle aria-label="Play the video" hidden>
+          <svg class="hero__toggle-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+          <svg class="hero__toggle-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -151,45 +155,121 @@ import Icon from './Icon.astro';
   .hero__video.is-playing {
     opacity: 1;
   }
+  .hero__toggle {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ivory);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--espresso) 80%, transparent);
+    color: var(--ivory);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .hero__toggle[hidden] {
+    display: none;
+  }
+  .hero__toggle:hover {
+    transform: scale(1.06);
+  }
+  .hero__toggle:focus-visible {
+    outline: 3px solid var(--olive);
+    outline-offset: 3px;
+  }
+  .hero__toggle svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+  .hero__toggle .hero__toggle-pause,
+  .hero__toggle.is-playing .hero__toggle-play {
+    display: none;
+  }
+  .hero__toggle.is-playing .hero__toggle-pause {
+    display: block;
+  }
 </style>
 
 <script>
   const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    ?.saveData;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-hero-toggle]');
 
-  if (video && !calm && !saveData) {
+  if (video && toggle) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection?.saveData;
+
     // iPhones only autoplay a video that is muted and inline, so say so in
     // code as well as in the markup before anything tries to play it.
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
 
-    const start = async () => {
-      // Safari asks for video in small pieces, and our host sends the whole
-      // file instead, which Safari refuses to play. The loop is small, so
-      // fetch it in one go and play it from memory: that works everywhere.
-      let url = video.dataset.src ?? '';
-      try {
-        const res = await fetch(url);
-        if (res.ok) url = URL.createObjectURL(await res.blob());
-      } catch {
-        // Fall back to playing straight from the address.
-      }
-      video.src = url;
-      video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
-      // Only play while the hero is on screen, to spare phones the work.
-      new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      }).observe(video);
+    let loading: Promise<void> | undefined;
+    let pausedByVisitor = false;
+
+    // Safari asks for video in small pieces, and our host sends the whole
+    // file instead, which Safari refuses to play. The loop is small, so
+    // fetch it in one go and play it from memory: that works everywhere.
+    const load = () =>
+      (loading ??= (async () => {
+        let url = video.dataset.src ?? '';
+        try {
+          const res = await fetch(url);
+          if (res.ok) url = URL.createObjectURL(await res.blob());
+        } catch {
+          // Fall back to playing straight from the address.
+        }
+        video.src = url;
+      })());
+
+    const showState = (playing: boolean) => {
+      toggle.hidden = false;
+      toggle.classList.toggle('is-playing', playing);
+      toggle.setAttribute('aria-label', playing ? 'Pause the video' : 'Play the video');
     };
-    const later = () =>
-      'requestIdleCallback' in window
-        ? requestIdleCallback(() => void start(), { timeout: 2000 })
-        : setTimeout(() => void start(), 200);
-    if (document.readyState === 'complete') later();
-    else window.addEventListener('load', later, { once: true });
+
+    video.addEventListener('playing', () => {
+      video.classList.add('is-playing');
+      showState(true);
+    });
+    video.addEventListener('pause', () => showState(false));
+
+    // The button is always there once the video can run: phones that block
+    // autoplay (and visitors who asked for less motion) can start it, and
+    // anyone can stop it.
+    toggle.addEventListener('click', async () => {
+      if (video.paused) {
+        pausedByVisitor = false;
+        await load();
+        video.play().catch(() => showState(false));
+      } else {
+        pausedByVisitor = true;
+        video.pause();
+      }
+    });
+
+    if (calm || saveData) {
+      showState(false);
+    } else {
+      const start = async () => {
+        await load();
+        // Only play while the hero is on screen, to spare phones the work.
+        new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting && !pausedByVisitor) video.play().catch(() => showState(false));
+          else if (!entry.isIntersecting) video.pause();
+        }).observe(video);
+      };
+      const later = () =>
+        'requestIdleCallback' in window
+          ? requestIdleCallback(() => void start(), { timeout: 2000 })
+          : setTimeout(() => void start(), 200);
+      if (document.readyState === 'complete') later();
+      else window.addEventListener('load', later, { once: true });
+    }
   }
 </script>
