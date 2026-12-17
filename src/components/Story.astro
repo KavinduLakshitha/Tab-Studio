@@ -125,40 +125,56 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       for (let k = 0; k < 4; k++) worker();
     };
 
-    let queued = 0;
-    let lastPosition = -1;
-
-    const draw = () => {
-      queued = 0;
+    // Where the scroll says the scene should be, in steps: 0 is the ball of clay, `last` the finished pot.
+    const target = () => {
       const rect = section.getBoundingClientRect();
       const travel = rect.height - window.innerHeight;
-      const progress = travel > 0 ? clamp(-rect.top / travel) : 0;
+      return travel > 0 ? clamp(-rect.top / travel) * last : 0;
+    };
 
-      // Each step holds still for a moment before the clay moves on to the next.
-      const raw = progress * last;
-      const i = Math.min(last - 1, Math.floor(raw));
-      const t = clamp((raw - i - 0.18) / 0.64);
-      const position = i + t;
-      if (Math.abs(position - lastPosition) < 0.0005) return;
-      lastPosition = position;
-
+    const show = (position: number) => {
       wanted = Math.round(position * FRAMES_PER_STEP);
       paint();
 
-      // The words for the nearest step fade in; the others fade out.
-      const near = i + (t > 0.5 ? 1 : 0);
+      // The words for the nearest step stay up while the clay is near it, then hand over to the next.
+      const near = Math.round(position);
       steps.forEach((step, k) => {
-        const distance = k - (i + t);
-        const show = clamp(1 - Math.abs(distance) * 2.2);
-        step.style.opacity = show.toFixed(3);
+        const distance = k - position;
+        const opacity = clamp((0.5 - Math.abs(distance)) / 0.2);
+        step.style.opacity = opacity.toFixed(3);
         step.style.transform = `translateY(${(distance * 28).toFixed(1)}px)`;
         step.toggleAttribute('data-active', k === near);
       });
       dots.forEach((dot, k) => dot.toggleAttribute('data-active', k <= near));
     };
 
+    // The clay follows the scroll the whole way, with no stops between steps.
+    // It glides after the scroll position rather than jumping to it, so a
+    // notched mouse wheel moves it as smoothly as a trackpad does.
+    const GLIDE_MS = 90;
+    let position = -1;
+    let queued = 0;
+    let before = 0;
+
+    const draw = (now: number) => {
+      queued = 0;
+      const goal = target();
+      const gap = goal - position;
+      if (position < 0 || Math.abs(gap) < 0.002) {
+        position = goal;
+      } else {
+        const elapsed = Math.min(now - before, 100);
+        position += gap * (1 - Math.exp(-elapsed / GLIDE_MS));
+        queued = requestAnimationFrame(draw);
+      }
+      before = now;
+      show(position);
+    };
+
     const queue = () => {
-      if (!queued) queued = requestAnimationFrame(draw);
+      if (queued) return;
+      before = performance.now();
+      queued = requestAnimationFrame(draw);
     };
     queue();
     window.addEventListener('scroll', queue, { passive: true });
@@ -264,7 +280,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
    * pinned while the page scrolls through it, and the script moves the pot.
    */
   .story.is-scrolly {
-    height: calc(var(--steps) * 85vh + 100vh);
+    height: calc(var(--steps) * 75vh + 100vh);
     padding: 0;
   }
   .story.is-scrolly .story__stage {
