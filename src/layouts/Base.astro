@@ -1,6 +1,10 @@
 ---
-import displayFontUrl from '../assets/fonts/funnel-display-latin.woff2?url';
-import bodyFontUrl from '../assets/fonts/host-grotesk-latin.woff2?url';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource/allura/latin-400.css';
+import displayFontUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
+import scriptFontUrl from '@fontsource/allura/files/allura-latin-400-normal.woff2?url';
+import bodyFontUrl from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -30,6 +34,7 @@ const ogImageAlt = `A small clay pot decorated with seashells, held in a guest's
     <!-- Fetch the fonts straight away so the first screen settles quickly. -->
     <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={scriptFontUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}

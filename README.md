@@ -32,15 +32,10 @@ Colours and fonts are CSS variables at the top of `src/styles/global.css`.
 ## The design
 
 This branch is an alternative to the original design. It keeps the studio's warm colours
-(ivory, sand, espresso, terracotta clay) and pairs them with an open, photo-led layout, sea
-blue for the coast, and photos that run to the edge of the screen.
-
-Type uses two families only: Funnel Display for headings (weight 600, letter-spacing -0.02em)
-and Host Grotesk for everything else (17px, line height 1.5, lines kept under 75 characters).
-The files were downloaded from Google Fonts and live in `src/assets/fonts`; nothing is loaded
-from another site. Both are set as CSS variables (`--font-display`, `--font-body`).
-One phrase in each heading takes the clay colour: wrap it in `<em>`. It stays in the same
-typeface and weight as the rest of the heading.
+(ivory, sand, espresso, terracotta clay) and its handwritten script (Allura), and pairs them
+with an open, photo-led layout: clean sans type (Bricolage Grotesque for headings, Instrument
+Sans for reading), sea blue for the coast, and photos that run to the edge of the screen.
+One phrase in each heading is written in the script: wrap it in `<em>`.
 The words, photos and booking flow are the same as in the original design.
 
 ## Page structure
