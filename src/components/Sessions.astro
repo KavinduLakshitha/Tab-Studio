@@ -17,7 +17,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
       {site.sessions.map((s) => (
         <li class="time">
           <span class="time__name">{s.name}</span>
-          <span class="time__range">{s.start}<span class="time__dash" aria-hidden="true"></span><span class="visually-hidden"> to </span>{s.end}</span>
+          <span class="time__range">{s.start}<span aria-hidden="true"> - </span><span class="visually-hidden"> to </span>{s.end}</span>
         </li>
       ))}
     </ol>
@@ -119,9 +119,6 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
     color: var(--clay);
   }
   .time__range {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
     font-family: var(--font-display);
     font-size: clamp(1.875rem, 8.4vw, 2.75rem);
     font-weight: 600;
@@ -130,17 +127,13 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
-  .time__dash {
-    width: 0.5em;
-    height: 0.07em;
-    min-height: 2px;
-    background: currentColor;
-  }
   @media (min-width: 900px) {
     .times {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .time {
+      /* The time is sized from its own column, so it can never spill into the next one. */
+      container-type: inline-size;
       flex-direction: column;
       justify-content: flex-start;
       gap: var(--s-6);
@@ -152,7 +145,7 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
       border-left: 1px solid var(--line);
     }
     .time__range {
-      font-size: clamp(2.25rem, 4.3vw, 4.25rem);
+      font-size: clamp(1.5rem, 15cqi, 4rem);
     }
   }
 

@@ -2,14 +2,17 @@
 import { site } from '../data/site';
 import Icon from './Icon.astro';
 
-// The strip of plain facts under the first screen. All of it comes from site.ts.
-const names = site.sessions.map((s) => s.name.toLowerCase());
-const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+// The band of four short facts under the first screen. The numbers come from site.ts.
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const say = (n: number) => {
+  const word = words[n] ?? String(n);
+  return word[0].toUpperCase() + word.slice(1);
+};
 const facts = [
-  { big: '2', unit: 'hours', text: 'In each session, at your own pace' },
-  { big: String(site.seatsPerSession), unit: 'seats', text: 'In each session, so groups stay small' },
-  { big: String(site.sessions.length), unit: 'sessions a day', text: `${list[0].toUpperCase()}${list.slice(1)}` },
-  { big: '0', unit: 'experience needed', text: 'Most guests have never touched clay' },
+  'Two-hour sessions',
+  `${say(site.seatsPerSession)} seats in each`,
+  `${say(site.sessions.length)} sessions a day`,
+  'No experience needed',
 ];
 ---
 
@@ -66,12 +69,7 @@ const facts = [
 
 <section class="facts" aria-label="At a glance">
   <ul class="facts__list">
-    {facts.map((f) => (
-      <li class="fact">
-        <p class="fact__big">{f.big}<span>{f.unit}</span></p>
-        <p class="fact__text">{f.text}</p>
-      </li>
-    ))}
+    {facts.map((fact) => <li class="fact">{fact}</li>)}
   </ul>
 </section>
 
@@ -285,63 +283,48 @@ const facts = [
     }
   }
 
-  /* The strip of facts under the first screen. */
+  /* A slim clay band of four short facts under the first screen. */
   .facts {
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
+    background: var(--clay);
+    color: var(--white);
   }
   .facts__list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px var(--s-3);
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 18px var(--gutter);
   }
   .fact {
-    padding: var(--s-4) var(--gutter);
-    border-top: 1px solid var(--line);
-  }
-  .fact:nth-child(odd) {
-    border-right: 1px solid var(--line);
-  }
-  .fact:nth-child(even) {
-    padding-left: var(--s-4);
-  }
-  .fact__big {
     display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0 8px;
+    align-items: center;
+    gap: 10px;
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 5vw, 4.5rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
   }
-  .fact__big span {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    color: var(--clay);
-  }
-  .fact__text {
-    margin-top: 6px;
-    font-size: 0.9375rem;
-    line-height: 1.45;
-    color: var(--ink-soft);
+  /* A small dot of pale clay in front of each one. */
+  .fact::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--peach);
   }
   @media (min-width: 701px) {
     .facts__list {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px var(--s-5);
+      padding-block: 20px;
     }
-    .fact,
-    .fact:nth-child(even) {
-      padding: var(--s-5) var(--gutter);
-      border-right: 1px solid var(--line);
-    }
-    .fact:last-child {
-      border-right: 0;
+    .fact {
+      font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
     }
   }
 </style>
