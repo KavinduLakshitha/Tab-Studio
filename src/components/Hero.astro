@@ -1,7 +1,6 @@
 ---
 import { site } from '../data/site';
 import Icon from './Icon.astro';
-import Scene from './Scene.astro';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -26,7 +25,35 @@ import Scene from './Scene.astro';
     </div>
     <div class="hero__art">
       <div class="hero__arch">
-        <Scene kind="wheel" label="Illustration: a clay pot on the potter's wheel with the sea behind" />
+        <!--
+          The still picture is what loads first (and all that people who ask
+          for less motion or less data ever get). The short loop only starts
+          downloading once the page has finished loading, then fades in.
+        -->
+        <img
+          class="hero__poster"
+          src="/video/hero-poster-a.webp"
+          width="720"
+          height="900"
+          alt="Wet hands raising a terracotta bowl on the potter's wheel"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <video
+          class="hero__video"
+          data-hero-video
+          data-src="/video/hero-loop-a.mp4"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
+        <button class="hero__toggle" type="button" data-hero-toggle aria-label="Play the video" hidden>
+          <svg class="hero__toggle-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+          <svg class="hero__toggle-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -110,5 +137,139 @@ import Scene from './Scene.astro';
     border-radius: 50% 50% 24px 24px / 40% 40% 24px 24px;
     overflow: hidden;
     border: 3px solid var(--espresso);
+    position: relative;
+    background: var(--clay);
+  }
+  .hero__poster,
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero__video {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .hero__video.is-playing {
+    opacity: 1;
+  }
+  .hero__toggle {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ivory);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--espresso) 80%, transparent);
+    color: var(--ivory);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .hero__toggle[hidden] {
+    display: none;
+  }
+  .hero__toggle:hover {
+    transform: scale(1.06);
+  }
+  .hero__toggle:focus-visible {
+    outline: 3px solid var(--olive);
+    outline-offset: 3px;
+  }
+  .hero__toggle svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+  .hero__toggle .hero__toggle-pause,
+  .hero__toggle.is-playing .hero__toggle-play {
+    display: none;
+  }
+  .hero__toggle.is-playing .hero__toggle-pause {
+    display: block;
   }
 </style>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+
+  if (video && toggle) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection?.saveData;
+
+    // iPhones only autoplay a video that is muted and inline, so say so in
+    // code as well as in the markup before anything tries to play it.
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    let loading: Promise<void> | undefined;
+    let pausedByVisitor = false;
+
+    // Safari asks for video in small pieces, and our host sends the whole
+    // file instead, which Safari refuses to play. The loop is small, so
+    // fetch it in one go and play it from memory: that works everywhere.
+    const load = () =>
+      (loading ??= (async () => {
+        let url = video.dataset.src ?? '';
+        try {
+          const res = await fetch(url);
+          if (res.ok) url = URL.createObjectURL(await res.blob());
+        } catch {
+          // Fall back to playing straight from the address.
+        }
+        video.src = url;
+      })());
+
+    const showState = (playing: boolean) => {
+      toggle.hidden = false;
+      toggle.classList.toggle('is-playing', playing);
+      toggle.setAttribute('aria-label', playing ? 'Pause the video' : 'Play the video');
+    };
+
+    video.addEventListener('playing', () => {
+      video.classList.add('is-playing');
+      showState(true);
+    });
+    video.addEventListener('pause', () => showState(false));
+
+    // The button is always there once the video can run: phones that block
+    // autoplay (and visitors who asked for less motion) can start it, and
+    // anyone can stop it.
+    toggle.addEventListener('click', async () => {
+      if (video.paused) {
+        pausedByVisitor = false;
+        await load();
+        video.play().catch(() => showState(false));
+      } else {
+        pausedByVisitor = true;
+        video.pause();
+      }
+    });
+
+    if (calm || saveData) {
+      showState(false);
+    } else {
+      const start = async () => {
+        await load();
+        // Only play while the hero is on screen, to spare phones the work.
+        new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting && !pausedByVisitor) video.play().catch(() => showState(false));
+          else if (!entry.isIntersecting) video.pause();
+        }).observe(video);
+      };
+      const later = () =>
+        'requestIdleCallback' in window
+          ? requestIdleCallback(() => void start(), { timeout: 2000 })
+          : setTimeout(() => void start(), 200);
+      if (document.readyState === 'complete') later();
+      else window.addEventListener('load', later, { once: true });
+    }
+  }
+</script>

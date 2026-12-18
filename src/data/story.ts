@@ -11,6 +11,8 @@
 export const FRAMES_PER_STEP = 24;
 export const FRAME_WIDTH = 720;
 export const FRAME_HEIGHT = 900;
+/** Empty rows above the pot in every frame. The scroll scene leaves them out so the pot fills its space. */
+export const FRAME_CROP_TOP = 200;
 
 export interface Step {
   title: string;

@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import Stars from './Stars.astro';
 const [first, ...rest] = site.reviews;
 ---
 
@@ -8,6 +9,7 @@ const [first, ...rest] = site.reviews;
     <h2 id="reviews-title" class="visually-hidden">What guests say</h2>
     {first && (
       <figure class="lead" data-reveal>
+        <Stars count={first.stars} class="lead__stars" />
         <blockquote>“{first.quote}”</blockquote>
         <figcaption><span class="who">{first.name}</span><span class="src">Review on {first.source}</span></figcaption>
       </figure>
@@ -15,6 +17,7 @@ const [first, ...rest] = site.reviews;
     <div class="more" data-reveal>
       {rest.map((r) => (
         <figure class="small">
+          <Stars count={r.stars} />
           <blockquote>“{r.quote}”</blockquote>
           <figcaption><span class="who">{r.name}</span><span class="src">Review on {r.source}</span></figcaption>
         </figure>
@@ -78,8 +81,12 @@ const [first, ...rest] = site.reviews;
     text-align: center;
   }
   .small blockquote {
-    margin: 0;
+    margin: var(--s-2) 0 0;
     font-size: 1.15rem;
+  }
+  .lead :global(.lead__stars) {
+    font-size: 1.5rem;
+    margin-bottom: var(--s-3);
   }
   .reviews__link {
     display: table;

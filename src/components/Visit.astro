@@ -39,9 +39,9 @@ import Icon from './Icon.astro';
         <path d="M300 100 C 300 170, 280 220, 262 290" stroke="#2e211a" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round" fill="none" />
         <circle cx="296" cy="175" r="22" fill="#575d33" stroke="#2e211a" stroke-width="3" />
         <circle cx="296" cy="175" r="8" fill="#fbf5ec" />
-        <text x="328" y="183" font-family="Allura, cursive" font-size="40" fill="#2e211a">TAB Studio</text>
-        <text x="150" y="58" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="17" fill="#2e211a">Galle-Matara Road (A2)</text>
-        <text x="96" y="388" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="22" fill="#2e211a">Unawatuna beach</text>
+        <text class="mapcard__script" x="328" y="183" font-size="40" fill="#2e211a">TAB Studio</text>
+        <text class="mapcard__label" x="120" y="56" font-size="23" fill="#2e211a">Galle-Matara Road (A2)</text>
+        <text class="mapcard__label" x="96" y="388" font-size="26" fill="#2e211a">Unawatuna beach</text>
       </svg>
       <span class="mapcard__hint">Not to scale. Tap for directions.</span>
     </a>
@@ -127,6 +127,16 @@ import Icon from './Icon.astro';
     width: 100%;
     height: auto;
     border-radius: 106px 12px 106px 12px;
+  }
+  .mapcard__script {
+    font-family: var(--font-script);
+  }
+  /* Map labels use the site's heading font, like every other label on the page. */
+  .mapcard__label {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-variation-settings: 'opsz' 24, 'SOFT' 100, 'WONK' 1;
   }
   .mapcard__hint {
     text-align: center;

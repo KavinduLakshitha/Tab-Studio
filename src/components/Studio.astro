@@ -1,7 +1,9 @@
 ---
 import { site } from '../data/site';
-import Scene from './Scene.astro';
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import balcony from '../assets/photos/balcony.jpg';
+import hands from '../assets/photos/hands.jpg';
 ---
 
 <section id="studio" class="studio" aria-labelledby="studio-title">
@@ -12,16 +14,22 @@ import Icon from './Icon.astro';
     </div>
 
     <div class="studio__art" data-reveal>
-      <figure class="frame frame--circle">
-        <Scene kind="pots" label="Illustration: glazed pots drying on wooden shelves" />
-        <figcaption>Pieces waiting for the kiln</figcaption>
-      </figure>
       <figure class="frame frame--arch">
-        <Scene kind="balcony" label="Illustration: the sea and a palm tree seen from the studio balcony" />
+        <Image
+          src={balcony}
+          alt="A palm tree and the sea seen over a wooden balcony railing"
+          widths={[360, 560, 850]}
+          sizes="(max-width: 640px) 52vw, 440px"
+        />
         <figcaption>The view from the balcony</figcaption>
       </figure>
       <figure class="frame frame--soft">
-        <Scene kind="hands" label="Illustration: two hands shaping clay" />
+        <Image
+          src={hands}
+          alt="Hands holding a terracotta jug and a clay bowl"
+          widths={[300, 480, 720]}
+          sizes="(max-width: 640px) 44vw, 320px"
+        />
         <figcaption>Hands in the clay</figcaption>
       </figure>
     </div>
@@ -66,10 +74,11 @@ import Icon from './Icon.astro';
   }
   .studio__art {
     display: grid;
-    grid-template-columns: 1fr 1.4fr 1fr;
+    grid-template-columns: 1.4fr 1fr;
     gap: var(--s-5);
     align-items: end;
-    margin-block: var(--s-7);
+    max-width: 760px;
+    margin: var(--s-7) auto;
   }
   .frame {
     margin: 0;
@@ -78,37 +87,31 @@ import Icon from './Icon.astro';
     gap: var(--s-2);
     min-width: 0;
   }
-  .frame > :global(svg) {
+  .frame > img {
+    display: block;
     border: 3px solid var(--espresso);
     width: 100%;
+    height: auto;
+    object-fit: cover;
+    background: var(--sand);
   }
   .frame figcaption {
     text-align: center;
     font-style: italic;
     font-weight: 600;
   }
-  .frame--circle > :global(svg) {
-    aspect-ratio: 1;
-    border-radius: 50%;
-  }
-  .frame--arch > :global(svg) {
+  .frame--arch > img {
     aspect-ratio: 4 / 5;
     border-radius: 50% 50% 24px 24px / 40% 40% 24px 24px;
   }
-  .frame--soft > :global(svg) {
+  .frame--soft > img {
     aspect-ratio: 3 / 4;
     border-radius: 24px;
   }
   @media (max-width: 640px) {
     .studio__art {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--s-4) var(--s-3);
-    }
-    .frame--arch {
-      order: -1;
-      grid-column: 1 / -1;
-      width: min(100%, 360px);
-      justify-self: center;
+      grid-template-columns: 1.2fr 1fr;
+      gap: var(--s-3);
     }
     .frame figcaption {
       font-size: 0.95rem;

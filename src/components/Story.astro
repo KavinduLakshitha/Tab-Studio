@@ -10,7 +10,7 @@
  * Without JavaScript, or with reduced motion on, it is an ordinary section:
  * the finished pot and the six steps as a list.
  */
-import { STEPS, LAST_FRAME, FRAME_WIDTH, FRAME_HEIGHT, frameUrl } from '../data/story';
+import { STEPS, LAST_FRAME, FRAME_WIDTH, FRAME_HEIGHT, FRAME_CROP_TOP, frameUrl } from '../data/story';
 
 const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---
@@ -20,7 +20,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     <div class="wrap story__inner">
       <div class="story__copy">
         <p class="eyebrow story__eyebrow">From clay to pot</p>
-        <h2 id="story-title" class="story__title">Two hours, <em>one pot</em></h2>
+        <h2 id="story-title" class="story__title">Two hours, <em>one&nbsp;pot</em></h2>
 
         <ol class="story__steps">
           {STEPS.map((s, i) => (
@@ -47,14 +47,14 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
           loading="lazy"
           decoding="async"
         />
-        <canvas class="story__canvas" width={FRAME_WIDTH} height={FRAME_HEIGHT} aria-hidden="true"></canvas>
+        <canvas class="story__canvas" width={FRAME_WIDTH} height={FRAME_HEIGHT - FRAME_CROP_TOP} aria-hidden="true"></canvas>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  import { STEPS, FRAMES_PER_STEP, LAST_FRAME, frameUrl } from '../data/story';
+  import { STEPS, FRAMES_PER_STEP, LAST_FRAME, FRAME_CROP_TOP, frameUrl } from '../data/story';
 
   const section = document.getElementById('story');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -80,7 +80,8 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
           if (img) {
             if (f !== shown) {
               context.clearRect(0, 0, canvas.width, canvas.height);
-              context.drawImage(img, 0, 0, canvas.width, canvas.height);
+              // Skip the empty rows above the pot.
+              context.drawImage(img, 0, FRAME_CROP_TOP, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
               shown = f;
             }
             return;
@@ -90,20 +91,27 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     };
 
     // Load the frames once the scene is close: each step's frame first, then the ones between.
+    // On a data-saver connection only every third frame loads; the nearest one stands in.
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const finest = connection?.saveData ? 3 : 1;
     let loading = false;
     const load = () => {
       if (loading) return;
       loading = true;
       const order: number[] = [];
       for (let f = 0; f <= LAST_FRAME; f += FRAMES_PER_STEP) order.push(f);
-      for (const step of [12, 6, 3, 1]) {
+      const keyFrames = order.length;
+      for (const step of [12, 6, 3, 1].filter((s) => s >= finest)) {
         for (let f = 0; f <= LAST_FRAME; f += step) if (!order.includes(f)) order.push(f);
       }
       let next = 0;
       const worker = async () => {
         while (next < order.length) {
-          const f = order[next++];
+          const k = next++;
+          const f = order[k];
           const img = new Image();
+          // The in-between frames give way to anything else the page is fetching.
+          if (k >= keyFrames) img.fetchPriority = 'low';
           img.src = frameUrl(f);
           try {
             await img.decode();
@@ -117,51 +125,72 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       for (let k = 0; k < 4; k++) worker();
     };
 
-    let queued = 0;
-    let lastPosition = -1;
-
-    const draw = () => {
-      queued = 0;
+    // Where the scroll says the scene should be, in steps: 0 is the ball of clay, `last` the finished pot.
+    const target = () => {
       const rect = section.getBoundingClientRect();
       const travel = rect.height - window.innerHeight;
-      const progress = travel > 0 ? clamp(-rect.top / travel) : 0;
+      return travel > 0 ? clamp(-rect.top / travel) * last : 0;
+    };
 
-      // Each step holds still for a moment before the clay moves on to the next.
-      const raw = progress * last;
-      const i = Math.min(last - 1, Math.floor(raw));
-      const t = clamp((raw - i - 0.18) / 0.64);
-      const position = i + t;
-      if (Math.abs(position - lastPosition) < 0.0005) return;
-      lastPosition = position;
-
+    const show = (position: number) => {
       wanted = Math.round(position * FRAMES_PER_STEP);
       paint();
 
-      // The words for the nearest step fade in; the others fade out.
-      const near = i + (t > 0.5 ? 1 : 0);
+      // The words for the nearest step stay up while the clay is near it, then hand over to the next.
+      const near = Math.round(position);
       steps.forEach((step, k) => {
-        const distance = k - (i + t);
-        const show = clamp(1 - Math.abs(distance) * 2.2);
-        step.style.opacity = show.toFixed(3);
+        const distance = k - position;
+        const opacity = clamp((0.5 - Math.abs(distance)) / 0.2);
+        step.style.opacity = opacity.toFixed(3);
         step.style.transform = `translateY(${(distance * 28).toFixed(1)}px)`;
         step.toggleAttribute('data-active', k === near);
       });
       dots.forEach((dot, k) => dot.toggleAttribute('data-active', k <= near));
     };
 
-    const queue = () => {
-      if (!queued) queued = requestAnimationFrame(draw);
+    // The clay follows the scroll the whole way, with no stops between steps.
+    // It glides after the scroll position rather than jumping to it, so a
+    // notched mouse wheel moves it as smoothly as a trackpad does.
+    const GLIDE_MS = 90;
+    let position = -1;
+    let queued = 0;
+    let before = 0;
+
+    const draw = (now: number) => {
+      queued = 0;
+      const goal = target();
+      const gap = goal - position;
+      if (position < 0 || Math.abs(gap) < 0.002) {
+        position = goal;
+      } else {
+        const elapsed = Math.min(now - before, 100);
+        position += gap * (1 - Math.exp(-elapsed / GLIDE_MS));
+        queued = requestAnimationFrame(draw);
+      }
+      before = now;
+      show(position);
     };
-    draw();
+
+    const queue = () => {
+      if (queued) return;
+      before = performance.now();
+      queued = requestAnimationFrame(draw);
+    };
+    queue();
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
 
-    new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) load();
-      },
-      { rootMargin: '150% 0px' },
-    ).observe(section);
+    // The frames are about 3 MB in all, so they wait until the rest of the page
+    // has loaded and the scene is within a screen of coming into view.
+    const watch = () =>
+      new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) load();
+        },
+        { rootMargin: '100% 0px' },
+      ).observe(section);
+    if (document.readyState === 'complete') watch();
+    else window.addEventListener('load', watch, { once: true });
   }
 </script>
 
@@ -251,7 +280,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
    * pinned while the page scrolls through it, and the script moves the pot.
    */
   .story.is-scrolly {
-    height: calc(var(--steps) * 85vh + 100vh);
+    height: calc(var(--steps) * 75vh + 100vh);
     padding: 0;
   }
   .story.is-scrolly .story__stage {
@@ -264,13 +293,35 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     padding-top: 72px;
     overflow: hidden;
   }
+  /* The scene grows with the screen, so it fills a large monitor as well as a laptop. */
   .story.is-scrolly .story__inner {
     flex-wrap: nowrap;
+    max-width: max(var(--wrap), min(1560px, 80vw));
+    gap: clamp(48px, 6vw, 128px);
+  }
+  .story.is-scrolly .story__eyebrow {
+    font-size: clamp(1.0625rem, 1vw, 1.4rem);
+  }
+  .story.is-scrolly .story__title {
+    font-size: clamp(2.6rem, 5.2vw, 6.75rem);
   }
   .story.is-scrolly .story__steps {
     display: block;
     position: relative;
-    min-height: 13rem;
+    margin-top: clamp(48px, 4vw, 80px);
+    min-height: clamp(13rem, 15vw, 17rem);
+  }
+  .story.is-scrolly .story__step {
+    max-width: clamp(460px, 36vw, 620px);
+  }
+  .story.is-scrolly .story__num {
+    font-size: clamp(1.1rem, 1vw, 1.5rem);
+  }
+  .story.is-scrolly .story__step-title {
+    font-size: clamp(1.5rem, 2.3vw, 2.9rem);
+  }
+  .story.is-scrolly .story__step p {
+    font-size: clamp(1.125rem, 0.55vw + 0.65rem, 1.45rem);
   }
   .story.is-scrolly .story__step {
     position: absolute;
@@ -286,7 +337,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     padding: 0;
   }
   .story__dots li {
-    width: 28px;
+    width: clamp(28px, 2.2vw, 44px);
     height: 4px;
     border-radius: 4px;
     background: rgba(46, 33, 26, 0.16);
@@ -300,39 +351,91 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   }
   .story.is-scrolly .story__canvas {
     display: block;
-    max-width: min(540px, 66vh);
+    aspect-ratio: 36 / 35;
+    max-width: min(760px, calc((100vh - 150px) * 36 / 35));
   }
 
-  @media (max-width: 760px) {
-    /* On phones the pot sits above the words, both on the one pinned screen. */
-    .story.is-scrolly .story__inner {
-      flex-direction: column-reverse;
-      align-items: stretch;
-      justify-content: center;
-      gap: var(--s-2);
-      height: 100%;
-    }
-    .story.is-scrolly .story__art {
-      flex: 1 1 auto;
-      min-height: 0;
-    }
-    .story.is-scrolly .story__canvas {
-      max-width: none;
-      width: auto;
-      height: 100%;
-      max-height: 48vh;
-      margin-inline: auto;
-    }
-    .story.is-scrolly .story__copy {
-      flex: none;
-      padding-bottom: var(--s-5);
+  @media (min-width: 761px) and (max-height: 520px) {
+    /* A phone on its side: less height to work with, so the words tighten up. */
+    .story.is-scrolly .story__eyebrow {
+      margin-bottom: 4px;
     }
     .story.is-scrolly .story__title {
       font-size: 2.2rem;
     }
     .story.is-scrolly .story__steps {
       margin-top: var(--s-3);
-      min-height: 9.5rem;
+      min-height: 7.5rem;
+    }
+    .story.is-scrolly .story__step-title {
+      font-size: 1.4rem;
+    }
+    .story.is-scrolly .story__step p {
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    .story.is-scrolly .story__dots {
+      margin-top: var(--s-1);
+    }
+  }
+  @media (min-width: 761px) and (max-width: 860px) and (max-height: 520px) {
+    /* The booking bar shows at this width: keep the scene clear of it. */
+    .story.is-scrolly .story__stage {
+      padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+    /*
+     * On phones and upright tablets it all sits on the one pinned screen: the heading, then the
+     * pot, then the words for the step. The bottom padding keeps the last line
+     * clear of the booking bar.
+     */
+    .story.is-scrolly .story__stage {
+      padding-top: 68px;
+      padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+    .story.is-scrolly .story__inner {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0;
+      height: 100%;
+      padding-block: var(--s-4) var(--s-3);
+    }
+    .story.is-scrolly .story__copy {
+      display: contents;
+    }
+    .story.is-scrolly .story__eyebrow {
+      order: 1;
+      font-size: 1rem;
+      margin-bottom: var(--s-1);
+    }
+    .story.is-scrolly .story__title {
+      order: 2;
+      font-size: clamp(2.1rem, 9.5vw, 3.6rem);
+    }
+    .story.is-scrolly .story__art {
+      order: 3;
+      flex: 0 1 auto;
+      min-height: 0;
+      height: min(42vh, 92vw);
+      height: min(42dvh, 92vw);
+      margin-block: var(--s-3);
+    }
+    .story.is-scrolly .story__canvas {
+      max-width: 100%;
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+    }
+    .story.is-scrolly .story__steps {
+      order: 4;
+      margin-top: 0;
+      min-height: 8.25rem;
+    }
+    .story.is-scrolly .story__step {
+      max-width: 34rem;
     }
     .story.is-scrolly .story__step-title {
       font-size: 1.5rem;
@@ -342,6 +445,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       line-height: 1.5;
     }
     .story.is-scrolly .story__dots {
+      order: 5;
       margin-top: var(--s-2);
     }
   }
