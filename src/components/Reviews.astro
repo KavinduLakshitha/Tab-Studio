@@ -5,9 +5,7 @@ const [first, ...rest] = site.reviews;
 
 <section class="reviews section on-dark" aria-labelledby="reviews-title">
   <div class="wrap">
-    <div class="reviews__top" data-reveal>
-      <p class="label"><span class="label__num">07</span> <span id="reviews-title">What guests say</span></p>
-    </div>
+    <h2 id="reviews-title" class="visually-hidden">What guests say</h2>
 
     {first && (
       <figure class="lead" data-reveal>
@@ -31,18 +29,6 @@ const [first, ...rest] = site.reviews;
   .reviews {
     background: var(--sea);
     color: var(--white);
-  }
-  .reviews__top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-2) var(--s-5);
-    margin-bottom: var(--s-6);
-  }
-  .reviews :global(.label__num) {
-    color: var(--white);
-    opacity: 0.7;
   }
   figure {
     margin: 0;
@@ -68,11 +54,8 @@ const [first, ...rest] = site.reviews;
     font-weight: 600;
   }
   .src {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    opacity: 0.75;
+    font-size: 0.9375rem;
+    opacity: 0.8;
   }
   .more {
     display: grid;

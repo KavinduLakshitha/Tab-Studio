@@ -47,7 +47,7 @@ const facts = [
   </div>
 
   <div class="hero__copy">
-    <p class="hero__where label">Pottery workshops in {site.town}, Sri Lanka</p>
+    <p class="hero__where">Pottery workshops in {site.town}, Sri Lanka</p>
     <h1 id="hero-title" class="hero__title">Clay, a wheel and <em>the sea next door.</em></h1>
     <p class="hero__lede">
       Slow down, get your hands in the clay, and make something of your own. All just steps from the ocean
@@ -101,11 +101,11 @@ const facts = [
     inset: 0;
     background: linear-gradient(
       to bottom,
-      rgba(8, 24, 32, 0.55) 0%,
-      rgba(8, 24, 32, 0) 22%,
-      rgba(8, 24, 32, 0) 34%,
-      rgba(8, 24, 32, 0.72) 68%,
-      rgba(8, 24, 32, 0.9) 100%
+      rgba(30, 20, 14, 0.5) 0%,
+      rgba(30, 20, 14, 0) 22%,
+      rgba(30, 20, 14, 0) 34%,
+      rgba(30, 20, 14, 0.7) 68%,
+      rgba(30, 20, 14, 0.9) 100%
     );
     pointer-events: none;
   }
@@ -129,20 +129,31 @@ const facts = [
     padding: calc(var(--header-h) + 40px) var(--gutter) 36px;
   }
   .hero__where {
-    display: block;
     margin-bottom: var(--s-3);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
     color: var(--white);
-    text-wrap: balance;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
   }
   .hero__title {
-    font-size: clamp(3rem, 14.5vw, 5.25rem);
+    font-size: clamp(2.5rem, 12vw, 4.75rem);
     font-weight: 600;
     line-height: 0.93;
     letter-spacing: -0.04em;
   }
+  /* "the sea next door." in the studio's handwriting. */
   .hero__title em {
+    display: block;
+    font-family: var(--font-script);
     font-style: normal;
-    color: var(--clay-light);
+    font-weight: 400;
+    font-size: 1.3em;
+    line-height: 0.9;
+    letter-spacing: 0;
+    color: var(--peach);
+    margin-top: 0.04em;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
   }
   .hero__lede {
     margin-top: var(--s-4);
@@ -168,7 +179,7 @@ const facts = [
     place-items: center;
     border: 1.5px solid rgba(255, 255, 255, 0.8);
     border-radius: 50%;
-    background: rgba(8, 24, 32, 0.45);
+    background: rgba(30, 20, 14, 0.45);
     color: var(--white);
     cursor: pointer;
     transition: background-color 0.2s ease;
@@ -177,7 +188,7 @@ const facts = [
     display: none;
   }
   .hero__toggle:hover {
-    background: rgba(8, 24, 32, 0.75);
+    background: rgba(30, 20, 14, 0.75);
   }
   .hero__toggle:focus-visible {
     outline: 3px solid var(--white);
@@ -199,7 +210,7 @@ const facts = [
   @media (min-width: 901px) {
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       min-height: max(600px, 100vh);
       min-height: max(600px, 100svh);
       padding-top: var(--header-h);
@@ -219,19 +230,22 @@ const facts = [
     .hero__copy {
       grid-column: 1;
       grid-row: 1;
-      align-self: end;
-      padding: var(--s-6) var(--gutter) clamp(40px, 6vh, 72px);
+      align-self: center;
+      padding: var(--s-6) var(--gutter);
     }
     .hero__where {
-      color: var(--ink);
+      text-shadow: none;
+      color: var(--clay);
+      font-size: 1.0625rem;
       margin-bottom: var(--s-4);
     }
     .hero__title {
-      font-size: clamp(3.75rem, 7.6vw, 8.5rem);
+      font-size: clamp(3.25rem, 6.5vw, 7.75rem);
       line-height: 0.9;
     }
     .hero__title em {
       color: var(--clay);
+      text-shadow: none;
     }
     .hero__lede {
       margin-top: var(--s-5);
@@ -247,7 +261,7 @@ const facts = [
   /* A short, wide window (a laptop with toolbars open): keep the title on the screen. */
   @media (min-width: 901px) and (max-height: 760px) {
     .hero__title {
-      font-size: clamp(3.25rem, 6.2vw, 6rem);
+      font-size: clamp(3rem, 5.2vw, 5.5rem);
     }
   }
 
@@ -286,10 +300,9 @@ const facts = [
   }
   .fact__big span {
     font-family: var(--font-body);
-    font-size: 0.8125rem;
+    font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--clay);
   }
   .fact__text {

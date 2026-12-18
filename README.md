@@ -31,9 +31,11 @@ Colours and fonts are CSS variables at the top of `src/styles/global.css`.
 
 ## The design
 
-This branch is the "sea and chalk" design, an alternative to the original warm, drawn one:
-chalk-white pages, deep-sea ink, one terracotta accent, clean sans type (Bricolage Grotesque
-for headings, Instrument Sans for reading) and photos that run to the edge of the screen.
+This branch is an alternative to the original design. It keeps the studio's warm colours
+(ivory, sand, espresso, terracotta clay) and its handwritten script (Allura), and pairs them
+with an open, photo-led layout: clean sans type (Bricolage Grotesque for headings, Instrument
+Sans for reading), sea blue for the coast, and photos that run to the edge of the screen.
+One phrase in each heading is written in the script: wrap it in `<em>`.
 The words, photos and booking flow are the same as in the original design.
 
 ## Page structure

@@ -12,20 +12,18 @@
  */
 import { STEPS, LAST_FRAME, FRAME_WIDTH, FRAME_HEIGHT, FRAME_CROP_TOP, frameUrl } from '../data/story';
 
-const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
-<section id="story" class="story on-dark" aria-labelledby="story-title" style={`--steps: ${STEPS.length}`}>
+<section id="story" class="story" aria-labelledby="story-title" style={`--steps: ${STEPS.length}`}>
   <div class="story__stage">
     <div class="wrap story__inner">
       <div class="story__copy">
-        <p class="label story__eyebrow"><span class="label__num">02</span> From clay to pot</p>
+        <p class="kicker story__eyebrow">From clay to pot</p>
         <h2 id="story-title" class="story__title">Two hours, <em>one&nbsp;pot</em></h2>
 
         <ol class="story__steps">
           {STEPS.map((s, i) => (
             <li class="story__step" data-step={i}>
-              <span class="story__num" aria-hidden="true">{pad(i)} <i>/ {pad(STEPS.length - 1)}</i></span>
               <h3 class="story__step-title">{s.title}</h3>
               <p>{s.text}</p>
             </li>
@@ -196,8 +194,8 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
 <style>
   .story {
-    background: var(--ink);
-    color: var(--white);
+    background: var(--peach);
+    color: var(--ink);
     padding-block: var(--section-y);
   }
   .story__inner {
@@ -211,7 +209,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     min-width: 0;
   }
   .story__eyebrow {
-    margin-bottom: var(--s-3);
+    margin-bottom: var(--s-1);
   }
   .story__title {
     font-size: clamp(2.6rem, 5.6vw, 4.8rem);
@@ -219,8 +217,13 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     letter-spacing: -0.04em;
   }
   .story__title em {
+    font-family: var(--font-script);
     font-style: normal;
-    color: var(--clay-light);
+    font-weight: 400;
+    font-size: 1.32em;
+    line-height: 0.7;
+    letter-spacing: 0;
+    color: var(--clay);
   }
   .story__steps {
     list-style: none;
@@ -233,29 +236,17 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     display: grid;
     max-width: 460px;
     padding-top: var(--s-3);
-    border-top: 1px solid var(--line-light);
+    border-top: 1px solid var(--ink);
   }
   .story__step p {
-    color: rgba(255, 255, 255, 0.8);
-  }
-  .story__num {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    line-height: 1.6;
-    color: var(--clay-light);
-    font-variant-numeric: tabular-nums;
-  }
-  .story__num i {
-    font-style: normal;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--ink-soft);
   }
   .story__step-title {
     font-size: clamp(1.5rem, 2.4vw, 2rem);
     letter-spacing: -0.03em;
     line-height: 1.1;
-    margin-block: 4px 6px;
-    color: var(--white);
+    margin-block: 0 6px;
+    color: var(--ink);
   }
   .story__dots {
     display: none;
@@ -336,11 +327,11 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .story__dots li {
     width: clamp(28px, 2.2vw, 44px);
     height: 3px;
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(46, 33, 26, 0.2);
     transition: background-color 0.3s ease;
   }
   .story__dots li[data-active] {
-    background: var(--clay-light);
+    background: var(--clay);
   }
   .story.is-scrolly .story__poster {
     display: none;

@@ -1,25 +1,27 @@
 /*
- * Colour and type tokens for the "sea and chalk" design: chalk-white paper,
- * deep-sea ink, a soft foam blue and one terracotta accent. Type is a clean
- * sans (Bricolage Grotesque for headings, Instrument Sans for reading).
- * Change a value here and it changes across the site.
+ * Colour and type tokens. The layout is photo-led and open; the colours are
+ * the studio's own warm ones (ivory, sand, espresso and terracotta clay) with
+ * sea blue for the coast. Headings are a clean sans with one phrase in the
+ * studio's handwritten script. Change a value here and it changes across the site.
  */
 :root {
-  --paper: #f5f3ee;
-  --white: #ffffff;
-  --ink: #0d2733;
-  --ink-soft: #47606b;
+  --paper: #fbf5ec;
+  --white: #fffdf8;
+  --ink: #2e211a;
+  --ink-soft: #5f4b3d;
   --sea: #1c6e86;
-  --foam: #d9e9e7;
-  --sand: #e9dfcf;
+  --foam: #dcebe6;
+  --sand: #ecdcc3;
+  --peach: #f3d2bb;
   --clay: #b5461f;
   --clay-deep: #963815;
-  --clay-light: #f0a37e;
-  --line: rgba(13, 39, 51, 0.16);
-  --line-light: rgba(255, 255, 255, 0.22);
+  --clay-light: #f5b08c;
+  --line: rgba(46, 33, 26, 0.18);
+  --line-light: rgba(255, 253, 248, 0.24);
 
   --font-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
   --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-script: 'Allura', 'Snell Roundhand', 'Apple Chancery', cursive;
 
   --wrap: 1320px;
   --gutter: clamp(20px, 4vw, 56px);
@@ -101,62 +103,67 @@ video {
   padding-block: var(--section-y);
 }
 
-/* Small capital label that opens each section, with its number in front. */
-.label {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1.4;
+/* The studio's handwriting: a phrase in each heading, and the odd short line. */
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
 }
-.label__num {
+
+/* A short handwritten line above a heading. Used sparingly. */
+.kicker {
+  font-family: var(--font-script);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  line-height: 1;
   color: var(--clay);
-  font-variant-numeric: tabular-nums;
 }
-.on-dark .label__num {
+.on-dark .kicker {
   color: var(--clay-light);
 }
 
-/* Big section headings share one size. */
+/* Small plain captions and field names. */
+.note {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--clay);
+}
+.on-dark .note {
+  color: var(--clay-light);
+}
+
+/*
+ * Big section headings share one size. The phrase in <em> is written in the
+ * script: it is set larger because script letters are small for their size,
+ * and its line height is pulled in so it doesn't push the lines apart.
+ */
 .title {
   font-size: clamp(2.5rem, 6.4vw, 5.5rem);
   line-height: 0.98;
   letter-spacing: -0.04em;
 }
-.title em {
+.title em,
+.script-em {
+  font-family: var(--font-script);
   font-style: normal;
+  font-weight: 400;
+  font-size: 1.32em;
+  line-height: 0.7;
+  letter-spacing: 0;
   color: var(--clay);
+  /* Script letters lean and loop past their box: keep them clear of the next word. */
+  padding-inline: 0.04em 0.1em;
 }
 .on-dark .title em {
   color: var(--clay-light);
 }
 
-/* A section head: the label on the left, the heading beside it on wide screens. */
 .head {
-  display: grid;
-  gap: var(--s-4);
   margin-bottom: var(--s-7);
-}
-@media (min-width: 900px) {
-  .head {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-    gap: var(--s-6);
-    align-items: start;
-  }
-  .head > .label {
-    padding-top: 0.9em;
-  }
-}
-
-/* Lines content up under a section heading, clear of the label column. */
-@media (min-width: 900px) {
-  .indent {
-    margin-left: calc(25% + 36px);
-  }
 }
 
 .visually-hidden {
@@ -227,7 +234,7 @@ svg.icon {
   color: var(--white);
 }
 .btn--ink:hover {
-  background: #17394a;
+  background: #47332a;
 }
 .btn--white {
   background: var(--white);

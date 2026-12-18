@@ -1,20 +1,17 @@
 ---
 import { site } from '../data/site';
 import Icon from './Icon.astro';
-const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
 <section id="workshops" class="workshops section" aria-labelledby="workshops-title">
   <div class="wrap">
     <div class="head" data-reveal>
-      <p class="label"><span class="label__num">03</span> Workshops</p>
       <h2 id="workshops-title" class="title">Four ways to <em>work with clay</em></h2>
     </div>
 
     <ol class="index" data-reveal>
-      {site.workshops.map((w, i) => (
+      {site.workshops.map((w) => (
         <li class="index__row">
-          <span class="index__num" aria-hidden="true">{pad(i)}</span>
           <h3 class="index__title">{w.title}</h3>
           <p class="index__text">{w.text}</p>
           <Icon name={w.icon} class="index__icon" />
@@ -22,7 +19,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       ))}
     </ol>
 
-    <div class="workshops__foot indent" data-reveal>
+    <div class="workshops__foot" data-reveal>
       <div class="workshops__note">
         <p>
           Every workshop runs for two hours. If you can't decide between them, message us and we'll help you
@@ -50,7 +47,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .workshops {
     background: var(--paper);
   }
-  /* The four workshops, set like the contents page of a magazine. */
+  /* The four workshops, one to a line. */
   .index {
     list-style: none;
     margin: 0;
@@ -59,57 +56,46 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   }
   .index__row {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     column-gap: var(--s-3);
     row-gap: var(--s-2);
     align-items: start;
     padding-block: var(--s-4);
     border-top: 1px solid var(--ink);
   }
-  .index__num {
-    grid-column: 1;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    line-height: 2.2;
-    color: var(--clay);
-    font-variant-numeric: tabular-nums;
-  }
   .index__title {
-    grid-column: 2;
+    grid-column: 1;
     font-size: clamp(1.625rem, 3.4vw, 3rem);
     font-weight: 600;
     line-height: 1.04;
     letter-spacing: -0.035em;
   }
   .index__text {
-    grid-column: 2 / -1;
+    grid-column: 1 / -1;
     color: var(--ink-soft);
     max-width: 34em;
   }
   .index__row :global(.index__icon) {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 1;
     width: 34px;
     height: 34px;
-    color: var(--ink);
+    color: var(--clay);
   }
   @media (min-width: 900px) {
     .index__row {
-      grid-template-columns: calc(25% - 12px) minmax(0, 1.25fr) minmax(0, 1fr) 56px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 56px;
       column-gap: var(--s-6);
       align-items: center;
       padding-block: var(--s-5);
       transition: background-color 0.25s ease, padding 0.25s ease;
     }
-    .index__num {
-      line-height: 1.4;
-    }
     .index__text {
-      grid-column: 3;
+      grid-column: 2;
+      font-size: 1.125rem;
     }
     .index__row :global(.index__icon) {
-      grid-column: 4;
+      grid-column: 3;
       width: 44px;
       height: 44px;
       justify-self: end;

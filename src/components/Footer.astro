@@ -7,7 +7,8 @@ const year = new Date().getFullYear();
 <footer class="footer on-dark">
   <div class="wrap footer__inner">
     <div class="footer__about">
-      <p class="label">{site.meaning}, Art Studio</p>
+      <p class="footer__meaning script">{site.meaning}</p>
+      <p class="footer__kind">Art Studio</p>
       <p class="footer__town">{site.town}, Sri Lanka</p>
     </div>
     <nav aria-label="Footer">
@@ -46,8 +47,15 @@ const year = new Date().getFullYear();
     display: grid;
     gap: var(--s-5);
   }
-  .footer__town {
+  .footer__meaning {
+    font-size: 2.5rem;
+    color: var(--clay-light);
+  }
+  .footer__kind {
     margin-top: var(--s-1);
+    font-weight: 600;
+  }
+  .footer__town {
     color: rgba(255, 255, 255, 0.75);
   }
   .footer__links {

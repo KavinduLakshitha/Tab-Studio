@@ -23,7 +23,6 @@ const photos = await Promise.all(
 <section id="gallery" class="gallery section" aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="head gallery__head" data-reveal>
-      <p class="label"><span class="label__num">08</span> Gallery</p>
       <div class="gallery__row">
         <h2 id="gallery-title" class="title">From <em>the studio</em></h2>
         {photos.length > 1 && (
@@ -296,10 +295,7 @@ const photos = await Promise.all(
   }
   .strip figcaption {
     margin-top: var(--s-1);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.9375rem;
     color: var(--ink-soft);
   }
   .gallery__empty {
@@ -316,12 +312,12 @@ const photos = await Promise.all(
     margin: 0;
     padding: 0;
     border: 0;
-    background: rgba(8, 24, 32, 0.96);
+    background: rgba(30, 20, 14, 0.96);
     color: var(--white);
     overflow: hidden;
   }
   .lightbox::backdrop {
-    background: rgba(8, 24, 32, 0.96);
+    background: rgba(30, 20, 14, 0.96);
   }
   .lightbox[open] {
     display: grid;
@@ -359,11 +355,8 @@ const photos = await Promise.all(
     flex-wrap: wrap;
     justify-content: center;
     gap: 4px var(--s-3);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.8);
   }
   .lightbox__btn {
     position: absolute;

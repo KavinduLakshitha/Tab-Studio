@@ -8,14 +8,13 @@ const links = [
   { href: '#gallery', label: 'Gallery' },
   { href: '#visit', label: 'Visit' },
 ];
-const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
 <header class="header" data-header>
   <div class="header__inner">
     <a href="#top" class="brand" aria-label={`${site.name}, ${site.meaning}, back to top`}>
       <span class="brand__name"><b>TAB</b> Studio</span>
-      <span class="brand__meaning">{site.meaning}</span>
+      <span class="brand__meaning script">{site.meaning}</span>
     </a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
@@ -27,7 +26,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       <ul class="nav">
         {links.map((l, i) => (
           <li style={`--i: ${i}`}>
-            <a href={l.href}><span class="nav__num" aria-hidden="true">{pad(i)}</span>{l.label}</a>
+            <a href={l.href}>{l.label}</a>
           </li>
         ))}
       </ul>
@@ -149,15 +148,10 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     font-weight: 800;
   }
   .brand__meaning {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    line-height: 1;
-    padding-left: 12px;
-    border-left: 1px solid currentColor;
+    font-size: 1.5rem;
+    color: var(--clay);
     white-space: nowrap;
-    opacity: 0.8;
+    transition: color 0.3s ease;
   }
   /* Phones: the meaning tucks in under the name. */
   @media (max-width: 900px) {
@@ -165,13 +159,14 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 5px;
+      gap: 0;
+    }
+    .brand__name {
+      font-size: 1.25rem;
     }
     .brand__meaning {
-      padding-left: 0;
-      border-left: 0;
-      font-size: 0.625rem;
-      letter-spacing: 0.16em;
+      font-size: 1.4rem;
+      margin-top: -2px;
     }
   }
 
@@ -199,9 +194,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   }
   .nav a:hover {
     background-size: 100% 1.5px;
-  }
-  .nav__num {
-    display: none;
   }
   .site-nav__foot {
     display: flex;
@@ -257,6 +249,10 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       border-color: transparent !important;
       color: var(--white) !important;
     }
+    :global(html.js:not(.is-scrolled)) .brand__meaning,
+    :global(html.menu-open) .brand__meaning {
+      color: inherit;
+    }
     :global(html.menu-open) {
       overflow: hidden;
     }
@@ -272,10 +268,8 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       background: none;
       color: inherit;
       font: inherit;
-      font-size: 0.8125rem;
+      font-size: 1rem;
       font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
       cursor: pointer;
     }
     .menu-toggle__bars {
@@ -333,8 +327,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     }
     :global(html.js) .nav a {
       display: flex;
-      align-items: baseline;
-      gap: 16px;
       padding-block: 14px;
       font-family: var(--font-display);
       font-size: clamp(2rem, 9.5vw, 3rem);
@@ -342,14 +334,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       letter-spacing: -0.03em;
       line-height: 1.1;
       background: none;
-    }
-    :global(html.js) .nav__num {
-      display: inline;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--clay-light);
     }
     :global(html.js) .site-nav__foot {
       flex-direction: column;

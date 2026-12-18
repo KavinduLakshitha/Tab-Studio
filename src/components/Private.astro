@@ -5,7 +5,6 @@ import Icon from './Icon.astro';
 
 <section id="private" class="private section on-dark" aria-labelledby="private-title">
   <div class="wrap private__inner" data-reveal>
-    <p class="label"><span class="label__num">10</span> Private sessions</p>
     <h2 id="private-title" class="private__title">For a private session, <em>we come to you.</em></h2>
     <div class="private__foot">
       <p class="private__text">
@@ -23,19 +22,21 @@ import Icon from './Icon.astro';
     background: var(--clay);
     color: var(--white);
   }
-  .private :global(.label__num) {
-    color: var(--white);
-    opacity: 0.7;
-  }
   .private__title {
-    margin-top: var(--s-4);
-    font-size: clamp(2.75rem, 9vw, 8rem);
+    font-size: clamp(2.75rem, 8vw, 7rem);
     line-height: 0.93;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
   }
   .private__title em {
+    display: block;
+    font-family: var(--font-script);
     font-style: normal;
-    color: var(--ink);
+    font-weight: 400;
+    font-size: 1.3em;
+    line-height: 0.9;
+    letter-spacing: 0;
+    color: var(--peach);
+    margin-top: 0.06em;
   }
   .private__foot {
     display: flex;

@@ -10,13 +10,16 @@ const fill = (text: string) =>
 ---
 
 <section id="faq" class="faq section" aria-labelledby="faq-title">
-  <div class="wrap">
-    <div class="head" data-reveal>
-      <p class="label"><span class="label__num">09</span> Questions</p>
+  <div class="wrap faq__inner">
+    <div class="faq__head" data-reveal>
       <h2 id="faq-title" class="title">Good to <em>know</em></h2>
+      <p class="faq__intro">Anything else, just ask us on WhatsApp.</p>
+      <a class="btn btn--ink" href={site.contact.whatsapp.question} target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Ask a question
+      </a>
     </div>
 
-    <div class="faq__list indent" data-reveal>
+    <div class="faq__list" data-reveal>
       {site.faq.map((item, i) => (
         <details class="faq__item" open={i === 0}>
           <summary>
@@ -26,13 +29,6 @@ const fill = (text: string) =>
           <p>{fill(item.a)}</p>
         </details>
       ))}
-    </div>
-
-    <div class="faq__more indent" data-reveal>
-      <p>Anything else, just ask us on WhatsApp.</p>
-      <a class="btn btn--ink" href={site.contact.whatsapp.question} target="_blank" rel="noopener">
-        <Icon name="whatsapp" /> Ask a question
-      </a>
     </div>
   </div>
 </section>
@@ -90,15 +86,27 @@ const fill = (text: string) =>
     color: var(--ink-soft);
     font-size: 1.0625rem;
   }
-  .faq__more {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-3) var(--s-5);
-    margin-top: var(--s-5);
+  .faq__inner {
+    display: grid;
+    gap: var(--s-6);
   }
-  .faq__more p {
-    font-weight: 600;
+  .faq__head {
+    display: grid;
+    gap: var(--s-4);
+    justify-items: start;
+    align-content: start;
+  }
+  .faq__intro {
+    font-size: 1.125rem;
+  }
+  @media (min-width: 900px) {
+    .faq__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+      gap: var(--s-7);
+    }
+    .faq__head {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-5));
+    }
   }
 </style>

@@ -12,7 +12,6 @@ const { teacher } = site;
 <section id="teacher" class="teacher" aria-labelledby="teacher-title">
   <div class="teacher__copy">
     <div data-reveal>
-      <p class="label"><span class="label__num">06</span> Your teacher</p>
       <h2 id="teacher-title" class="title teacher__title">Sessions are led by <em>{teacher.name}</em></h2>
       {teacher.bio ? (
         <p class="teacher__bio">{teacher.bio}</p>
@@ -45,7 +44,6 @@ const { teacher } = site;
     align-content: center;
   }
   .teacher__title {
-    margin-top: var(--s-4);
     font-size: clamp(2.5rem, 5vw, 4.5rem);
   }
   .teacher__bio {
@@ -71,10 +69,8 @@ const { teacher } = site;
     place-items: center;
     background: var(--foam);
     color: var(--ink-soft);
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
   @media (min-width: 901px) {
     .teacher {
