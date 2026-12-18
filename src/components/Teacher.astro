@@ -24,7 +24,7 @@ const { teacher } = site;
   </div>
   <figure class="teacher__photo" data-reveal>
     {photo ? (
-      <Image src={photo} alt={teacher.photoAlt} width={1100} widths={[420, 720, 1100]} sizes="(min-width: 901px) 50vw, 100vw" />
+      <Image src={photo} alt={teacher.photoAlt} width={1100} widths={[420, 720, 1100]} sizes="(min-width: 701px) 400px, 100vw" />
     ) : (
       <div class="teacher__placeholder" role="img" aria-label={`Photo of ${teacher.name} to come`}>
         <span>Photo of {teacher.name} to come</span>
@@ -72,22 +72,24 @@ const { teacher } = site;
     font-size: 0.9375rem;
     font-weight: 600;
   }
-  @media (min-width: 901px) {
+  /* Wide screens: the whole photo, uncropped, at a modest size beside the words. */
+  @media (min-width: 701px) {
     .teacher {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: clamp(48px, 7vw, 120px);
+      padding: var(--section-y) max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
     }
     .teacher__copy {
-      padding: var(--section-y) clamp(48px, 6vw, 96px) var(--section-y) var(--gutter);
+      padding: 0;
+    }
+    .teacher__photo {
+      width: clamp(240px, 32vw, 400px);
     }
     .teacher__photo :global(img),
     .teacher__placeholder {
-      position: absolute;
-      inset: 0;
-      height: 100%;
-      aspect-ratio: auto;
-    }
-    .teacher__photo {
-      min-height: min(760px, 56vw);
+      aspect-ratio: 3 / 4;
+      box-shadow: -20px 20px 0 var(--clay);
     }
   }
 </style>

@@ -59,7 +59,11 @@ const links = [
       toggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
       root.classList.toggle('menu-open', open);
-      if (label) label.textContent = open ? 'Close' : 'Menu';
+      // Open, the button is just an X: its name stays for screen readers only.
+      if (label) {
+        label.textContent = open ? 'Close menu' : 'Menu';
+        label.classList.toggle('visually-hidden', open);
+      }
     };
     toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
     nav.addEventListener('click', (e) => {
@@ -237,19 +241,23 @@ const links = [
   }
 
   /* Phones and small tablets: a full-screen menu. */
-  @media (max-width: 900px) {
-    /* Over the hero film the header is see-through with white type. */
+  /* Phones: over the hero film the header is see-through with white type. */
+  @media (max-width: 700px) {
     :global(html.js:not(.is-scrolled)) .header {
       background: transparent;
       border-color: transparent;
       color: var(--white);
     }
+    :global(html.js:not(.is-scrolled)) .brand__meaning {
+      color: inherit;
+    }
+  }
+  @media (max-width: 900px) {
     :global(html.menu-open) .header {
       background: transparent !important;
       border-color: transparent !important;
       color: var(--white) !important;
     }
-    :global(html.js:not(.is-scrolled)) .brand__meaning,
     :global(html.menu-open) .brand__meaning {
       color: inherit;
     }

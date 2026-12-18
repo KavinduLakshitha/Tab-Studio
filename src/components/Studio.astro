@@ -12,7 +12,7 @@ import hands from '../assets/photos/hands.jpg';
         src={balcony}
         alt="A palm tree and the sea seen over a wooden balcony railing"
         widths={[420, 640, 850]}
-        sizes="(max-width: 900px) 100vw, 50vw"
+        sizes="(max-width: 900px) 100vw, 470px"
       />
       <figcaption>The view from the balcony</figcaption>
     </figure>
@@ -21,7 +21,7 @@ import hands from '../assets/photos/hands.jpg';
         src={hands}
         alt="Hands holding a terracotta jug and a clay bowl"
         widths={[240, 360, 540]}
-        sizes="(max-width: 900px) 40vw, 20vw"
+        sizes="(max-width: 900px) 40vw, 250px"
       />
       <figcaption>Hands in the clay</figcaption>
     </figure>
@@ -127,47 +127,36 @@ import hands from '../assets/photos/hands.jpg';
     color: var(--ink-soft);
   }
 
+  /* Wide screens: the photos at their own size beside the words, so they stay sharp. */
   @media (min-width: 901px) {
     .studio {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(48px, 7vw, 120px);
+      padding: var(--section-y) max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
     }
     .studio__art {
+      width: clamp(380px, 40vw, 540px);
       margin-bottom: 0;
-      min-height: 100%;
-    }
-    .studio__main,
-    .studio__main :global(img) {
-      height: 100%;
-    }
-    .studio__main :global(img) {
-      aspect-ratio: auto;
-      min-height: 640px;
-      position: absolute;
-      inset: 0;
-    }
-    .studio__main {
-      position: relative;
-      min-height: 640px;
+      padding: 0 72px 88px 0;
     }
     .studio__main figcaption {
-      left: 20px;
+      left: 0;
       top: auto;
-      bottom: 20px;
-      color: var(--white);
-      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+      bottom: 52px;
+      max-width: 40%;
     }
     .studio__inset {
-      right: -48px;
-      bottom: 64px;
-      width: min(38%, 280px);
-      border-bottom-width: 8px;
-      z-index: 1;
+      right: 0;
+      bottom: 0;
+      width: 46%;
+      border-width: 8px 0 0 8px;
     }
     .studio__inset figcaption {
-      padding: 10px 4px 2px;
+      padding: 10px 0 0 4px;
     }
     .studio__copy {
-      padding: var(--section-y) var(--gutter) var(--section-y) clamp(72px, 8vw, 128px);
+      padding: 0;
     }
     .feature {
       display: grid;
