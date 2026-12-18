@@ -1,8 +1,49 @@
 /*
+ * The two typefaces, kept in src/assets/fonts (downloaded from Google Fonts).
+ * Each file holds every weight from 300 to 800.
+ */
+@font-face {
+  font-family: 'Funnel Display';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('../assets/fonts/funnel-display-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Funnel Display';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('../assets/fonts/funnel-display-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('../assets/fonts/host-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('../assets/fonts/host-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
  * Colour and type tokens. The layout is photo-led and open; the colours are
  * the studio's own warm ones (ivory, sand, espresso and terracotta clay) with
- * sea blue for the coast. Headings are a clean sans with one phrase in the
- * studio's handwritten script. Change a value here and it changes across the site.
+ * sea blue for the coast. Two typefaces only: Funnel Display for headings and
+ * Host Grotesk for everything else. Change a value here and it changes across the site.
  */
 :root {
   --paper: #fbf5ec;
@@ -19,9 +60,10 @@
   --line: rgba(46, 33, 26, 0.18);
   --line-light: rgba(255, 253, 248, 0.24);
 
-  --font-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
-  --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-script: 'Allura', 'Snell Roundhand', 'Apple Chancery', cursive;
+  --font-display: 'Funnel Display', sans-serif;
+  --font-body: 'Host Grotesk', sans-serif;
+  /* The widest a line of reading text may run: about 70 characters, never more than 75. */
+  --measure: 32em;
 
   --wrap: 1320px;
   --gutter: clamp(20px, 4vw, 56px);
@@ -57,7 +99,8 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  font-weight: 400;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -67,13 +110,25 @@ h3 {
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   margin: 0;
   text-wrap: balance;
 }
 
 p {
   margin: 0;
+}
+p,
+dd {
+  max-width: var(--measure);
+}
+
+/* Buttons and form fields don't take the page's typeface unless told to. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 a {
@@ -103,27 +158,6 @@ video {
   padding-block: var(--section-y);
 }
 
-/* The studio's handwriting: a phrase in each heading, and the odd short line. */
-.script {
-  font-family: var(--font-script);
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 0;
-  line-height: 1;
-  text-transform: none;
-}
-
-/* A short handwritten line above a heading. Used sparingly. */
-.kicker {
-  font-family: var(--font-script);
-  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-  line-height: 1;
-  color: var(--clay);
-}
-.on-dark .kicker {
-  color: var(--clay-light);
-}
-
 /* Small plain captions and field names. */
 .note {
   font-family: var(--font-body);
@@ -137,28 +171,20 @@ video {
 }
 
 /*
- * Big section headings share one size. The phrase in <em> is written in the
- * script: it is set larger because script letters are small for their size,
- * and its line height is pulled in so it doesn't push the lines apart.
+ * Big section headings share one size. The phrase in <em> is the same
+ * typeface and weight as the rest: only its colour changes.
  */
 .title {
   font-size: clamp(2.5rem, 6.4vw, 5.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  line-height: 1;
 }
-.title em,
-.script-em {
-  font-family: var(--font-script);
+h1 em,
+h2 em,
+h3 em {
   font-style: normal;
-  font-weight: 400;
-  font-size: 1.32em;
-  line-height: 0.7;
-  letter-spacing: 0;
   color: var(--clay);
-  /* Script letters lean and loop past their box: keep them clear of the next word. */
-  padding-inline: 0.04em 0.1em;
 }
-.on-dark .title em {
+.on-dark h2 em {
   color: var(--clay-light);
 }
 
@@ -258,8 +284,8 @@ svg.icon {
   color: var(--ink);
 }
 
-/* A plain text link with an arrow that nudges along on hover. */
-.arrow-link {
+/* A plain underlined text link. */
+.text-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -269,13 +295,9 @@ svg.icon {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 5px;
 }
-.arrow-link .icon {
+.text-link .icon {
   width: 18px;
   height: 18px;
-  transition: transform 0.2s ease;
-}
-.arrow-link:hover .icon {
-  transform: translateX(4px);
 }
 
 /* Quiet reveal on scroll; only runs when JS is on and motion is OK */

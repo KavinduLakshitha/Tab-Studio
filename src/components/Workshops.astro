@@ -68,12 +68,12 @@ import Icon from './Icon.astro';
     font-size: clamp(1.625rem, 3.4vw, 3rem);
     font-weight: 600;
     line-height: 1.04;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.02em;
   }
   .index__text {
     grid-column: 1 / -1;
     color: var(--ink-soft);
-    max-width: 34em;
+    max-width: var(--measure);
   }
   .index__row :global(.index__icon) {
     grid-column: 2;
@@ -119,7 +119,7 @@ import Icon from './Icon.astro';
   }
   .workshops__note {
     flex: 1 1 320px;
-    max-width: 34em;
+    max-width: var(--measure);
     display: grid;
     gap: var(--s-2);
   }
@@ -127,7 +127,7 @@ import Icon from './Icon.astro';
     font-family: var(--font-display);
     font-size: 2rem;
     font-weight: 600;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
   .price__note {
     font-weight: 600;

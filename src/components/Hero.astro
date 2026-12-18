@@ -52,17 +52,16 @@ const facts = [
   </div>
 
   <div class="hero__copy">
-    <p class="hero__where">Pottery workshops in {site.town}, Sri Lanka</p>
     <h1 id="hero-title" class="hero__title">Clay, a wheel and <em>the sea next door.</em></h1>
     <p class="hero__lede">
-      Slow down, get your hands in the clay, and make something of your own. All just steps from the ocean
-      in {site.town}.
+      Pottery workshops in {site.town}, Sri Lanka. Slow down, get your hands in the clay and make something
+      of your own, just steps from the ocean.
     </p>
     <div class="hero__actions" data-hero-actions>
       <a class="btn btn--clay" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
         <Icon name="whatsapp" /> Book on WhatsApp
       </a>
-      <a class="arrow-link" href="#workshops">See the workshops <Icon name="arrow" /></a>
+      <a class="text-link" href="#workshops">See the workshops</a>
     </div>
   </div>
 </section>
@@ -133,32 +132,14 @@ const facts = [
     position: relative;
     padding: calc(var(--header-h) + 40px) var(--gutter) 36px;
   }
-  .hero__where {
-    margin-bottom: var(--s-3);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--white);
-    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
-  }
   .hero__title {
     font-size: clamp(2.5rem, 12vw, 4.75rem);
-    font-weight: 600;
-    line-height: 0.93;
-    letter-spacing: -0.04em;
+    line-height: 0.96;
   }
-  /* "the sea next door." in the studio's handwriting. */
+  /* "the sea next door." on a line of its own, in pale clay. */
   .hero__title em {
     display: block;
-    font-family: var(--font-script);
-    font-style: normal;
-    font-weight: 400;
-    font-size: 1.3em;
-    line-height: 0.9;
-    letter-spacing: 0;
     color: var(--peach);
-    margin-top: 0.04em;
-    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
   }
   .hero__lede {
     margin-top: var(--s-4);
@@ -251,19 +232,12 @@ const facts = [
       align-self: center;
       padding: var(--s-6) var(--gutter);
     }
-    .hero__where {
-      text-shadow: none;
-      color: var(--clay);
-      font-size: 1.0625rem;
-      margin-bottom: var(--s-4);
-    }
     .hero__title {
       font-size: clamp(2.5rem, 6.2vw, 7.5rem);
-      line-height: 0.9;
+      line-height: 0.94;
     }
     .hero__title em {
       color: var(--clay);
-      text-shadow: none;
     }
     .hero__lede {
       margin-top: var(--s-5);
@@ -297,23 +271,11 @@ const facts = [
     padding: 18px var(--gutter);
   }
   .fact {
-    display: flex;
-    align-items: center;
-    gap: 10px;
     font-family: var(--font-display);
     font-size: 1.0625rem;
     font-weight: 500;
     letter-spacing: -0.01em;
     line-height: 1.25;
-  }
-  /* A small dot of pale clay in front of each one. */
-  .fact::before {
-    content: '';
-    flex: none;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--peach);
   }
   @media (min-width: 701px) {
     .facts__list {
