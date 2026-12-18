@@ -103,7 +103,6 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
     line-height: 0.95;
   }
   .sessions__title em {
-    font-style: italic;
     color: var(--olive);
   }
   .times {
@@ -126,11 +125,9 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
   }
   .time__range {
     font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 800;
+    font-weight: 600;
     font-size: clamp(1.9rem, 4vw, 3.4rem);
     line-height: 1;
-    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
   }
   @media (max-width: 639px) {
     .times {
@@ -157,7 +154,6 @@ const people = Array.from({ length: site.seatsPerSession }, (_, i) => i + 1);
     max-width: 520px;
   }
   .book__title {
-    font-style: italic;
     font-size: clamp(1.8rem, 3vw, 2.4rem);
   }
   .book__alt {

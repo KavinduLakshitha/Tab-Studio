@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
   <div class="wrap footer__inner">
     <div>
       <p class="footer__name">TAB Studio</p>
-      <p class="footer__meaning script">The Art of Being</p>
+      <p class="footer__meaning">The Art of Being</p>
       <p class="footer__kind eyebrow">Art Studio</p>
       <p class="footer__town">{site.town}, Sri Lanka</p>
     </div>
@@ -54,15 +54,17 @@ const year = new Date().getFullYear();
   }
   .footer__name {
     font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 900;
+    font-weight: 600;
     font-size: clamp(2.6rem, 6vw, 4rem);
     line-height: 1;
     color: var(--peach);
-    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
   }
   .footer__meaning {
-    font-size: 1.8rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     color: var(--sea-glass);
   }
   .footer__kind {

@@ -1,7 +1,6 @@
 ---
 import { site } from '../data/site';
 import { Image } from 'astro:assets';
-import Icon from './Icon.astro';
 import balcony from '../assets/photos/balcony.jpg';
 import hands from '../assets/photos/hands.jpg';
 ---
@@ -9,7 +8,6 @@ import hands from '../assets/photos/hands.jpg';
 <section id="studio" class="studio" aria-labelledby="studio-title">
   <div class="wrap">
     <div class="studio__head" data-reveal>
-      <p class="eyebrow studio__eyebrow"><Icon name="sea" class="studio__sea" /> The studio</p>
       <h2 id="studio-title" class="studio__title">Clay on the table, <em>sea on the horizon.</em></h2>
     </div>
 
@@ -51,25 +49,12 @@ import hands from '../assets/photos/hands.jpg';
     color: var(--ivory);
     padding-block: var(--s-5) var(--section-y);
   }
-  .studio__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: var(--s-2);
-    color: var(--peach);
-    margin-bottom: var(--s-3);
-  }
-  .studio__eyebrow :global(.studio__sea) {
-    width: 1.6em;
-    height: 1.6em;
-    color: var(--sea-glass);
-  }
   .studio__title {
     font-size: clamp(2.6rem, 6vw, 5.2rem);
     line-height: 0.95;
     max-width: 880px;
   }
   .studio__title em {
-    font-style: italic;
     color: var(--sea-glass);
   }
   .studio__art {
@@ -97,7 +82,6 @@ import hands from '../assets/photos/hands.jpg';
   }
   .frame figcaption {
     text-align: center;
-    font-style: italic;
     font-weight: 600;
   }
   .frame--arch > img {
@@ -135,8 +119,7 @@ import hands from '../assets/photos/hands.jpg';
   }
   .feature dt {
     font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 800;
+    font-weight: 600;
     font-size: 1.6rem;
     margin-bottom: var(--s-1);
   }

@@ -16,7 +16,7 @@ const links = [
       <Icon name="wheel" class="brand__icon" />
       <span class="brand__text">
         <span class="brand__name">TAB Studio</span>
-        <span class="brand__meaning script">The Art of Being</span>
+        <span class="brand__meaning">The Art of Being</span>
       </span>
     </a>
 
@@ -198,8 +198,7 @@ const links = [
     font-size: 1.6rem;
   }
   :global(html.is-scrolled) .brand__meaning {
-    font-size: 1.25rem;
-    margin-left: 22px;
+    font-size: 0.8125rem;
   }
   .brand {
     display: flex;
@@ -219,16 +218,17 @@ const links = [
   }
   .brand__name {
     font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 900;
+    font-weight: 700;
     font-size: 1.9rem;
-    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
-    letter-spacing: -0.01em;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
   .brand__meaning {
-    font-size: 1.45rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
     color: var(--clay);
-    margin: -2px 0 0 28px;
+    margin: 0;
   }
   .nav {
     display: flex;
@@ -370,11 +370,9 @@ const links = [
     .brand__name {
       font-size: 1.6rem;
     }
-    /* The thin script needs a little more size than this to read well on a phone. */
     .brand__meaning,
     :global(html.is-scrolled) .brand__meaning {
-      font-size: 1.4rem;
-      margin-left: 22px;
+      font-size: 0.8125rem;
     }
   }
 
@@ -458,7 +456,6 @@ const links = [
       gap: 0;
       font-size: 1.75rem;
       font-family: var(--font-display);
-      font-style: italic;
       font-weight: 700;
     }
     .nav li + li {
