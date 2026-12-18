@@ -92,7 +92,7 @@ export const site = {
    */
   teacher: {
     name: 'Malshi',
-    bio: null as null | string,
+    bio: 'Malshi is an interior designer, but she was always a potter at heart who wanted to live and wander by the sea. Now she gets to do both, and she shares that with everyone who comes to the studio.' as null | string,
     photoAlt: 'Malshi, who leads the pottery sessions at TAB Studio',
   },
 
@@ -102,6 +102,7 @@ export const site = {
    * proper alt text and, for a guest's photo, a credit.
    */
   gallery: {
+    '00.jpeg': { alt: 'A woman and a young girl smile as they hold up a flower-shaped clay dish they painted, at the studio on the beach' },
     '02.jpeg': { alt: 'A young guest stands by a table of small clay pots on the beach while Malshi works at the wheel' },
     '03.jpeg': { alt: 'A hand with henna holds a small dark pot decorated with white dots, beside the wheel' },
     '04.jpeg': { alt: 'Malshi guides a child at the potter\'s wheel under beach umbrellas' },
@@ -162,25 +163,38 @@ export const site = {
     },
   ],
 
-  /** Real Google reviews, quoted word for word. */
+  /**
+   * Real Google reviews, quoted word for word (typos and all). `stars` is the
+   * rating the guest gave, out of five.
+   */
   reviews: [
     {
       quote:
-        "Malshi was amazing and you're crazy if you don't sign up for this experience. She had me looking like an expert pottery maker and it was so much fun.",
+        "Malshi was amazing and you're crazy if you don't sign up for this experience. She had me looking like an expert pottery maker and it was so much fun. She awesome and very supportive an it was an incredible experience. I highly recommend it to any and everyone",
       name: 'Mike Foy',
       source: 'Google',
+      stars: 5,
+    },
+    {
+      quote:
+        'From my daughter and myself, we thank you so much Malshi, we had a beautiful time making pottery with you, at the beautiful Unawatuna beach🤍',
+      name: 'Layal Barakat',
+      source: 'Google',
+      stars: 5,
     },
     {
       quote:
         'Malshi did a great job showing us how to make pottery. It was so fun and a great experience on the beach.',
       name: 'Adriel Halliburton',
       source: 'Google',
+      stars: 5,
     },
     {
       quote:
         'My first pottery session with Malshi! So glad I gave it a go. Loved every bit of the experience.',
       name: 'Vish Gunathilake',
       source: 'Google',
+      stars: 5,
     },
   ],
 };

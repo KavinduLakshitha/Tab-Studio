@@ -1,0 +1,39 @@
+---
+/**
+ * A row of stars for a review: `count` filled out of five. Screen readers
+ * hear "5 out of 5 stars" instead of five separate shapes.
+ */
+interface Props {
+  count?: number;
+  class?: string;
+}
+const { count = 5, class: className } = Astro.props;
+const stars = [0, 1, 2, 3, 4];
+---
+
+<span class:list={['stars', className]} role="img" aria-label={`${count} out of 5 stars`}>
+  {stars.map((i) => (
+    <svg class:list={['stars__star', { 'stars__star--off': i >= count }]} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" />
+    </svg>
+  ))}
+</span>
+
+<style>
+  .stars {
+    display: inline-flex;
+    gap: 3px;
+    line-height: 0;
+  }
+  .stars__star {
+    width: 1.15em;
+    height: 1.15em;
+    fill: var(--star, #f2b84b);
+    stroke: var(--star, #f2b84b);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .stars__star--off {
+    fill: none;
+  }
+</style>
