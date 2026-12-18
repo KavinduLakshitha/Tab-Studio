@@ -6,19 +6,20 @@ import Icon from './Icon.astro';
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero__inner">
     <div class="hero__copy">
+      <p class="hero__where eyebrow">Pottery workshops in {site.town}, Sri Lanka</p>
       <h1 id="hero-title" class="hero__title">
         Clay, a wheel and <em>the sea next door.</em>
       </h1>
       <div class="hero__row">
         <p class="hero__lede">
-          Pottery workshops in {site.town}, Sri Lanka. Slow down, get your hands in the clay and make
-          something of your own, just steps from the ocean.
+          Slow down, get your hands in the clay, and make something of your own. All just steps from
+          the ocean in {site.town}.
         </p>
         <div class="hero__actions" data-hero-actions>
           <a class="btn btn--dark" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
             <Icon name="whatsapp" /> Book on WhatsApp
           </a>
-          <a class="hero__secondary" href="#workshops">See the workshops</a>
+          <a class="hero__secondary" href="#workshops">See the workshops <Icon name="arrow" /></a>
         </div>
       </div>
     </div>
@@ -75,14 +76,19 @@ import Icon from './Icon.astro';
     min-width: 0;
     padding-bottom: 24px;
   }
+  .hero__where {
+    color: var(--clay);
+    margin-bottom: var(--s-3);
+  }
   .hero__title {
     font-size: clamp(3.2rem, 8.2vw, 7.4rem);
     line-height: 0.92;
     letter-spacing: -0.02em;
-    font-weight: 600;
+    font-weight: 800;
   }
   .hero__title em {
-    font-weight: 600;
+    font-style: italic;
+    font-weight: 900;
     color: var(--olive);
   }
   .hero__row {
@@ -107,9 +113,15 @@ import Icon from './Icon.astro';
     gap: 8px;
     min-height: 44px;
     font-weight: 700;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 5px;
+    text-decoration: none;
+  }
+  .hero__secondary :global(.icon) {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s ease;
+  }
+  .hero__secondary:hover :global(.icon) {
+    transform: translateX(4px);
   }
   .hero__art {
     flex: 1 1 320px;

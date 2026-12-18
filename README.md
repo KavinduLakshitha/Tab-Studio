@@ -27,9 +27,7 @@ Almost everything you'd want to change lives in **`src/data/site.ts`**:
 - **price**: `null` shows "Message us for the current workshop price". Set it to
   `{ amount: 'LKR 5,000', note: 'per person' }` once the owner confirms the rate.
 
-Colours and fonts are CSS variables at the top of `src/styles/global.css`. Type uses two
-families only: Funnel Display for headings and Host Grotesk for everything else. The files were
-downloaded from Google Fonts and live in `src/assets/fonts`.
+Colours and fonts are CSS variables at the top of `src/styles/global.css`.
 
 ## Page structure
 
