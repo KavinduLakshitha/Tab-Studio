@@ -3,39 +3,57 @@ import { site } from '../data/site';
 import Icon from './Icon.astro';
 ---
 
-<section id="private" class="private" aria-labelledby="private-title">
+<section id="private" class="private section on-dark" aria-labelledby="private-title">
   <div class="wrap private__inner" data-reveal>
     <h2 id="private-title" class="private__title">For a private session, <em>we come to you.</em></h2>
-    <p class="private__text">
-      Tell us where you are and what you have in mind, and we'll work out the details with you on WhatsApp.
-    </p>
-    <a class="btn btn--dark" href={site.contact.whatsapp.private} target="_blank" rel="noopener">
-      <Icon name="whatsapp" /> Ask about a private session
-    </a>
+    <div class="private__foot">
+      <p class="private__text">
+        Tell us where you are and what you have in mind, and we'll work out the details with you on WhatsApp.
+      </p>
+      <a class="btn btn--white" href={site.contact.whatsapp.private} target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Ask about a private session
+      </a>
+    </div>
   </div>
 </section>
 
 <style>
   .private {
-    background: var(--sea-glass);
-    padding-block: var(--section-y);
-  }
-  .private__inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: var(--s-4);
+    background: var(--clay);
+    color: var(--white);
   }
   .private__title {
-    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
-    line-height: 0.95;
-    max-width: 900px;
+    font-size: clamp(2.75rem, 8vw, 7rem);
+    line-height: 0.93;
+    letter-spacing: -0.04em;
   }
   .private__title em {
-    font-style: italic;
+    display: block;
+    font-family: var(--font-script);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 1.3em;
+    line-height: 0.9;
+    letter-spacing: 0;
+    color: var(--peach);
+    margin-top: 0.06em;
+  }
+  .private__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4) var(--s-6);
+    margin-top: var(--s-6);
+    padding-top: var(--s-4);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
   }
   .private__text {
-    max-width: 560px;
+    flex: 1 1 320px;
+    max-width: 32em;
+    font-size: 1.125rem;
+  }
+  .private :global(.btn:focus-visible) {
+    outline-color: var(--white);
   }
 </style>

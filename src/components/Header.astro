@@ -11,31 +11,30 @@ const links = [
 ---
 
 <header class="header" data-header>
-  <div class="wrap header__inner">
+  <div class="header__inner">
     <a href="#top" class="brand" aria-label={`${site.name}, ${site.meaning}, back to top`}>
-      <Icon name="wheel" class="brand__icon" />
-      <span class="brand__text">
-        <span class="brand__name">TAB Studio</span>
-        <span class="brand__meaning script">The Art of Being</span>
-      </span>
+      <span class="brand__name"><b>TAB</b> Studio</span>
+      <span class="brand__meaning script">{site.meaning}</span>
     </a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
-      <Icon name="menu" class="menu-toggle__icon menu-toggle__open" />
-      <svg class="menu-toggle__icon menu-toggle__close" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-      </svg>
-      <span class="visually-hidden menu-toggle__label">Open menu</span>
+      <span class="menu-toggle__label">Menu</span>
+      <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
     </button>
 
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <div class="site-nav__inner">
-        <ul class="nav">
-          {links.map((l, i) => <li style={`--i: ${i}`}><a href={l.href}>{l.label}</a></li>)}
-        </ul>
-        <a class="btn btn--dark site-nav__book" href={site.contact.whatsapp.booking} target="_blank" rel="noopener" aria-label="Book on WhatsApp">
+      <ul class="nav">
+        {links.map((l, i) => (
+          <li style={`--i: ${i}`}>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="site-nav__foot">
+        <a class="btn btn--clay site-nav__book" href={site.contact.whatsapp.booking} target="_blank" rel="noopener" aria-label="Book on WhatsApp">
           <Icon name="whatsapp" /> <span>Book<span class="site-nav__book-more"> on WhatsApp</span></span>
         </a>
+        <a class="site-nav__phone" href={site.contact.tel}>{site.contact.phoneDisplay}</a>
       </div>
     </nav>
   </div>
@@ -43,36 +42,35 @@ const links = [
 
 <!-- On phones, a booking bar that stays at the bottom once the first button has scrolled away. -->
 <div class="book-bar" data-book-bar hidden>
-  <a class="btn btn--dark book-bar__btn" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
+  <a class="btn btn--clay book-bar__btn" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
     <Icon name="whatsapp" /> Book on WhatsApp
   </a>
 </div>
 
 <script>
-  // Mobile menu. Without JS the links simply stay visible.
+  // Phone menu. Without JS the links simply stay visible under the header.
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const nav = document.getElementById('site-nav');
+  const root = document.documentElement;
   if (toggle && nav) {
     toggle.hidden = false;
     const label = toggle.querySelector('.menu-toggle__label');
-    const header = toggle.closest('header');
     const set = (open: boolean) => {
-      if (open && header) {
-        // Start the menu right under the header, wherever the page is scrolled.
-        const bottom = Math.max(0, header.getBoundingClientRect().bottom);
-        nav.style.setProperty('--menu-top', `${bottom}px`);
-      }
       toggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
-      document.documentElement.classList.toggle('menu-open', open);
-      if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+      root.classList.toggle('menu-open', open);
+      // Open, the button is just an X: its name stays for screen readers only.
+      if (label) {
+        label.textContent = open ? 'Close menu' : 'Menu';
+        label.classList.toggle('visually-hidden', open);
+      }
     };
     toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
     nav.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a')) set(false);
     });
     // Close it if the screen grows past the phone layout.
-    window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
+    window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => {
       if (e.matches) set(false);
     });
     document.addEventListener('keydown', (e) => {
@@ -83,62 +81,14 @@ const links = [
     });
   }
 
-  // The header stays at the top of the screen. Once the page has moved it gets
-  // slimmer, and once the hero's booking button is out of sight a booking
-  // button appears: in the header on wide screens, in a bottom bar on phones.
-  const root = document.documentElement;
+  // The header stays at the top of the screen. On phones it sits see-through
+  // over the hero film and turns solid once the page has moved.
   const stuck = () => root.classList.toggle('is-scrolled', window.scrollY > 24);
   stuck();
   window.addEventListener('scroll', stuck, { passive: true });
 
-  // The pot in the logo turns on its wheel as the page scrolls: forward on the
-  // way down, back on the way up. When scrolling stops it eases round to face
-  // front again, so the logo always rests the right way.
-  const pot = document.querySelector<HTMLElement>('.brand__icon');
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (pot) {
-    const perPixel = 0.55; // degrees turned for each pixel scrolled
-    let offset = -window.scrollY * perPixel; // start facing front wherever the page opens
-    let target = 0;
-    let shown = 0;
-    let turning = false;
-    let rest = 0;
-
-    const step = () => {
-      shown += (target - shown) * 0.2;
-      if (Math.abs(target - shown) < 0.3) {
-        shown = target;
-        turning = false;
-      }
-      pot.style.transform = shown % 360 === 0 ? '' : `perspective(160px) rotateY(${shown.toFixed(1)}deg)`;
-      if (turning) requestAnimationFrame(step);
-    };
-    const turn = () => {
-      if (!turning) {
-        turning = true;
-        requestAnimationFrame(step);
-      }
-    };
-    const settle = () => {
-      // The pot looks the same from the front and the back, so the nearest half turn will do.
-      const front = Math.round(target / 180) * 180;
-      offset += front - target;
-      target = front;
-      turn();
-    };
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (calm.matches) return;
-        target = window.scrollY * perPixel + offset;
-        turn();
-        window.clearTimeout(rest);
-        rest = window.setTimeout(settle, 140);
-      },
-      { passive: true },
-    );
-  }
-
+  // Once the hero's booking button is out of sight a booking button appears:
+  // in the header on wide screens, in a bottom bar on phones.
   const bar = document.querySelector<HTMLElement>('[data-book-bar]');
   const heroActions = document.querySelector('[data-hero-actions]');
   if (heroActions && 'IntersectionObserver' in window) {
@@ -148,7 +98,7 @@ const links = [
         // "Past" only when the button has gone off the top, not when it is still below the fold.
         root.classList.toggle('past-hero', !entry.isIntersecting && entry.boundingClientRect.top < 0);
       },
-      { rootMargin: '-72px 0px 0px 0px' },
+      { rootMargin: '-64px 0px 0px 0px' },
     ).observe(heroActions);
 
     // The bar steps aside while the booking form is on screen, so it never covers the form's own button.
@@ -163,335 +113,294 @@ const links = [
 
 <style>
   .header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: var(--sand);
-    transition: box-shadow 0.3s ease;
-  }
-  :global(html.is-scrolled) .header {
-    box-shadow: 0 1px 0 rgba(46, 33, 26, 0.16), 0 10px 24px -18px rgba(46, 33, 26, 0.55);
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: var(--paper);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
   .header__inner {
+    height: 100%;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--s-2) var(--s-5);
-    padding-block: 18px;
-    transition: padding 0.3s ease;
-  }
-  /* Once the page has moved, the pinned header slims down to leave room for the page. */
-  :global(html.is-scrolled) .header__inner {
-    padding-block: 8px;
-  }
-  .brand :global(.brand__icon),
-  .brand__name,
-  .brand__meaning {
-    transition: width 0.3s ease, height 0.3s ease, font-size 0.3s ease, margin 0.3s ease;
-  }
-  :global(html.is-scrolled) .brand :global(.brand__icon) {
-    width: 38px;
-    height: 38px;
-  }
-  :global(html.is-scrolled) .brand__name {
-    font-size: 1.6rem;
-  }
-  :global(html.is-scrolled) .brand__meaning {
-    font-size: 1.25rem;
-    margin-left: 22px;
+    gap: var(--s-4);
+    padding-inline: var(--gutter);
   }
   .brand {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: baseline;
+    gap: 12px;
     text-decoration: none;
-    line-height: 1;
-  }
-  .brand :global(.brand__icon) {
-    width: 46px;
-    height: 46px;
-    color: var(--clay);
-  }
-  .brand__text {
-    display: flex;
-    flex-direction: column;
+    min-height: 44px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
   }
   .brand__name {
     font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 900;
-    font-size: 1.9rem;
-    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
-    letter-spacing: -0.01em;
+    font-size: 1.375rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .brand__name b {
+    font-weight: 800;
   }
   .brand__meaning {
-    font-size: 1.45rem;
+    font-size: 1.5rem;
     color: var(--clay);
-    margin: -2px 0 0 28px;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+  }
+  /* Phones: the meaning tucks in under the name. */
+  @media (max-width: 900px) {
+    .brand {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+    }
+    .brand__name {
+      font-size: 1.25rem;
+    }
+    .brand__meaning {
+      font-size: 1.4rem;
+      margin-top: -2px;
+    }
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
   }
   .nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 28px;
+    gap: clamp(16px, 2.4vw, 36px);
     list-style: none;
     margin: 0;
     padding: 0;
-    font-weight: 600;
   }
   .nav a {
-    display: inline-block;
-    padding: 10px 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 500;
     text-decoration: none;
-    background: linear-gradient(currentColor, currentColor) 0 85% / 0 2px no-repeat;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1.5px no-repeat;
     transition: background-size 0.25s ease;
   }
   .nav a:hover {
-    background-size: 100% 2px;
+    background-size: 100% 1.5px;
   }
-  /*
-   * The hero already has the booking button, so on desktop the header keeps to
-   * links at first. Once that button has scrolled out of sight, the header
-   * grows its own, so booking is always one click away.
-   */
+  .site-nav__foot {
+    display: flex;
+    align-items: center;
+  }
   .site-nav__book {
+    min-height: 44px;
+    padding: 8px 20px;
+    font-size: 0.9375rem;
+  }
+  .site-nav__phone {
     display: none;
-  }
-  @media (min-width: 861px) {
-    .site-nav__inner {
-      display: flex;
-      align-items: center;
-    }
-    :global(.js) .site-nav__book {
-      display: inline-flex;
-      min-height: 44px;
-      padding: 8px 18px;
-      font-size: 1rem;
-      white-space: nowrap;
-      /* Folded away until it is needed, so the links don't jump. */
-      max-width: 0;
-      margin-left: 0;
-      padding-inline: 0;
-      border-width: 0;
-      overflow: hidden;
-      opacity: 0;
-      visibility: hidden;
-      transition:
-        max-width 0.4s ease,
-        margin 0.4s ease,
-        padding 0.4s ease,
-        opacity 0.3s ease,
-        visibility 0s linear 0.4s,
-        background-color 0.2s ease,
-        transform 0.2s ease;
-    }
-    :global(html.past-hero) .site-nav__book {
-      max-width: 240px;
-      margin-left: 28px;
-      padding-inline: 18px;
-      opacity: 1;
-      visibility: visible;
-      transition:
-        max-width 0.4s ease,
-        margin 0.4s ease,
-        padding 0.4s ease,
-        opacity 0.3s ease 0.1s,
-        background-color 0.2s ease,
-        transform 0.2s ease;
-    }
-  }
-  @media (min-width: 861px) and (max-width: 1099px) {
-    /* On narrower screens the button says just "Book", so the header stays on one row. */
-    .site-nav__book-more {
-      display: none;
-    }
-    .nav {
-      column-gap: 22px;
-    }
-    :global(html.past-hero) .site-nav__book {
-      margin-left: 22px;
-    }
-  }
-  @media (min-width: 861px) and (max-width: 939px) {
-    .nav {
-      column-gap: 14px;
-    }
-    :global(html.past-hero) .site-nav__book {
-      margin-left: 14px;
-    }
   }
   .menu-toggle {
     display: none;
   }
 
-  /* The phone booking bar. Hidden on wide screens, where the header carries the button. */
-  .book-bar {
-    display: none;
-  }
-  @media (max-width: 860px) {
-    .book-bar:not([hidden]) {
-      display: block;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 15;
-      padding: 10px var(--gutter) max(10px, env(safe-area-inset-bottom));
-      background: var(--sand);
-      box-shadow: 0 -1px 0 rgba(46, 33, 26, 0.16), 0 -10px 24px -18px rgba(46, 33, 26, 0.55);
-      transform: translateY(110%);
+  /* Wide screens: the header button only shows once the hero's own button is out of sight. */
+  @media (min-width: 901px) {
+    .site-nav__book {
+      opacity: 0;
       visibility: hidden;
-      transition:
-        transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-        visibility 0s linear 0.35s;
+      transform: translateY(-6px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s, background-color 0.2s ease;
     }
-    :global(html.past-hero:not(.at-form):not(.menu-open):not(.lightbox-open)) .book-bar {
-      transform: none;
-      visibility: visible;
-      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .book-bar__btn {
-      display: flex;
-      width: 100%;
-      min-height: 48px;
-      padding-block: 10px;
-    }
-  }
-
-  @media (max-width: 400px) {
-    /* Keep the logo and the menu button on one row on small phones. */
-    .header__inner {
-      column-gap: var(--s-2);
-    }
-    .brand :global(.brand__icon) {
-      width: 38px;
-      height: 38px;
-    }
-    .brand__name {
-      font-size: 1.6rem;
-    }
-    /* The thin script needs a little more size than this to read well on a phone. */
-    .brand__meaning,
-    :global(html.is-scrolled) .brand__meaning {
-      font-size: 1.4rem;
-      margin-left: 22px;
-    }
-  }
-
-  @media (max-width: 860px) {
-    .menu-toggle:not([hidden]) {
-      display: inline-grid;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      padding: 0;
-      border: 1.5px solid rgba(46, 33, 26, 0.35);
-      border-radius: 14px;
-      background: transparent;
-      color: var(--clay);
-      cursor: pointer;
-    }
-    .menu-toggle > :global(*) {
-      grid-area: 1 / 1;
-    }
-    .menu-toggle :global(.menu-toggle__icon) {
-      width: 28px;
-      height: 28px;
-      transition: opacity 0.25s ease, transform 0.35s ease;
-    }
-    .menu-toggle .menu-toggle__close {
-      color: var(--espresso);
-      opacity: 0;
-      transform: rotate(-90deg) scale(0.6);
-    }
-    .menu-toggle[aria-expanded='true'] :global(.menu-toggle__open) {
-      opacity: 0;
-      transform: rotate(90deg) scale(0.6);
-    }
-    .menu-toggle[aria-expanded='true'] .menu-toggle__close {
+    :global(.past-hero) .site-nav__book,
+    :global(html:not(.js)) .site-nav__book {
       opacity: 1;
-      transform: none;
-    }
-    .site-nav {
-      width: 100%;
-    }
-    /*
-     * With JS on, the open menu covers the whole screen below the header. It is
-     * fixed in place, so opening or closing it never moves the page, and a
-     * tapped link lands on its section. It slides down by unclipping from the top.
-     */
-    :global(.js) .site-nav {
-      position: fixed;
-      top: var(--menu-top, 88px);
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 20;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding-inline: var(--gutter);
-      background: var(--sand);
-      clip-path: inset(0 0 100% 0);
-      visibility: hidden;
-      transition:
-        clip-path 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-        visibility 0s linear 0.4s;
-    }
-    :global(.js) .site-nav.is-open {
-      clip-path: inset(0);
       visibility: visible;
-      transition: clip-path 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transform: none;
+      transition-delay: 0s;
+    }
+    .site-nav__book-more {
+      display: none;
+    }
+  }
+  @media (min-width: 1100px) {
+    .site-nav__book-more {
+      display: inline;
+    }
+  }
+
+  /* Phones and small tablets: a full-screen menu. */
+  /* Phones: over the hero film the header is see-through with white type. */
+  @media (max-width: 700px) {
+    :global(html.js:not(.is-scrolled)) .header {
+      background: transparent;
+      border-color: transparent;
+      color: var(--white);
+    }
+    :global(html.js:not(.is-scrolled)) .brand__meaning {
+      color: inherit;
+    }
+  }
+  @media (max-width: 900px) {
+    :global(html.menu-open) .header {
+      background: transparent !important;
+      border-color: transparent !important;
+      color: var(--white) !important;
+    }
+    :global(html.menu-open) .brand__meaning {
+      color: inherit;
     }
     :global(html.menu-open) {
       overflow: hidden;
     }
-    .site-nav__inner {
-      display: flex;
+    .menu-toggle:not([hidden]) {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .menu-toggle__bars {
+      display: grid;
+      gap: 6px;
+      width: 26px;
+    }
+    .menu-toggle__bars i {
+      height: 2px;
+      background: currentColor;
+      transition: transform 0.3s ease;
+    }
+    .menu-toggle[aria-expanded='true'] .menu-toggle__bars i:first-child {
+      transform: translateY(4px) rotate(45deg);
+    }
+    .menu-toggle[aria-expanded='true'] .menu-toggle__bars i:last-child {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+
+    :global(html.js) .site-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
       flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: var(--s-5);
+      padding: calc(var(--header-h) + 24px) var(--gutter) calc(28px + env(safe-area-inset-bottom, 0px));
+      background: var(--ink);
+      color: var(--white);
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0s 0.3s;
     }
-    :global(.js) .site-nav__inner {
-      min-height: 100%;
-      padding: var(--s-2) 0 max(var(--s-6), env(safe-area-inset-bottom));
+    :global(html.js) .site-nav.is-open {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
     }
-    .nav {
+    :global(html.js) .nav {
       flex-direction: column;
       gap: 0;
-      font-size: 1.75rem;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 700;
     }
-    .nav li + li {
-      border-top: 1px solid rgba(46, 33, 26, 0.18);
-    }
-    :global(.js) .nav li,
-    :global(.js) .site-nav__book {
+    :global(html.js) .nav li {
+      border-bottom: 1px solid var(--line-light);
       opacity: 0;
-      transform: translateY(-8px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transform: translateY(16px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
     }
-    :global(.js) .site-nav.is-open .nav li,
-    :global(.js) .site-nav.is-open .site-nav__book {
+    :global(html.js) .site-nav.is-open .nav li {
       opacity: 1;
       transform: none;
-      transition-delay: calc(var(--i, 5) * 40ms + 80ms);
+      transition-delay: calc(0.08s + var(--i) * 0.05s);
     }
-    .nav a {
-      display: block;
-      padding: 16px 0;
+    :global(html.js) .nav a {
+      display: flex;
+      padding-block: 14px;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 9.5vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
       background: none;
     }
-    .site-nav__book {
+    :global(html.js) .site-nav__foot {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--s-3);
+    }
+    :global(html.js) .site-nav__book {
+      min-height: 56px;
+      font-size: 1.0625rem;
+    }
+    :global(html.js) .site-nav__phone {
       display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Without JS: a plain row of links under the logo, on a solid header. */
+    :global(html:not(.js)) .header {
+      position: static;
+      height: auto;
+    }
+    :global(html:not(.js)) .header__inner {
+      flex-wrap: wrap;
+      padding-block: 8px;
+    }
+    :global(html:not(.js)) .site-nav,
+    :global(html:not(.js)) .nav {
+      flex-wrap: wrap;
+      gap: 4px 18px;
+    }
+  }
+
+  /* Booking bar at the bottom of the screen, phones only. */
+  .book-bar {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .book-bar:not([hidden]) {
+      display: block;
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 40;
+      padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      transform: translateY(110%);
+      transition: transform 0.3s ease;
+    }
+    :global(.past-hero:not(.at-form):not(.menu-open):not(.lightbox-open)) .book-bar {
+      transform: none;
+    }
+    .book-bar__btn {
       width: 100%;
-      margin-top: var(--s-5);
-    }
-    /* On the full-screen menu the booking button rests at the bottom. */
-    :global(.js) .nav {
-      margin-bottom: var(--s-5);
-    }
-    :global(.js) .site-nav .site-nav__book {
-      margin-top: auto;
+      min-height: 48px;
     }
   }
 </style>

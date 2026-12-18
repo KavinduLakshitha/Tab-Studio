@@ -1,98 +1,152 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../data/site';
 import Stars from './Stars.astro';
-const [first, ...rest] = site.reviews;
+
+// A review with a photo is shown large, beside that guest's own photo. The
+// photo is named in site.ts next to the review, so the two can't drift apart.
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/{gallery,reviews}/*.{jpg,jpeg,png,webp}', { eager: true });
+const withPhoto = site.reviews.flatMap((r) => {
+  const found = r.photo ? photos[`../assets/${r.photo}`] : undefined;
+  return found ? [{ ...r, src: found.default, alt: r.photoAlt ?? `${r.name} at ${site.name}` }] : [];
+});
+const shown = new Set(withPhoto.map((r) => r.name));
+const rest = site.reviews.filter((r) => !shown.has(r.name));
 ---
 
-<section class="reviews" aria-labelledby="reviews-title">
+<section class="reviews section on-dark" aria-labelledby="reviews-title">
   <div class="wrap">
     <h2 id="reviews-title" class="visually-hidden">What guests say</h2>
-    {first && (
-      <figure class="lead" data-reveal>
-        <Stars count={first.stars} class="lead__stars" />
-        <blockquote>“{first.quote}”</blockquote>
-        <figcaption><span class="who">{first.name}</span><span class="src">Review on {first.source}</span></figcaption>
-      </figure>
-    )}
-    <div class="more" data-reveal>
-      {rest.map((r) => (
-        <figure class="small">
-          <Stars count={r.stars} />
-          <blockquote>“{r.quote}”</blockquote>
-          <figcaption><span class="who">{r.name}</span><span class="src">Review on {r.source}</span></figcaption>
-        </figure>
+
+    <div class="featured">
+      {withPhoto.map((r) => (
+        <div class="feature" data-reveal>
+          <div class="feature__photo">
+            <Image src={r.src} alt={r.alt} width={720} widths={[360, 540, 720]} sizes="(min-width: 760px) 340px, 100vw" loading="lazy" />
+          </div>
+          <figure class="lead">
+            <Stars count={r.stars} class="lead__stars" />
+            <blockquote>“{r.quote}”</blockquote>
+            <figcaption><span class="who">{r.name}</span><span class="src">Review on {r.source}</span></figcaption>
+          </figure>
+        </div>
       ))}
     </div>
-    <a class="reviews__link" href={site.location.mapsUrl} target="_blank" rel="noopener">Read all reviews on Google</a>
+
+    {rest.length > 0 && (
+      <div class="more" data-reveal>
+        {rest.map((r) => (
+          <figure class="small">
+            <Stars count={r.stars} />
+            <blockquote>“{r.quote}”</blockquote>
+            <figcaption><span class="who">{r.name}</span><span class="src">Review on {r.source}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+    <a class="arrow-link reviews__link" href={site.location.mapsUrl} target="_blank" rel="noopener">Read all reviews on Google</a>
   </div>
 </section>
 
 <style>
   .reviews {
-    background: var(--espresso);
-    color: var(--ivory);
-    padding-block: var(--section-y);
+    background: var(--sea);
+    color: var(--white);
+    --star: #ffd27a;
   }
-  .lead {
-    margin: 0 auto;
-    max-width: 960px;
-    text-align: center;
+  figure {
+    margin: 0;
+  }
+  .featured {
+    display: grid;
+    gap: var(--s-7);
+  }
+  .feature {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .feature__photo :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .lead :global(.lead__stars) {
+    font-size: 1.375rem;
+    margin-bottom: var(--s-3);
   }
   .lead blockquote {
     margin: 0;
     font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 700;
-    font-size: clamp(1.8rem, 3.6vw, 3rem);
-    line-height: 1.15;
-    color: var(--peach);
-    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    font-size: clamp(1.5rem, 2.5vw, 2.375rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+    max-width: 24em;
   }
   figcaption {
-    margin-top: var(--s-3);
     display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 1rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin-top: var(--s-4);
   }
   .who {
-    font-weight: 700;
+    font-weight: 600;
   }
   .src {
-    font-size: 0.9rem;
-    font-style: italic;
-    color: var(--sea-glass);
+    font-size: 0.9375rem;
+    opacity: 0.8;
   }
   .more {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: var(--s-4);
+    gap: var(--s-5);
     margin-top: var(--s-7);
-  }
-  .small {
-    margin: 0;
-    padding: var(--s-5);
-    border: 2px solid rgba(251, 245, 236, 0.3);
-    border-radius: var(--radius);
-  }
-  .small:nth-child(2) {
-    border-radius: 140px 140px var(--radius) var(--radius);
-    padding: 64px var(--s-6) var(--s-5);
-    text-align: center;
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line-light);
   }
   .small blockquote {
     margin: var(--s-2) 0 0;
-    font-size: 1.15rem;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+    max-width: 30em;
   }
-  .lead :global(.lead__stars) {
-    font-size: 1.5rem;
-    margin-bottom: var(--s-3);
+  .small figcaption {
+    margin-top: var(--s-3);
   }
   .reviews__link {
-    display: table;
-    margin: var(--s-6) auto 0;
-    padding: 10px 0;
-    font-weight: 700;
-    color: var(--sea-glass);
+    margin-top: var(--s-6);
+  }
+  @media (min-width: 760px) {
+    /* Each photo at a modest size beside its review, so it stays sharp. */
+    .feature {
+      grid-template-columns: clamp(220px, 26vw, 340px) minmax(0, 1fr);
+      gap: clamp(48px, 7vw, 112px);
+      align-items: center;
+    }
+    .feature__photo :global(img) {
+      aspect-ratio: 3 / 4;
+      box-shadow: -20px 20px 0 var(--clay);
+    }
+    .feature__photo {
+      margin-left: 20px;
+    }
+    /* Every second one swaps sides: photo on the right, words on the left. */
+    .feature:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 340px);
+    }
+    .feature:nth-child(even) .feature__photo {
+      order: 2;
+      margin: 0 20px 0 0;
+    }
+    .feature:nth-child(even) .feature__photo :global(img) {
+      box-shadow: 20px 20px 0 var(--clay);
+    }
+    .more {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--s-6);
+    }
   }
 </style>

@@ -165,7 +165,10 @@ export const site = {
 
   /**
    * Real Google reviews, quoted word for word (typos and all). `stars` is the
-   * rating the guest gave, out of five.
+   * rating the guest gave, out of five. A review can have the guest's own photo
+   * beside it: `photo` is the file's place inside src/assets/, and `photoAlt`
+   * describes it for people who can't see it. Keep each photo with the review
+   * of the guest who is in it.
    */
   reviews: [
     {
@@ -174,6 +177,8 @@ export const site = {
       name: 'Mike Foy',
       source: 'Google',
       stars: 5,
+      photo: 'reviews/mike-foy.jpeg',
+      photoAlt: 'A smiling guest holds up the small clay pot he made, decorated with shells, with the potter in an apron beside him at the beach studio',
     },
     {
       quote:
@@ -181,6 +186,8 @@ export const site = {
       name: 'Layal Barakat',
       source: 'Google',
       stars: 5,
+      photo: 'gallery/00.jpeg',
+      photoAlt: 'A woman and a young girl smile as they hold up a flower-shaped clay dish they painted, at the studio on the beach',
     },
     {
       quote:
@@ -196,7 +203,7 @@ export const site = {
       source: 'Google',
       stars: 5,
     },
-  ],
+  ] as { quote: string; name: string; source: string; stars: number; photo?: string; photoAlt?: string }[],
 };
 
 export type Site = typeof site;

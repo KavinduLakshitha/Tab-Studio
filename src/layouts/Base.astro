@@ -1,9 +1,10 @@
 ---
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/fraunces/full-italic.css';
-import '@fontsource/allura/400.css';
-import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
-import frauncesItalicUrl from '@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2?url';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource/allura/latin-400.css';
+import displayFontUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
+import scriptFontUrl from '@fontsource/allura/files/allura-latin-400-normal.woff2?url';
+import bodyFontUrl from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -30,18 +31,15 @@ const ogImageAlt = `A small clay pot decorated with seashells, held in a guest's
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!--
-      Fetch both text fonts straight away so the first screen settles quickly.
-      The italic is needed up front too: the hero title ends in italic, and
-      fetching it late made the lines below the title jump when it arrived.
-    -->
-    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={frauncesItalicUrl} as="font" type="font/woff2" crossorigin />
+    <!-- Fetch the fonts straight away so the first screen settles quickly. -->
+    <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={scriptFontUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#ecdcc3" />
+    <meta name="theme-color" content="#fbf5ec" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -66,7 +64,7 @@ const ogImageAlt = `A small clay pot decorated with seashells, held in a guest's
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
     <script>
-      // Gentle fade-up for sections as they scroll into view.
+      // Quiet fade-up for sections as they scroll into view.
       const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(

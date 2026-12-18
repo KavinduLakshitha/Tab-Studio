@@ -3,144 +3,149 @@ import { site } from '../data/site';
 import Icon from './Icon.astro';
 ---
 
-<section id="visit" class="visit" aria-labelledby="visit-title">
-  <div class="wrap visit__inner">
-    <div class="visit__copy" data-reveal>
-      <h2 id="visit-title" class="visit__title">How to <em>find us</em></h2>
-      <div class="visit__cols">
-        <div>
-          <p class="eyebrow visit__label">Address</p>
+<section id="visit" class="visit section" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2 id="visit-title" class="title">How to <em>find us</em></h2>
+    </div>
+
+    <div class="visit__inner">
+      <div class="visit__copy" data-reveal>
+        <div class="visit__block">
+          <p class="note">Address</p>
           <address>
             {site.location.address.map((line) => <span>{line}</span>)}
           </address>
-          <a class="visit__map" href={site.location.mapsUrl} target="_blank" rel="noopener">
+          <a class="arrow-link" href={site.location.mapsUrl} target="_blank" rel="noopener">
             <Icon name="pin" /> Open in Google Maps
           </a>
         </div>
-        <div>
-          <p class="eyebrow visit__label">Before you come</p>
+        <div class="visit__block">
+          <p class="note">Before you come</p>
           <p>Reservations are necessary, so message us first and we'll hold a seat for you.</p>
         </div>
+        <div class="visit__actions">
+          <a class="btn btn--clay" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
+            <Icon name="whatsapp" /> Book on WhatsApp
+          </a>
+          <a class="btn btn--outline" href={site.contact.tel}><Icon name="phone" /> {site.contact.phoneDisplay}</a>
+        </div>
       </div>
-      <div class="visit__actions">
-        <a class="btn btn--dark" href={site.contact.whatsapp.booking} target="_blank" rel="noopener">
-          <Icon name="whatsapp" /> Book on WhatsApp
-        </a>
-        <a class="btn btn--outline" href={site.contact.tel}><Icon name="phone" /> {site.contact.phoneDisplay}</a>
-      </div>
-    </div>
 
-    <a class="mapcard" href={site.location.mapsUrl} target="_blank" rel="noopener" aria-label="Open TAB Studio in Google Maps" data-reveal>
-      <svg viewBox="0 0 520 420" aria-hidden="true">
-        <rect width="520" height="420" fill="#fbf5ec" />
-        <path d="M0 300 C 90 270, 170 340, 260 305 S 420 260, 520 300 V420 H0Z" fill="#a9cdc6" />
-        <path d="M0 316 C 90 286, 170 356, 260 321 S 420 276, 520 316" stroke="#fbf5ec" stroke-width="3" fill="none" stroke-dasharray="10 8" />
-        <path d="M30 80 C 150 100, 300 60, 500 120" stroke="#2e211a" stroke-width="10" stroke-linecap="round" fill="none" />
-        <path d="M300 100 C 300 170, 280 220, 262 290" stroke="#2e211a" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round" fill="none" />
-        <circle cx="296" cy="175" r="22" fill="#575d33" stroke="#2e211a" stroke-width="3" />
-        <circle cx="296" cy="175" r="8" fill="#fbf5ec" />
-        <text class="mapcard__script" x="328" y="183" font-size="40" fill="#2e211a">TAB Studio</text>
-        <text class="mapcard__label" x="120" y="56" font-size="23" fill="#2e211a">Galle-Matara Road (A2)</text>
-        <text class="mapcard__label" x="96" y="388" font-size="26" fill="#2e211a">Unawatuna beach</text>
-      </svg>
-      <span class="mapcard__hint">Not to scale. Tap for directions.</span>
-    </a>
+      <a class="mapcard" href={site.location.mapsUrl} target="_blank" rel="noopener" aria-label="Open TAB Studio in Google Maps" data-reveal>
+        <svg viewBox="0 0 520 420" aria-hidden="true">
+          <rect width="520" height="420" fill="#ecdcc3" />
+          <path d="M0 300 C 90 270, 170 340, 260 305 S 420 260, 520 300 V420 H0Z" fill="#1c6e86" />
+          <path d="M0 322 C 90 292, 170 362, 260 327 S 420 282, 520 322" stroke="#dcebe6" stroke-width="2" fill="none" opacity="0.7" />
+          <path d="M0 346 C 90 316, 170 386, 260 351 S 420 306, 520 346" stroke="#dcebe6" stroke-width="2" fill="none" opacity="0.4" />
+          <path d="M-10 78 C 150 100, 300 60, 530 122" stroke="#fffdf8" stroke-width="16" stroke-linecap="round" fill="none" />
+          <path d="M300 100 C 300 170, 280 220, 262 290" stroke="#2e211a" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" fill="none" />
+          <circle cx="296" cy="175" r="20" fill="#b5461f" />
+          <circle cx="296" cy="175" r="7" fill="#ffffff" />
+          <text class="mapcard__name" x="326" y="189" font-size="40" fill="#2e211a">TAB Studio</text>
+          <text class="mapcard__label" x="40" y="50" font-size="19" fill="#2e211a">Galle-Matara Road (A2)</text>
+          <text class="mapcard__label" x="40" y="392" font-size="19" fill="#fffdf8">Unawatuna beach</text>
+        </svg>
+        <span class="mapcard__hint">Not to scale. Tap for directions.</span>
+      </a>
+    </div>
   </div>
 </section>
 
 <style>
   .visit {
-    background: var(--sand);
-    padding-block: var(--section-y);
+    background: var(--paper);
   }
   .visit__inner {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
     gap: var(--s-6);
-    align-items: center;
   }
   .visit__copy {
-    flex: 1 1 460px;
-    min-width: 0;
+    display: grid;
+    gap: var(--s-5);
+    align-content: start;
   }
-  .visit__title {
-    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
-    line-height: 0.95;
-  }
-  .visit__title em {
-    font-style: italic;
-    color: var(--olive);
-  }
-  .visit__cols {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-5) var(--s-6);
-    margin: var(--s-5) 0;
-  }
-  .visit__cols > div {
-    flex: 1 1 220px;
-  }
-  .visit__label {
-    color: var(--clay);
-    margin-bottom: var(--s-1);
+  .visit__block {
+    display: grid;
+    gap: var(--s-2);
+    justify-items: start;
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--ink);
   }
   address {
     font-style: normal;
-    display: flex;
-    flex-direction: column;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
   }
-  .visit__map {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    margin-top: 8px;
-    font-weight: 700;
+  address span {
+    display: block;
   }
-  .visit__map :global(.icon) {
-    width: 20px;
-    height: 20px;
+  .visit__block p:not(.note) {
+    max-width: 30em;
   }
   .visit__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: var(--s-2);
   }
   .mapcard {
-    flex: 1 1 420px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    text-decoration: none;
-    padding: 14px;
-    background: var(--ivory);
-    border: 3px solid var(--espresso);
-    border-radius: 120px 24px 120px 24px;
+    position: relative;
+    display: block;
     overflow: hidden;
-    transition: transform 0.25s ease;
-  }
-  .mapcard:hover {
-    transform: rotate(-1deg);
+    text-decoration: none;
+    background: var(--sand);
   }
   .mapcard svg {
     width: 100%;
     height: auto;
-    border-radius: 106px 12px 106px 12px;
+    transition: transform 0.6s ease;
   }
-  .mapcard__script {
+  .mapcard:hover svg {
+    transform: scale(1.03);
+  }
+  .mapcard__name {
     font-family: var(--font-script);
   }
-  /* Map labels use the site's heading font, like every other label on the page. */
   .mapcard__label {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 700;
-    font-variation-settings: 'opsz' 24, 'SOFT' 100, 'WONK' 1;
+    font-family: var(--font-body);
+    font-weight: 600;
   }
   .mapcard__hint {
-    text-align: center;
-    font-size: 0.95rem;
-    font-style: italic;
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  @media (max-width: 520px) {
+    .visit__actions .btn {
+      flex: 1 1 100%;
+    }
+    .mapcard__label {
+      font-size: 24px;
+    }
+    /* On phones the hint sits under the map, clear of the labels. */
+    .mapcard__hint {
+      position: static;
+      display: block;
+      padding: 10px 14px;
+      border-radius: 0;
+      font-size: 0.8125rem;
+    }
+  }
+  @media (min-width: 900px) {
+    .visit__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--s-7);
+      align-items: start;
+    }
   }
 </style>
